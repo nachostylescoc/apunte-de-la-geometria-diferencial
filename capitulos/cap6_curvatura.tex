@@ -1,0 +1,553 @@
+\chapter{Curvatura y torsión}
+
+\figura[1]{lente_gravitacional}
+\begin{center}\itshape La lente gravitacional, tal como se observa en el cúmulo de galaxias SDSS J1038+4849, no solo inspira alegría y asombro, sino que también ofrece una espectacular evidencia visual de la interacción entre las ondas electromagnéticas y la curvatura del espaciotiempo.\end{center}
+\bigskip
+
+\vspace{0.8cm}
+
+Tenemos
+\begin{equation}
+D:\Omega^p\to\Omega^{p+1},
+\end{equation}
+así que es natural preguntarse qué ocurre cuando aplicamos el operador $D$ una vez más. Esto se vuelve especialmente interesante cuando recordamos que $\dd^2=0$.
+
+\textbf{Tarea corta:} Dado un vector $\vec V=V^a\vec e_a$, demuestre que
+\[ D^2V^a=\left(\dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b\right)V^b. \]
+¡Este resultado es notable! Primero, $D^2V^a$ no contiene derivadas de $V^a$ en absoluto. Segundo, como $\omega^a{}_b$ no se transforma como un tensor propiamente tal bajo $SO(d-\eta_-,\eta_-)$, no es obvio a priori que la 2-forma $\dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b$ se transforme correctamente. Sin embargo, es directo mostrar que sí lo hace. ¡Y por supuesto, como $D^2V^a$ se transforma como un vector, no hay otra posibilidad!
+
+Esta 2-forma,
+\begin{equation}
+R^a{}_b=\dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b,
+\end{equation}
+es fundamental y se llama la \textbf{curvatura de Lorentz}.
+
+\textbf{Tarea corta:} Usando una representación arbitraria del álgebra $\mathfrak{so}$, $\omega=\frac12\omega^{ab}J_{ab}$, y la derivada covariante general,
+\begin{equation}
+D=\dd+\omega,
+\end{equation}
+demuestre que
+\begin{equation}
+D^2=\dd\omega+\frac12[\omega,\omega],
+\end{equation}
+con el conmutador de formas valuadas en el álgebra dado por
+\begin{equation}
+\left[A^{(p)},B^{(q)}\right]=A\wedge B-(-1)^{pq}B\wedge A.
+\end{equation}
+
+\textbf{Tarea corta:} Demuestre que
+\begin{equation}
+F=\dd\omega+\frac12[\omega,\omega]=\frac12R^{ab}\otimes J_{ab}.
+\end{equation}
+Además de la 2-forma de curvatura, hay otra 2-forma importante que podemos construir a partir de $D$:
+\begin{equation}
+T^a=De^a=\dd e^a+\omega^a{}_b\wedge e^b,
+\end{equation}
+y la llamamos \textbf{torsión}.
+
+\textbf{Tarea corta:} Demuestre las identidades de Bianchi:
+\begin{enumerate}
+\item $DT^a=R^a{}_b\wedge e^b$,
+\item $DR^{ab}=0$.
+\end{enumerate}
+Dada la importancia física de las 2-formas $R^a{}_b$ y $T^a$, también debemos saber cómo expresarlas en términos de $\Gamma^\lambda{}_{\mu\nu}$. Usando el ``postulado'' del vielbein:
+\[ \partial_\mu e^a{}_\nu+\omega^a{}_{b\mu}e^b{}_\nu-\Gamma^\lambda{}_{\mu\nu}e^a{}_\lambda=0, \]
+se encuentra
+\begin{align*}
+R^a{}_b &= \frac12e^a{}_\rho e_b{}^\sigma R^\rho{}_{\sigma\mu\nu}\dd x^\mu\wedge\dd x^\nu,\\
+T^a &= \frac12e^a{}_\lambda T^\lambda{}_{\mu\nu}\dd x^\mu\wedge\dd x^\nu,
+\end{align*}
+con
+\begin{align*}
+R^\rho{}_{\sigma\mu\nu} &= \partial_\mu\Gamma^\rho{}_{\nu\sigma}-\partial_\nu\Gamma^\rho{}_{\mu\sigma}+\Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma},\\
+T^\lambda{}_{\mu\nu} &= \Gamma^\lambda{}_{\mu\nu}-\Gamma^\lambda{}_{\nu\mu}.
+\end{align*}
+Estas expresiones deberían resultar familiares. Cuando elegimos la conexión de Christoffel,
+\begin{equation}
+\mathring\Gamma^\lambda{}_{\mu\nu}=\frac12g^{\lambda\rho}\left(\partial_\mu g_{\nu\rho}+\partial_\nu g_{\mu\rho}-\partial_\rho g_{\mu\nu}\right),
+\end{equation}
+recuperamos la curvatura de Riemann estándar
+\begin{equation}
+\mathring R^\rho{}_{\sigma\mu\nu}=\partial_\mu\mathring\Gamma^\rho{}_{\nu\sigma}-\partial_\nu\mathring\Gamma^\rho{}_{\mu\sigma}+\mathring\Gamma^\rho{}_{\mu\lambda}\mathring\Gamma^\lambda{}_{\nu\sigma}-\mathring\Gamma^\rho{}_{\nu\lambda}\mathring\Gamma^\lambda{}_{\mu\sigma},
+\end{equation}
+y
+\begin{equation}
+\mathring T^\lambda{}_{\mu\nu}=\mathring\Gamma^\lambda{}_{\mu\nu}-\mathring\Gamma^\lambda{}_{\nu\mu}=0.
+\end{equation}
+Las dos definiciones
+\begin{align*}
+T^a &= \dd e^a+\omega^a{}_b\wedge e^b,\\
+R^a{}_b &= \dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b,
+\end{align*}
+son piedras angulares de nuestro tema y tienen un nombre orgulloso: las \textbf{ecuaciones de estructura de Maurer--Cartan}. ¡Encapsulan la geometría en su forma más elegante y poderosa!
+
+Una idea llamativa desde esta perspectiva es que no todos los supuestos geométricos son iguales.
+
+La compatibilidad métrica es un requisito estructural profundo: determina el grupo de simetría $SO$ y, por lo tanto, qué objetos son invariantes. Es un principio rector que moldea toda la teoría.
+
+La torsión nula, en cambio, es una restricción dinámica. Es como decir:
+
+``Quiero desarrollar el electromagnetismo, pero impondré que el campo magnético debe anularse''.
+
+No hay problema en imponer una restricción así, pero en el contexto de la física la mejor manera de imponer tal condición en un contexto dinámico general es mediante un multiplicador de Lagrange 2-forma que se agrega al lagrangiano de la gravedad: $\lambda_a$:
+\begin{equation}
+L=L_G+T^a\wedge*\lambda_a.
+\end{equation}
+
+\section{A pesar de todo, en general \texorpdfstring{$\nabla\neq D$}{∇ ≠ D}!}
+Descubramos ahora una sutileza fascinante. A través del ``postulado de la tétrada'' podríamos tentarnos a identificar $\nabla=D$. Pero esto no es del todo así.
+
+Recordemos que
+\[ D^2=D\wedge D=\frac12\dd x^\mu\wedge\dd x^\nu[D_\mu,D_\nu], \]
+y en general $D^2V^a=R^a{}_bV^b$. Veamos ahora qué ocurre cuando calculamos el conmutador de derivadas covariantes en la base coordenada:
+\[ \nabla\wedge\nabla V^\rho=\frac12\dd x^\mu\wedge\dd x^\nu[\nabla_\mu,\nabla_\nu]V^\rho, \]
+para un campo vectorial arbitrario $V^\rho$.
+
+Sorprendentemente, el resultado tiene la misma estructura:
+\begin{equation}\label{eq:conmutador}
+\frac12\dd x^\mu\wedge\dd x^\nu[\nabla_\mu,\nabla_\nu]V^\rho=\frac12\dd x^\mu\wedge\dd x^\nu\left(R^\rho{}_{\sigma\mu\nu}V^\sigma-T^\lambda{}_{\mu\nu}\nabla_\lambda V^\rho\right),
+\end{equation}
+pero concuerda con el cálculo anterior solo cuando $T^a=0$.
+
+\textbf{Tarea corta:} Demuestre la Ec.~\eqref{eq:conmutador}.
+
+¿Por qué esta discrepancia? Refleja una distinción matemática fundamental. Para empezar:
+\[ D:\Omega^p\to\Omega^{p+1}, \]
+mientras que $\nabla$ no actúa sobre $\Omega^p$ de esta manera. Incluso si consideramos $\nabla\wedge$, la distinción permanece.
+
+El problema es que $\nabla$ transporta paralelamente todos los índices, incluyendo los índices de forma. En cambio, $D$ no transporta paralelamente los índices de forma: la antisimetrización ya asegura la transformación tensorial correcta. Por lo tanto, en general,
+\[ \nabla\alpha^{(p)}\neq D\alpha^{(p)}. \]
+Por ejemplo, para una 1-forma $A=A_\mu\dd x^\mu$,
+\[ DA=\dd A=\frac12\left(\partial_\mu A_\nu-\partial_\nu A_\mu\right)\dd x^\mu\wedge\dd x^\nu, \]
+pues $A$ no lleva índices internos (de Lorentz).
+
+Sin embargo,
+\begin{align*}
+\nabla\wedge A &= \frac12\left(\nabla_\mu A_\nu-\nabla_\nu A_\mu\right)\dd x^\mu\wedge\dd x^\nu,\\
+&= \dd A-\frac12T^\lambda{}_{\mu\nu}A_\lambda\,\dd x^\mu\wedge\dd x^\nu.
+\end{align*}
+En resumen: ¡$\nabla$ realiza un ``sobretransporte'' innecesario!
+
+\textbf{Tarea corta:} Muestre que cuando la torsión se anula, $\mathring D=\mathring\nabla\wedge$.
+
+Desde un punto de vista moderno de fibrados principales, el operador $\nabla=\partial+\Gamma$ puede parecer anticuado. Sin embargo, es el producto de la notable ingeniosidad matemática desarrollada por Ricci y Levi-Civita antes de que existiera el marco geométrico completo, y sigue siendo indispensable en la relatividad general estándar.
+
+\newpage
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.4\linewidth]{riemann}\end{center}
+Bernhard Riemann (1826--1866) es el hombre que nos enseñó que el espacio mismo podía ser curvo, y que podíamos estudiar esa curvatura desde adentro, sin salir nunca a mirar.
+
+No parecía un revolucionario. Era hijo de un pobre pastor luterano, tímido hasta el sufrimiento, enfermo crónico y tan ansioso por hablar en público que una conferencia podía enfermarlo físicamente. También era amable, modesto y devoto, y parece haber considerado la matemática como una manera de leer el orden del mundo.
+
+Su contribución a este libro es enorme, y vale la pena ser exacto sobre cuál fue. En 1854, para ganarse el derecho a enseñar en Gotinga, Riemann dio una conferencia de prueba, \emph{Sobre las hipótesis que yacen en los fundamentos de la geometría}. Gauss, quien integraba el comité y era casi imposible de impresionar, eligió el más peligroso de los tres temas que Riemann había ofrecido. La conferencia resultante es una de las horas más trascendentales de la historia de la ciencia, y es famosa por una razón extraña: casi no contiene fórmulas. Solo con palabras, Riemann introdujo la idea de variedad, un espacio de cualquier número de dimensiones; la idea de que su geometría queda fijada desde adentro por una regla local de distancia, la métrica; y la idea de que tal espacio puede ser curvo, con la curvatura variando de un punto a otro. Incluso propuso que la curvatura es precisamente la obstrucción que impide aplanar una métrica a la forma euclidiana, y que si el espacio físico es plano es una pregunta para el experimento, no para la lógica.
+
+Eso es lo que Riemann nos dio: el escenario. La variedad, la métrica, el concepto mismo de curvatura intrínseca.
+
+Lo que no nos dio fue la maquinaria para calcular en ese escenario. No hay conexiones en la obra de Riemann, ni derivada covariante, ni transporte paralelo, ni cálculo tensorial. Ni siquiera el objeto explícito de curvatura, lo que estudiaremos en este capítulo, lo escribió nunca en su forma moderna. Se acercó más en un segundo texto, la \emph{Commentatio} de 1861, un ensayo presentado a un premio de París sobre la conducción del calor. Allí, enterradas en una discusión puramente analítica sobre cuándo un sistema de ecuaciones puede llevarse a su forma más simple, se encuentran fórmulas que un lector moderno reconoce de inmediato como el tensor de Riemann. Pero Riemann las escribió casi sin interpretación geométrica, en el lenguaje del calor, y luego las dejó de lado. El premio no fue otorgado. El ensayo quedó sin leer entre sus papeles hasta después de su muerte.
+
+Murió de tuberculosis en 1866, a orillas del lago Maggiore, esperando que el aire italiano lo salvara. Tenía treinta y nueve años.
+
+Encuentro la forma de esta vida casi insoportable. A un hombre enfermo, asustado y amable le entregaron los fundamentos de la geometría del universo, y solo el tiempo para esbozarlos. Todos los demás de esta historia, Christoffel, Ricci, Levi-Civita, Cartan, dedicaron toda una carrera a construir sobre un escenario que Riemann apenas tuvo los años para nombrar.
+\end{recuadro}
+
+\section{Intuiciones sobre curvatura y torsión}
+La curvatura de un espacio puede entenderse de varias maneras, algunas más intuitivas que otras. La comprensión más antigua viene de los sastres y cartógrafos desde tiempos antiguos. Si se toma la superficie de la Tierra y se intenta aplanarla, surge un problema: si no queremos deformar la superficie, se rompe, como la cáscara de una naranja. Esto es similar a la proyección de Goode de la superficie de la Tierra:
+\figura[0.75]{goode}
+Coloquialmente hablando, la superficie de la Tierra tiene un ``déficit de área'' en comparación con su equivalente plano. Los sastres logran un efecto similar usando pinzas antes de coser la ropa: la tela es intrínsecamente plana, pero al cortar una cuña y coser los bordes, el resultado es una superficie con curvatura. El ejemplo más simple de esto es un cono. Se toma un círculo, se corta una cuña, se pegan los bordes y ¡voilà!, se tiene un cono. La diferencia entre una esfera y un cono es que el cono es plano, con toda la curvatura concentrada en su ápice, mientras que una esfera tiene el déficit de área distribuido homogéneamente sobre toda su superficie. Sin embargo, ambos poseen un déficit de área.
+
+Una superficie de este tipo, que tiene un déficit de área, se llama una superficie de \textbf{curvatura positiva}.
+
+A la inversa, se puede hacer lo opuesto: tomar un círculo, hacer un corte e insertar una cuña. El resultado es una superficie peculiar que tiene un ``exceso de área''. Se puede intentar aplanarla, pero siempre se arrugará en alguna parte. Este truco también es muy usado por los sastres para hacer vestidos. Otro ejemplo es una silla de montar. Este tipo de superficie, que tiene un exceso de área, se llama una superficie de \textbf{curvatura negativa}.
+
+Estas perspectivas fueron usadas por Gauss para describir la curvatura de superficies bidimensionales. Podemos trabajar extensamente en esta línea y extender estas ideas a dimensiones superiores (lo que nos llevaría de inmediato a un tema fascinante, el de los invariantes topológicos), pero sería algo engorroso.
+
+Una manera equivalente de entender la curvatura es a través del transporte paralelo a lo largo de dos caminos distintos. El concepto de curvatura como déficit de área es equivalente al de curvatura como transporte paralelo. Por falta de tiempo, no demostraré esta equivalencia, pero el efecto es fácilmente visible en un cono bidimensional. Cuando un vector se transporta alrededor de un lazo cerrado que no incluye el ápice, el vector no cambia bajo transporte paralelo. Sin embargo, cuando el vector se transporta alrededor de un lazo cerrado que sí incluye el ápice, se rota bajo transporte paralelo precisamente por el déficit angular del cono, que mide el área faltante. Ambos conceptos miden lo mismo.
+
+Sí, en efecto es posible hacer lazos cerrados y medir cómo cambia un vector al hacerlo; el resultado será proporcional a $R^\rho{}_{\sigma\mu\nu}$. Esta es una manera bastante elegante de estudiar el problema, aunque algo engorrosa. Para una deducción completa en esta línea, véase el libro \emph{General Relativity} de Robert Wald.
+
+El camino que hemos adoptado es aún más directo: considerar el conmutador de derivadas covariantes. Esto es algo que está exactamente a medio camino entre la idea de déficit de área y la idea de transporte paralelo. Lo que consideramos son autoparalelas que se intersecan en un punto $p$ del espacio; una está parametrizada por $\lambda$ y la otra por $\mu$. Cada una tiene vectores tangentes $\vec L=\frac{\partial X^\mu}{\partial\lambda}\partial_\mu$ y $\vec M=\frac{\partial Y^\mu}{\partial\mu}\partial_\mu$, respectivamente. Estos vectores se transportan paralelamente a lo largo de la curva opuesta por una distancia afín $\epsilon\mu$ y $\epsilon\lambda$, formando un ``paralelogramo'',
+\figura[0.50]{paralelogramo}
+Es posible mostrar que lo que mide precisamente la diferencia entre transportar paralelamente un vector $\vec V=V^\rho\partial_\rho$ a lo largo de un lado de este paralelogramo y a través del otro es la expresión
+\[ L^\mu M^\nu[\nabla_\mu,\nabla_\nu]V^\rho=L^\mu M^\nu R^\rho{}_{\sigma\mu\nu}V^\sigma-L^\mu M^\nu T^\lambda{}_{\mu\nu}\nabla_\lambda V^\rho. \]
+El término $L^\mu M^\nu R^\rho{}_{\sigma\mu\nu}V^\sigma$ mide el cambio en el vector al tomar caminos distintos. El término $-L^\mu M^\nu T^\lambda{}_{\mu\nu}\nabla_\lambda V^\rho$ da cuenta del hecho de que, en general, al usar el concepto de transporte paralelo dado por $\nabla=\dd x^\mu\nabla_\mu$, el paralelogramo ni siquiera se cierra, sino que llega a puntos distintos del espacio.
+
+Usualmente, los espacios estudiados en la Relatividad General clásica tienen torsión nula, $T^\lambda{}_{\mu\nu}=0$. En este caso, $\nabla=\dd x^\mu\nabla_\mu$ o $D=\dd x^\mu D_\mu$ son completamente equivalentes, y el ``sobretransporte'' de $\nabla=\dd x^\mu\nabla_\mu$ no tiene consecuencias. Sin embargo, en general la torsión sí puede existir (especialmente en presencia de campos fermiónicos), y los dos conceptos de derivada simplemente no son equivalentes.
+
+El equivalente torsional del cono (es decir, un defecto de torsión) puede visualizarse como una escalera de caracol; algo parecido a la superficie de Riemann correspondiente a $\log z$ en el plano complejo,
+\figura[0.45]{escalera_caracol}
+Sobre el eje tenemos un defecto de torsión; cualquier conmutador que no encierre el eje se cierra bien sobre sí mismo. Pero cuando el conmutador incluye el eje, de un lado terminamos ``un escalón más arriba'' y del otro lado ``un escalón más abajo''.
+
+\subsection{Contorsión}
+Hasta ahora no hemos explicado cómo determinar la conexión. Ahora lo haremos y aprenderemos a calcular $\Gamma^\lambda{}_{\mu\nu}$ y $\omega^{ab}$.
+
+Sea $\omega^{ab}$ una conexión de espín que satisface la compatibilidad métrica (es decir, $\omega^{ab}=-\omega^{ba}$) sobre un espacio que posee una 2-forma de torsión $T^a$.
+
+Separaremos $\omega^{ab}$ en dos piezas,
+\[ \omega^{ab}=\mathring\omega^{ab}+\kappa^{ab}, \]
+donde $\mathring\omega^{ab}$ es tal que su torsión correspondiente se anula
+\[ \dd e^a+\mathring\omega^a{}_b\wedge e^b=0, \]
+y $\kappa^{ab}$ es una 1-forma tensorial de $SO(d-\eta_-,\eta_-)$.
+
+Esto significa que la torsión está dada por
+\begin{align}
+T^a &= \dd e^a+\omega^a{}_b\wedge e^b,\nonumber\\
+&= \dd e^a+\left(\mathring\omega^a{}_b+\kappa^a{}_b\right)\wedge e^b,\nonumber\\
+&= \kappa^a{}_b\wedge e^b.\label{eq:T-kappa}
+\end{align}
+La 1-forma $\kappa^a{}_b=\kappa^a{}_{bc}e^c$ se llama la \textbf{contorsión}, y codifica toda la información de la 2-forma de torsión.
+
+En efecto, escribamos todo en la base ortonormal. Tenemos
+\[ T^a=\frac12T^a{}_{bc}\,e^b\wedge e^c, \]
+donde $T^a{}_{bc}=-T^a{}_{cb}$ y donde $\kappa_{abc}=-\kappa_{bac}$ debido a la hipótesis de compatibilidad métrica. Teniendo todo esto en cuenta, tenemos
+\begin{align*}
+\frac12T^a{}_{bc}\,e^b\wedge e^c &= \kappa^a{}_{bc}\,e^c\wedge e^b,\\
+\frac12T^a{}_{bc}\,e^b\wedge e^c &= -\kappa^a{}_{bc}\,e^b\wedge e^c,\\
+\frac12T^a{}_{bc}\,e^b\wedge e^c &= -\frac12\left(\kappa^a{}_{bc}-\kappa^a{}_{cb}\right)e^b\wedge e^c.
+\end{align*}
+y por lo tanto,
+\[ \kappa_{abc}-\kappa_{acb}=-T_{abc}. \]
+El truco para resolver las componentes de la contorsión está en considerar permutaciones cíclicas de esta ecuación,
+\begin{align*}
+\kappa_{abc}-\kappa_{acb} &= -T_{abc},\\
+\kappa_{bca}-\kappa_{bac} &= -T_{bca},\\
+\kappa_{cab}-\kappa_{cba} &= -T_{cab},
+\end{align*}
+y sumar las ecuaciones en la forma $++-$:
+\begin{align*}
+(\kappa_{abc}-\kappa_{acb})+(\kappa_{bca}-\kappa_{bac})-(\kappa_{cab}-\kappa_{cba}) &= -T_{abc}-T_{bca}+T_{cab},\\
+\kappa_{abc}-\kappa_{bac}+\kappa_{bca}+\kappa_{cba}-\kappa_{cab}-\kappa_{acb} &= -T_{abc}-T_{bca}+T_{cab},\\
+\kappa_{abc}-\kappa_{bac}+\kappa_{bca}+\kappa_{cba}-\kappa_{cab}-\kappa_{acb} &= T_{bac}-T_{abc}+T_{cab}.
+\end{align*}
+Como $\kappa_{ab}+\kappa_{ba}=0$, tenemos
+\[ 2\kappa_{abc}=T_{bac}-T_{abc}+T_{cab}, \]
+y por lo tanto,
+\begin{align}
+\kappa_{ab} &= \kappa_{abc}\,e^c\nonumber\\
+&= \frac12\left(T_{bac}-T_{abc}+T_{cab}\right)e^c.\label{eq:kappa}
+\end{align}
+Para determinar completamente la conexión, ahora necesitamos descubrir la parte de la conexión libre de torsión, $\mathring\omega^{ab}$. A primera vista, esto puede parecer complicado, pero no es demasiado difícil.
+
+Primero que nada, notemos que al definir los vielbeins $e^a$ como una base ortonormal de 1-formas sobre la variedad, tenemos una gran riqueza de información. En ese caso, como ya vimos en la ec.~\eqref{eq:de}, siempre podemos escribir
+\[ \dd e^c=-\frac12C_{ab}{}^c(x)\,e^a\wedge e^b. \]
+Estos ``coeficientes de estructura''\footnote{Recordemos que estos coeficientes son la generalización a una variedad arbitraria de las constantes de estructura. Satisfacen $[\hat e_a(x),\hat e_b(x)]=C_{ab}{}^c(x)\,\hat e_c$. En el caso de una variedad de grupo, estos $C_{ab}{}^c$ son constantes.} $C_{ab}{}^c=-C_{ba}{}^c$ claramente no son tensores de Lorentz y, en general, NO son constantes. Pueden calcularse fácilmente mediante
+\begin{align*}
+C_{ab}{}^c(x) &= -\left(\partial_\mu e^c{}_\nu-\partial_\nu e^c{}_\mu\right)e_a{}^\mu e_b{}^\nu,\\
+&= \left(e_a{}^\mu\partial_\mu e_b{}^\nu-e_b{}^\mu\partial_\mu e_a{}^\nu\right)e^c{}_\nu.
+\end{align*}
+Sin embargo, estos coeficientes $C_{ab}{}^c(x)$ son clave para entender $\mathring\omega^{ab}$. En efecto, tenemos
+\begin{align*}
+\dd e^a+\mathring\omega^a{}_b\wedge e^b &= 0,\\
+-\frac12C_{bc}{}^a\,e^b\wedge e^c+\mathring\omega^a{}_{bc}\,e^c\wedge e^b &= 0,\\
+-\frac12\left(C_{bc}{}^a+\mathring\omega^a{}_{bc}-\mathring\omega^a{}_{cb}\right)e^b\wedge e^c &= 0,
+\end{align*}
+y por lo tanto
+\[ \mathring\omega_{abc}-\mathring\omega_{acb}=-C_{bca}. \]
+A partir de esta ecuación, es posible despejar $\mathring\omega_{ab}$ usando nuevamente el truco de la permutación cíclica,
+\begin{align*}
+\mathring\omega_{abc}-\mathring\omega_{acb} &= -C_{bca},\\
+\mathring\omega_{bca}-\mathring\omega_{bac} &= -C_{cab},\\
+\mathring\omega_{cab}-\mathring\omega_{cba} &= -C_{abc},
+\end{align*}
+y sumando con los signos $(+,+,-)$,
+\[ \mathring\omega_{abc}-\mathring\omega_{acb}+\mathring\omega_{bca}-\mathring\omega_{bac}-\left(\mathring\omega_{cab}-\mathring\omega_{cba}\right)=-C_{bca}-C_{cab}+C_{abc}. \]
+Usando la antisimetría de $\mathring\omega_{ab}$,
+\[ 2\mathring\omega_{abc}=C_{abc}-C_{bca}-C_{cab}, \]
+y por lo tanto
+\[ \mathring\omega_{ab}=\frac12\left(C_{abc}-C_{bca}-C_{cab}\right)e^c. \]
+Como $C_{abc}=-C_{bac}$, podemos escribir una expresión explícitamente antisimétrica para $\mathring\omega_{ab}$,
+\begin{equation}\label{eq:omega-anillo}
+\mathring\omega_{ab}=\frac12\left(C_{abc}+C_{cba}-C_{cab}\right)e^c.
+\end{equation}
+Con esto, tenemos una expresión general para la conexión,
+\begin{align*}
+\omega_{ab} &= \mathring\omega_{ab}+\kappa_{ab}\\
+&= \frac12\left[C_{abc}+C_{cba}-C_{cab}+T_{bac}-T_{abc}+T_{cab}\right]e^c.
+\end{align*}
+Ahora, la pregunta es cómo expresamos todo esto en la base coordenada. Ocurre algo muy interesante. Usando el ``postulado del vielbein'' $\partial_\mu e^a{}_\nu+\omega^a{}_{b\mu}e^b{}_\nu-\Gamma^\lambda{}_{\mu\nu}e^a{}_\lambda=0$, concluimos que la conexión $\Gamma^\lambda{}_{\mu\nu}$ correspondiente a $\mathring\omega_{ab}$ no es otra que nuestro viejo amigo Christoffel de las geodésicas,
+\[ \mathring\Gamma^\lambda{}_{\mu\nu}=\frac12g^{\lambda\rho}\left(\partial_\mu g_{\nu\rho}+\partial_\nu g_{\mu\rho}-\partial_\rho g_{\mu\nu}\right). \]
+Esto significa que una partícula puntual clásica solo se ve afectada por la parte no torsional de la geometría, independientemente de si el espacio tiene torsión o no.
+
+Usando el postulado del vielbein, es posible demostrar que la conexión $\Gamma$ puede escribirse como la suma de una parte simétrica y una antisimétrica,
+\[ \Gamma^\lambda{}_{\mu\nu}=\Gamma^{\lambda(+)}{}_{\mu\nu}+\Gamma^{\lambda(-)}{}_{\mu\nu}, \]
+con
+\begin{align*}
+\Gamma^{\lambda(+)}{}_{\mu\nu} &= \mathring\Gamma^\lambda{}_{\mu\nu}+\frac12\left(T_\nu{}^\lambda{}_\mu+T_\mu{}^\lambda{}_\nu\right),\\
+\Gamma^{\lambda(-)}{}_{\mu\nu} &= \frac12\left(\Gamma^\lambda{}_{\mu\nu}-\Gamma^\lambda{}_{\nu\mu}\right)=\frac12T^\lambda{}_{\mu\nu}.
+\end{align*}
+Al separar la conexión como
+\[ \omega^{ab}=\mathring\omega^{ab}+\kappa^{ab}, \]
+esto induce también una separación de la curvatura como
+\begin{align*}
+R^{ab} &= \dd\left(\mathring\omega^{ab}+\kappa^{ab}\right)+\left(\mathring\omega^a{}_c+\kappa^a{}_c\right)\wedge\left(\mathring\omega^{cb}+\kappa^{cb}\right),\\
+&= \dd\mathring\omega^{ab}+\mathring\omega^a{}_c\wedge\mathring\omega^{cb}+\dd\kappa^{ab}+\mathring\omega^a{}_c\wedge\kappa^{cb}+\kappa^a{}_c\wedge\mathring\omega^{cb}+\kappa^a{}_c\wedge\kappa^{cb},\\
+&= \mathring R^{ab}+\mathring D\kappa^{ab}+\kappa^a{}_c\wedge\kappa^{cb},
+\end{align*}
+es decir, siempre es posible separar la curvatura de Lorentz como la curvatura de Riemann más términos relacionados con la contorsión.
+
+\section{La coderivada}
+Para definir conceptos como las leyes de conservación y el operador de ondas, debemos introducir un par de operadores nuevos que involucran con ingenio el dual de Hodge.
+
+El primer operador\footnote{\emph{Wave operators, torsion, and Weitzenböck identities}, Barrientos, J., Izaurieta, F., Rodríguez, E., Valdivia, O., General Relativity and Gravitation, 2022, 54(3), 26.} que introduciremos es el operador de contracción generalizado
+\[ I_{a_1\cdots a_q}:\Omega^p\left(M^{(d)}\right)\to\Omega^{p-q}\left(M^{(d)}\right), \]
+que se define mediante
+\[ I_{a_1\cdots a_q}=(-1)^{(d-p)(p-q)+\eta_-}\,*\left(e_{a_1}\wedge\cdots\wedge e_{a_q}\wedge*\right). \]
+Es posible demostrar que sobre una $p$-forma $\alpha=\frac1{p!}\alpha_{\mu_1\cdots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}$, este operador actúa como
+\[ I_{a_1\cdots a_q}\alpha=e_{a_1}{}^{\mu_1}\cdots e_{a_q}{}^{\mu_q}\frac1{(p-q)!}\alpha_{\mu_1\cdots\mu_q\nu_1\cdots\nu_{p-q}}\dd x^{\nu_1}\wedge\cdots\wedge\dd x^{\nu_{p-q}}. \]
+Estos operadores tienen una multitud de propiedades interesantes; en particular, son invertibles,
+\[ \frac{(p-q)!}{p!}e^{a_1}\wedge\cdots\wedge e^{a_q}\wedge I_{a_1\cdots a_q}\alpha=\alpha. \]
+El caso $q=1$,
+\[ I_a:\Omega^p\left(M^{(d)}\right)\to\Omega^{p-1}\left(M^{(d)}\right), \]
+puede demostrarse que satisface la regla de Leibniz,
+\[ I_a(P\wedge Q)=I_aP\wedge Q+(-1)^pP\wedge I_aQ \]
+donde $P$ es una $p$-forma y $Q$ es una $q$-forma.
+
+El segundo operador que estudiaremos fue creado por Sir William Hodge, y se llama la \textbf{coderivada}
+\[ \dd^\dagger:\Omega^p\left(M^{(d)}\right)\to\Omega^{p-1}\left(M^{(d)}\right) \]
+que está dada explícitamente por
+\[ \dd^\dagger=-(-1)^{d(p+1)+\eta_-}\,*(\dd*). \]
+Este operador es nilpotente $\left(\dd^\dagger\right)^2=0$, pero no satisface la regla de Leibniz. Análogamente a lo que ocurre con el operador $\dd$, una forma que satisface $\dd^\dagger\alpha=0$ se llama \textbf{co-cerrada}, y $\beta=\dd^\dagger\alpha$ se llama \textbf{co-exacta}.
+
+Se puede demostrar que este operador $\dd^\dagger$ satisface la relación
+\begin{equation}\label{eq:coderivada}
+\dd^\dagger=-I_a\mathring DI^a,
+\end{equation}
+donde debemos tener cuidado de usar la derivada covariante libre de torsión $\mathring D$, independientemente de si la torsión se anula o no en nuestra variedad. Esto implica que sobre una $p$-forma $\Phi$, tenemos
+\begin{equation}
+\dd^\dagger\Phi=-\frac1{(p-1)!}\mathring\nabla^\lambda\Phi_{\lambda\mu_1\cdots\mu_{p-1}}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_{p-1}}.
+\end{equation}
+En términos de estos operadores $I_a$ y $\dd^\dagger$, estudiaremos algunas operaciones usadas a menudo en teorías de campos.
+
+\subsection{Electrodinámica, ondas y la identidad de Weitzenböck}
+El ejemplo más elegante del uso de estos operadores lo da la electrodinámica clásica en $d$ dimensiones. Dado un potencial 1-forma $A=A_\mu\dd x^\mu$, su 2-forma de intensidad de campo corresponde a $F=\dd A$, mientras que las fuentes están codificadas por la 1-forma de densidad de corriente $J=J_\mu\dd x^\mu$. En términos de estas formas, las ecuaciones de Maxwell con fuentes son simplemente
+\begin{equation}
+\dd^\dagger F=\mu_0J,
+\end{equation}
+mientras que la ley de Faraday y la ausencia de monopolos magnéticos se expresan mediante la identidad trivial
+\begin{equation}
+\dd F=\dd^2A=0.
+\end{equation}
+El operador $\dd^\dagger$ aplicado a 1-formas es extremadamente útil. Primero que nada, el gauge de Lorenz corresponde a $\dd^\dagger A=0$. Más importante aún, la conservación de la corriente (la ecuación de continuidad) corresponde a
+\begin{equation}
+\dd^\dagger J=0.
+\end{equation}
+Conceptualmente, esta es una formulación elegante. Exigir $\dd^\dagger J=0$ equivale a $\dd*J=0$, y usando el teorema de Stokes generalizado, tenemos
+\begin{equation}
+\int_{M^{(d)}}\dd*J=\int_{\partial M^{(d)}}B^**J=0.
+\end{equation}
+La expresión $\int_{\partial M^{(d)}}B^**J$ corresponde exactamente al flujo de $J$ a través de la frontera espaciotemporal de $M^{(d)}$; por lo tanto, la conservación de $J$ significa que este flujo se anula.
+
+Es posible demostrar que, independientemente de si la torsión en $M^{(d)}$ se anula, tenemos
+\begin{equation}
+\dd^\dagger J=-I_a\mathring DI^aJ=-\mathring\nabla_\lambda J^\lambda=-\frac1{\sqrt{|g|}}\partial_\lambda\left(\sqrt{|g|}J^\lambda\right).
+\end{equation}
+Esto significa que la conservación de la corriente (y el electromagnetismo clásico en su conjunto) no se ve afectada por la posible presencia de torsión.
+
+En términos de la coderivada $\dd^\dagger$, el matemático William Hodge también introdujo un hermoso operador de ondas para $p$-formas\footnote{Muy a menudo se lo llama operador de de Rham en lugar de operador de Hodge, por el uso extensivo que el matemático Georges de Rham hizo de él. Obedeceremos esta tradición, pero es importante remarcar que el operador fue introducido por Hodge.},
+\begin{equation}
+\square_{\mathrm{dR}}:\Omega^p\left(M^{(d)}\right)\to\Omega^p\left(M^{(d)}\right),
+\end{equation}
+dado por
+\begin{equation}
+\square_{\mathrm{dR}}=\dd\dd^\dagger+\dd^\dagger\dd,
+\end{equation}
+que es exactamente el operador correcto para describir ondas electromagnéticas en una geometría curva. Para verlo, consideremos las ecuaciones de Maxwell en el vacío,
+\begin{equation}
+\dd^\dagger\dd A=0
+\end{equation}
+y la fijación de gauge de Lorenz\footnote{Este gauge fue introducido por el físico danés Ludvig Lorenz (sin ``t'') en 1867, al resolver por primera vez las ecuaciones de Maxwell considerando efectos de retardo debidos a la velocidad finita de la luz. No debe confundirse con el físico holandés Hendrik Lorentz (con ``t''), quien en 1867 tenía solo 14 años.} $\dd^\dagger A=0$,
+\begin{equation}
+\left(\dd^\dagger\dd+\dd\dd^\dagger\right)A=0.
+\end{equation}
+De manera similar, en términos de $F$ y en el vacío, podemos escribir
+\begin{align}
+\dd^\dagger F &= 0,\\
+\dd F &= 0,
+\end{align}
+y por lo tanto
+\begin{equation}
+\left(\dd^\dagger\dd+\dd\dd^\dagger\right)F=0
+\end{equation}
+Estas ecuaciones muestran que el operador introducido por Hodge es el elegido por el electromagnetismo, pero se ve muy distinto de lo que un físico llamaría un operador de ondas. En general, los físicos usarán el operador de Bochner, dado por algo como
+\[ \square_B=-\mathring\nabla^\lambda\mathring\nabla_\lambda. \]
+Para aclarar este misterio, el primer paso es revisar la relación entre $\nabla=\partial+\Gamma$ y $D=\dd+\omega$. En particular, puede parecer sorprendente que $\nabla$ funcione tan bien a pesar de no estar definido en términos de un fibrado principal. Más llamativo aún:
+\begin{equation}
+D:\Omega^p\to\Omega^{p+1},
+\end{equation}
+mientras que
+\begin{equation}
+\nabla:\Omega^p\to\Omega^p,
+\end{equation}
+de modo que ambos operadores son genuinamente distintos, a pesar de nuestros esfuerzos por hacerlos coincidir.
+
+Para entender mejor esta diferencia, introduzcamos un nuevo operador derivada,
+\begin{equation}
+D_a:\Omega^p\to\Omega^p,
+\end{equation}
+definido por
+\begin{equation}\label{eq:Da}
+D_a=DI_a+I_aD.
+\end{equation}
+Puede demostrarse que este operador satisface la regla de Leibniz sin correcciones de signo:
+\begin{equation}
+D_a\left(\alpha^{(p)}\wedge\beta^{(q)}\right)=D_a\alpha^{(p)}\wedge\beta^{(q)}+\alpha^{(p)}\wedge D_a\beta^{(q)}.
+\end{equation}
+Más importante aún, aplicando $D_a$ a una $p$-forma y usando el llamado postulado del vielbein, se sigue que
+\begin{equation}
+D_a=e_a{}^\mu\nabla_\mu+I_aT^b\wedge I_b.
+\end{equation}
+Por lo tanto, ambos operadores $\nabla_\mu$ y $D_a$ coinciden cuando (1) la torsión se anula
+\begin{equation}
+\mathring D_a=\mathring\nabla_a,
+\end{equation}
+y (2) cuando se aplica sobre 0-formas. Por eso $\mathring\nabla_a$ funciona tan bien: está relacionado con la derivada covariante de Lorentz a través de la definición ec.~\eqref{eq:Da}. De la misma manera, por eso funciona la condición ec.~\eqref{eq:DV-nablaV}: los vectores son 0-formas.
+
+Así, tenemos tres operadores derivada que obedecen la regla de Leibniz:
+\begin{align}
+D &: \Omega^p\to\Omega^{p+1},\\
+I_a &: \Omega^p\to\Omega^{p-1},\\
+D_a &: \Omega^p\to\Omega^p,\\
+&\phantom{:}\nonumber\\[-1.5ex]
+\label{eq:vacio640}
+\end{align}
+En cálculos prácticos de física, cuando tenemos conjuntos de operadores como estos, es extremadamente útil tener un álgebra de operadores, para saber cómo (anti)conmutan. Es directo demostrar que estos operadores satisfacen la siguiente superálgebra abierta\footnote{Aquí ``abierta'' significa que tiene funciones de estructura y no constantes de estructura, y ``super'' significa que incluye conmutadores y anticonmutadores: el operador $D_a$ es un operador ``bosónico'', mientras que $D$ e $I_a$ tienen un carácter ``fermiónico''.}:
+\begin{align}
+\{I_a,D\} &= D_a\label{eq:alg1}\\
+\{I_a,I_b\} &= 0\\
+\{D,D\} &= 2D^2\\
+[I_a,D_b] &= -T^c{}_{ab}I_c\\
+[D,D_b] &= D^2I_b-I_bD^2\\
+[D_a,D_b] &= I_{ab}D^2+D^2I_{ab}+I_aD^2I_b-I_bD^2I_a-DT^c{}_{ab}\wedge I_c-T^c{}_{ab}D_c.\label{eq:alg6}
+\end{align}
+Aquí los $D^2$ crean términos de curvatura de Lorentz, y es directo verificar que al actuar sobre vectores (0-formas) la ec.~\eqref{eq:alg6} se reduce a la ec.~\eqref{eq:conmutador}. Como tarea corta, puede intentar deducir usted mismo esta superálgebra abierta. Es simple y bastante instructivo.
+
+Entonces, usando estas herramientas analicemos $\left(\dd^\dagger\dd+\dd\dd^\dagger\right)\Phi^{(p)}$ e intentemos descomponerlo en términos de $D_a$. Primero que nada, recordando que $\dd^\dagger=-I_a\mathring DI^a$ tenemos
+\begin{align}
+\left(\dd^\dagger\dd+\dd\dd^\dagger\right)\Phi^{(p)} &= -\left(I_a\mathring DI^a\mathring D+\mathring DI_a\mathring DI^a\right)\Phi^{(p)},\\
+&= -\left(\left[\mathring D_a-\mathring DI_a\right]I^a\mathring D+\left[\mathring D_a-I_a\mathring D\right]\mathring DI^a\right)\Phi^{(p)}.
+\end{align}
+Como $I_aI^a=0$,
+\begin{align}
+\left(\dd^\dagger\dd+\dd\dd^\dagger\right)\Phi^{(p)} &= -\left(\mathring D_aI^a\mathring D+\mathring D_a\mathring DI^a-I_a\mathring D^2I^a\right)\Phi^{(p)},\\
+&= -\mathring D_a\mathring D^a\Phi^{(p)}+I_a\mathring D^2I^a\Phi^{(p)}.
+\end{align}
+La relación
+\begin{equation}\label{eq:weitzenbock}
+\dd^\dagger\dd+\dd\dd^\dagger=-\mathring D_a\mathring D^a+I_a\mathring D^2I^a,
+\end{equation}
+entre los dos operadores de onda $\square_{\mathrm{dR}}=\dd^\dagger\dd+\dd\dd^\dagger$ (el laplaciano de de Rham) y $\square_B=-\mathring D_a\mathring D^a$ (el laplaciano de Bochner), se conoce como la \textbf{identidad de Weitzenböck}. La hemos escrito aquí de una forma inusualmente compacta y práctica; sin embargo, en la mayor parte de la literatura aparece expresada en componentes, donde los términos de curvatura se expanden de una manera mucho más engorrosa.
+
+Naturalmente, esas contribuciones de curvatura surgen enteramente de $I_a\mathring D^2I^a$. De hecho,
+\begin{align}
+\left(\dd^\dagger\dd+\dd\dd^\dagger\right)\Phi^{(p)} &= -\mathring D_a\mathring D^a\Phi^{(p)}+I_a\left(\mathring R^a{}_b\wedge I^b\right)\Phi^{(p)}\\
+&= -\mathring D_a\mathring D^a\Phi^{(p)}+I_a\mathring R^a{}_b\wedge I^b\Phi^{(p)}+\mathring R^{ab}\wedge I_aI_b\Phi^{(p)},\\
+&= -\mathring D_a\mathring D^a\Phi^{(p)}+I_a\mathring R^a{}_b\wedge I^b\Phi^{(p)}-\mathring R^{ab}\wedge I_{ab}\Phi^{(p)}
+\end{align}
+Aquí,
+\begin{align}
+I_a\mathring R^a{}_b &= \mathring R^a{}_{bac}e^c,\\
+&= \mathring R_{bc}e^c,
+\end{align}
+donde este $\mathring R_{bc}$ es el tensor de Ricci.
+
+Volviendo al ejemplo electromagnético, tenemos para $A$
+\begin{align}
+\left(\dd^\dagger\dd+\dd\dd^\dagger\right)A &= -\mathring D_a\mathring D^aA+I_a\mathring R^a{}_bI^bA,\\
+&= \left(-\mathring\nabla_\nu\mathring\nabla^\nu A_\mu+\mathring R_{\mu\nu}A^\nu\right)\dd x^\mu,
+\end{align}
+y para $F$ tenemos
+\begin{align}
+\left(\dd^\dagger\dd+\dd\dd^\dagger\right)F &= -\mathring D_a\mathring D^aF+I_a\mathring R^a{}_b\wedge I^bF-\mathring R^{ab}I_{ab}F,\\
+&= \frac12\left(-\mathring\nabla^\lambda\mathring\nabla_\lambda F_{\mu\nu}+\mathring R_{\lambda\mu}F^\lambda{}_\nu-\mathring R_{\lambda\nu}F^\lambda{}_\mu-\mathring R_{\rho\sigma\mu\nu}F^{\rho\sigma}\right)\dd x^\mu\wedge\dd x^\nu.
+\end{align}
+Por lo tanto, las ondas electromagnéticas en el vacío sobre un espaciotiempo curvo obedecen
+\begin{equation}\label{eq:onda-A}
+-\mathring\nabla_\nu\mathring\nabla^\nu A_\mu+\mathring R_{\mu\nu}A^\nu=0,
+\end{equation}
+en términos del potencial vector, o
+\begin{equation}\label{eq:onda-F}
+-\mathring\nabla^\lambda\mathring\nabla_\lambda F_{\mu\nu}+\mathring R_{\lambda\mu}F^\lambda{}_\nu-\mathring R_{\lambda\nu}F^\lambda{}_\mu-\mathring R_{\rho\sigma\mu\nu}F^{\rho\sigma}=0,
+\end{equation}
+en términos de la intensidad de campo. Note que la torsión no juega ningún papel aquí: las ondas electromagnéticas son completamente ajenas a ella. En otras palabras, el campo electromagnético clásico es sensible solo a la parte métrica de la geometría: ``el lente torsional'' no existe.
+
+En este punto, debemos hacer contacto con la realidad física. En escenarios astrofísicos realistas, la longitud de onda de la luz $\lambda$ y la escala de longitud característica de variación de la geometría del espaciotiempo $L$ son enormemente distintas. Esto se cuantifica mediante el parámetro eikonal
+\begin{equation}
+\epsilon=\frac\lambda L\ll10^{-20}.
+\end{equation}
+En general, los términos de curvatura $\mathring R$ son de orden $\epsilon^2$ respecto del término dominante $-\mathring\nabla^\lambda\mathring\nabla_\lambda$, de modo que sus efectos suelen ser despreciables. En este caso, se sigue de las relaciones de dispersión asociadas con las Ecs.~\eqref{eq:onda-A} y~\eqref{eq:onda-F} que las ondas electromagnéticas se propagan a lo largo de geodésicas nulas libres de torsión (exactamente como se espera). Sin embargo, en la situación extrema e hipotética en que las dos escalas de longitud se vuelven comparables, $\epsilon\sim1$, la geometría del espaciotiempo actuaría como un medio y modificaría la relación de dispersión. ¡Entonces, incluso en el vacío, las ondas electromagnéticas ya no se propagarían a la velocidad de la luz!
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.3\linewidth]{weitzenbock}\end{center}
+Roland Weitzenböck (1885--1955) fue un brillante matemático austríaco que trabajó la mayor parte de su vida en la Universidad de Ámsterdam. Traumatizado por su servicio en la Primera Guerra Mundial, desarrolló un odio irracional hacia los franceses (al borde de la paranoia). A pesar de esto, y a pesar de que probablemente odiaba a Élie Cartan por ser francés, hizo contribuciones notables a la geometría, incluida la formulación de la conexión de Weitzenböck usada en la gravedad teleparalela. Aun así, en uno de sus libros de geometría las primeras letras de cada oración de la introducción forman ``nieder mit den Franzosen'', es decir, ``abajo los franceses''. Era una extraña mezcla de genio matemático y locura nacionalista.
+
+Lamentablemente, cuando estalló la Segunda Guerra Mundial, sus obsesiones nacionalistas resurgieron en su viejo ánimo, y se unió al Partido Nazi en los Países Bajos ocupados. Paradójicamente, intentó ayudar a veteranos judíos alemanes que habían luchado a su lado en la Primera Guerra Mundial; por supuesto, esto le trajo serios problemas con las autoridades. Su vida terminó trágicamente: durante la guerra, una bomba aliada alcanzó su casa aislada (con mayor probabilidad por accidente), matando a su esposa y a uno de sus hijos. Después de la guerra lamentó abiertamente sus acciones y reconoció cuán equivocado había estado, pero el daño era irreversible: murió solo, olvidado y despreciado.
+
+Irónicamente, ni siquiera sabemos si alguna vez escribió la identidad que hoy lleva su nombre. No aparece en ninguna de sus obras conocidas, y es bastante probable que la fórmula haya sido introducida más tarde por Bochner o Lichnerowicz. Quienquiera que la haya escrito, en la literatura la identidad suele expresarse como
+\[ \square_{\mathrm{dR}}=\square_B+(\text{largo y engorroso enredo de términos de curvatura}). \]
+¿Por qué la atribución errónea? ¿Por qué nadie quiso reclamar la autoría de una identidad tan útil? No lo sabemos; quizás apareció en alguna conferencia perdida de Weitzenböck, o quizás alguien la asoció por error con su trabajo sobre gravedad teleparalela. Mi sospecha personal es que alguien se burló de sus obsesiones irracionales poniendo su nombre a una expresión famosamente larga y desordenada.
+
+Hoy en día, a personas como él a menudo se las ``cancela'': se las borra de la memoria como si nunca hubieran existido. Creo que deberíamos hacer lo contrario. Estas vidas nos recuerdan que las personas están llenas de luz y de oscuridad, capaces de una creatividad notable y de errores terribles al mismo tiempo. Nos recuerdan que incluso los mejores entre nosotros pueden caer. En general, prefiero ver las cosas como lo hizo el físico y antipoeta chileno Nicanor Parra al hablar de sí mismo en su \emph{Epitafio}: como una mezcla de ingredientes que no se llevan bien, mitad ángel y mitad bestia. (Omito aquí los versos originales por tratarse de una obra con derechos vigentes; vale la pena leerlos completos.)
+\end{recuadro}
+
+\section{Tarea del capítulo 6}
+\begin{enumerate}
+\item \facil Demuestre que para una $p$-forma $P^a=\frac1{p!}P^a{}_{\mu_1\cdots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}$ se tiene que
+\[ D^2P^a=R^a{}_b\wedge P^b \]
+con
+\[ R^a{}_b=\dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b. \]
+
+\item \medio A partir de la ley de transformación $SO(d-\eta_-,\eta_-)$ para $\omega^a{}_b$, demuestre que $R^a{}_b=\dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b$ es un tensor de $SO(d-\eta_-,\eta_-)$.
+
+\item \medio Demuestre que para $SO(2)$, $R^a{}_b=\dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b$ y $F=\dd A$ son equivalentes.
+
+\item \medio Usando el ``postulado de la tétrada'' demuestre que
+\begin{align*}
+R^a{}_b &= \frac12e^a{}_\rho e_b{}^\sigma R^\rho{}_{\sigma\mu\nu}\dd x^\mu\wedge\dd x^\nu,\\
+T^a &= \frac12e^a{}_\lambda T^\lambda{}_{\mu\nu}\dd x^\mu\wedge\dd x^\nu,
+\end{align*}
+con
+\begin{align*}
+R^\rho{}_{\sigma\mu\nu} &= \partial_\mu\Gamma^\rho{}_{\nu\sigma}-\partial_\nu\Gamma^\rho{}_{\mu\sigma}+\Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma},\\
+T^\lambda{}_{\mu\nu} &= \Gamma^\lambda{}_{\mu\nu}-\Gamma^\lambda{}_{\nu\mu}.
+\end{align*}
+
+\item \medio A partir de $\nabla_\mu V^\lambda=\partial_\mu V^\lambda+\Gamma^\lambda{}_{\mu\nu}V^\nu$ demuestre que
+\[ [\nabla_\mu,\nabla_\nu]V^\rho=R^\rho{}_{\sigma\mu\nu}V^\sigma-T^\lambda{}_{\mu\nu}\nabla_\lambda V^\rho. \]
+
+\item \facil Demuestre las identidades de Bianchi $DT^a=R^a{}_b\wedge e^b$ y $DR^{ab}=0$.
+
+\item \facil Demuestre que las componentes de $SO(d-\eta_-,\eta_-)$ satisfacen las siguientes identidades (todas ellas aparecen a menudo en los libros de texto de relatividad general para el caso de torsión nula):
+\begin{enumerate}
+\item $I_{bcd}DT_a=R_{abcd}+R_{acdb}+R_{adbc}$.
+\item $R_{abcd}-R_{cdab}=\frac12\left(I_{bcd}DT_a-I_{acd}DT_b-I_{abd}DT_c+I_{abc}DT_d\right)$.
+\item $\nabla_aR^a{}_{bmn}-\nabla_mR_{bn}+\nabla_nR_{bm}+R^a{}_{bpn}T^p{}_{am}-R^a{}_{bpm}T^p{}_{an}-R_{bp}T^p{}_{mn}=0$.
+\item $\nabla_aR^a{}_d-\frac12\nabla_dR+R^a{}_bT^b{}_{ad}-\frac12R^{ab}{}_{cd}T^c{}_{ab}=0$.
+\end{enumerate}
+
+\item \medio A partir de las componentes de la curvatura $SO(d-\eta_-,\eta_-)$ es posible definir un tensor de Ricci generalizado como
+\[ R_\mu{}^\nu=R_{\mu\lambda}{}^{\nu\lambda}. \]
+\begin{enumerate}
+\item Demuestre que la parte antisimétrica de este tensor satisface
+\[ R^-_{ab}=\frac12\left(R_{ab}-R_{ba}\right)=-\frac12I_{cab}DT^c. \]
+\item Demuestre que esto es equivalente a
+\begin{multline*}
+R_{\mu\nu}-R_{\nu\mu}=-\nabla_\lambda T^\lambda{}_{\mu\nu}+\nabla_\mu T^\lambda{}_{\lambda\nu}-\nabla_\nu T^\lambda{}_{\lambda\mu}\\
+-\left[T^\lambda{}_{\rho\lambda}T^\rho{}_{\mu\nu}+T^\rho{}_{\lambda\mu}T^\lambda{}_{\rho\nu}-T^\rho{}_{\lambda\nu}T^\lambda{}_{\rho\mu}\right].
+\end{multline*}
+Observe que esto implica que para el caso de torsión nula el tensor de Ricci es simétrico
+\[ \mathring R_{\mu\nu}=\mathring R_{\nu\mu}. \]
+\end{enumerate}
+
+\item \dificil Una expresión extremadamente importante en el estudio de la gravedad es la $d$-forma
+\[ G^m{}_n=-\frac1{2(d-3)!}\,e^m\wedge\epsilon_{na_1\cdots a_{d-1}}R^{a_1a_2}\wedge e^{a_3}\wedge\cdots\wedge e^{a_{d-1}}. \]
+Demuestre que
+\[ G^m{}_n=\left(R^m{}_n-\frac12\delta^m_nR\right)v^{(d)}. \]
+
+\item \medio Demuestre que la coderivada $\dd^\dagger=-(-1)^{d(p+1)+\eta_-}*(\dd*\ldots$
+\begin{enumerate}
+\item \ldots es nilpotente, $\left(\dd^\dagger\right)^2=0$.
+\item \ldots corresponde a $\dd^\dagger=-I_a\mathring DI^a$.
+\item \ldots en términos de componentes $\dd^\dagger\Phi=-\frac1{(p-1)!}\mathring\nabla^\lambda\Phi_{\lambda\mu_1\cdots\mu_{p-1}}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_{p-1}}$.
+\item \ldots no satisface la regla de Leibniz.
+\end{enumerate}
+\end{enumerate}

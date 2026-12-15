@@ -1,0 +1,992 @@
+\chapter{Simetrías}
+
+\figura[0.55]{e8}
+\begin{center}\itshape Proyección bidimensional del politopo asociado al diagrama de raíces del álgebra de Lie $E_8$ en 248 dimensiones\end{center}
+
+Hasta donde sabemos, el concepto de grupo de Lie parece ser la piedra angular del funcionamiento interno de la Naturaleza, desde la estructura de las partículas subatómicas y sus interacciones hasta el universo a las mayores escalas. Debido a esto, el tema en sí es vasto y existe una gran cantidad de literatura (con distintos grados de rigor y profundidad) sobre él.
+
+El propósito de esta sección es introducir brevemente algunos conceptos básicos de grupos y álgebras de Lie que necesitamos antes de continuar con nuestra discusión. Esto significa que nos enfocaremos solo en algunos resultados de particular utilidad en el contexto de la geometría diferencial, la teoría de campos y la gravedad. Sin embargo, mi recomendación es no limitarse a los conceptos superficiales tratados en este capítulo y tomar en algún momento un curso de teoría de grupos. Esto es especialmente cierto si desea profundizar en la teoría cuántica de campos y la física de partículas.
+
+\section{Grupo}
+Un grupo es una entidad de simplicidad engañosa: es un conjunto de elementos dotado de un producto que satisface cuatro hipótesis básicas, que dan coherencia interna al sistema. Estas hipótesis no son arbitrarias: se eligen porque representan las propiedades básicas de un conjunto razonable y reversible de transformaciones. Por esto, el concepto de grupo captura, paradójicamente, el concepto de simetría: un objeto simétrico es uno que no cambia bajo la acción de cierto conjunto o grupo de transformaciones. Decimos que este objeto es invariante bajo la acción del grupo.
+
+Un ejemplo simple es considerar una esfera, que es simétrica o invariante respecto de las rotaciones alrededor de su centro. Estas rotaciones forman un grupo de Lie. Note que las matrices de rotación solo representan los elementos del grupo. Los elementos del grupo de rotaciones corresponden a la acción abstracta de rotar, sin considerar ningún objeto físico particular sobre el cual actuar.
+
+\subsection{Axiomas}
+Un grupo $G$ es un conjunto de elementos dotado de un ``producto'', es decir, una operación binaria
+\[ \cdot: G\times G\to G \]
+que satisface las siguientes propiedades. $\forall a,b,c\in G$, se tiene que
+\begin{enumerate}
+\item El producto es cerrado, es decir, $\forall a,b\in G$, $a\cdot b\in G$.
+\item El producto es asociativo, es decir, $\forall a,b,c\in G$, $(a\cdot b)\cdot c=a\cdot(b\cdot c)$.
+\item El producto tiene una identidad, es decir, $\exists e\in G$ tal que $\forall a\in G$, $e\cdot a=a\cdot e=a$. Se puede demostrar que este elemento identidad es único.
+\item Cada elemento tiene un elemento inverso, es decir, $\forall a\in G$, $\exists a^{-1}\in G$ tal que $a\cdot a^{-1}=a^{-1}\cdot a=e$. Se puede demostrar que para cada elemento su inverso es único.
+\end{enumerate}
+Estas son las propiedades que debe satisfacer cualquier transformación reversible razonable en física. En efecto,
+\begin{enumerate}
+\item Es razonable exigir que el conjunto sea cerrado. ¡Dos transformaciones consecutivas deben ser otra transformación!
+\item También es razonable exigir que las transformaciones sean asociativas: si no, ¡aplicar transformaciones consecutivas no tendría sentido!
+\item Todo conjunto de transformaciones debe incluir una transformación básica: ¡no hacer nada! Esa transformación es la identidad.
+\item Estamos pensando en transformaciones reversibles. Esto significa que, sea cual sea la transformación que consideremos, siempre debe existir otra que la deshaga. Eso es lo que llamamos el elemento inverso.
+\end{enumerate}
+Note que hay otras propiedades que no estamos exigiendo. Por ejemplo, el conjunto de transformaciones no necesita ser conmutativo, es decir, en general
+\[ a\cdot b\neq b\cdot a. \]
+De ahora en adelante omitiré el símbolo ``$\cdot$'' para denotar el producto de la operación binaria.
+
+\subsection{Grupos discretos y continuos}
+Hay grupos con una cantidad numerable de elementos (es decir, con cardinalidad menor o igual que $\aleph_0$). Se llaman grupos discretos. El ejemplo no trivial más simple es $\mathbb{Z}_2$ (grupo cíclico de orden 2),
+\[ \mathbb{Z}_2=\{1,a\}, \]
+donde se cumple $a^2=1$, es decir, $a$ es su propio inverso. Este es el grupo que describe las reflexiones en una dimensión.
+
+Otro ejemplo son los enteros $\mathbb{Z}$,
+\[ \cdots,-2,-1,0,+1,+2,\cdots \]
+usando la suma como operación binaria.
+
+Este tipo de grupos es extremadamente importante para estudiar estructuras cristalinas y física del estado sólido.
+
+Un grupo discreto se describe mediante lo que llamamos su tabla de multiplicar, que indica cómo se multiplican los elementos. Por ejemplo, para $\mathbb{Z}_2$ tenemos
+\[
+\begin{array}{c|cc}
+ & 1 & a\\\hline
+1 & 1 & a\\
+a & a & 1
+\end{array}
+\]
+Estos grupos discretos son interesantes y capturan aspectos populares del concepto de simetría, pero quedarán algo relegados en nuestra discusión. Concentraremos nuestra atención en un tipo de estructura bautizada por el matemático alemán Hermann Weyl como grupos de Lie, en honor al matemático noruego Marius Sophus Lie, quien dedicó gran parte de su vida a estudiarlos.
+
+Estos grupos de Lie son grupos continuos (es decir, con la cardinalidad de los números reales, $2^{\aleph_0}$). Sus elementos están en correspondencia uno a uno con los elementos de una variedad diferenciable $n$-dimensional. En palabras simples, pensamos en variedades en las que cada punto corresponde a un elemento del grupo en una correspondencia uno a uno; es decir, podemos definir un producto que asigna a dos puntos cualesquiera de la variedad un tercero de tal manera que se satisfacen los cuatro axiomas mencionados antes. De esto concluimos que algunas variedades también son grupos, pero lo inverso no es cierto. En general, no toda variedad diferenciable es un grupo de Lie. Solo algunas muy especiales tienen ese extraordinario privilegio.
+
+Un ejemplo simple de grupo continuo es el conjunto de números complejos
+\[ U(1)=\left\{e^{i\theta}\right\}, \]
+que corresponde a la variedad $S^1$, la circunferencia unidimensional. De hecho, este conjunto satisface todos y cada uno de los axiomas de grupo:
+\begin{enumerate}
+\item $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$,
+\item $\left(e^{i\alpha}e^{i\beta}\right)e^{i\gamma}=e^{i\alpha}\left(e^{i\beta}e^{i\gamma}\right)$,
+\item $e^{i0}e^{i\alpha}=e^{i\alpha}e^{i0}=e^{i\alpha}$,
+\item $e^{i\alpha}e^{-i\alpha}=e^{-i\alpha}e^{i\alpha}=e^{i0}$.
+\end{enumerate}
+Este grupo de Lie es uno de los más simples. El nombre $U(1)$ viene de ``matrices unitarias de $1\times1$''. Evidentemente nada muy sofisticado.
+
+El problema básico es cómo describimos un grupo compuesto por un continuo de elementos: ¡hacer una tabla de multiplicar no tendría sentido! Tenemos que encontrar una mejor manera de tratarlo.
+
+Hay una solución brillante a este problema que debemos al ingenio de Sophus Lie. Primero la introduciremos de manera puramente intuitiva y luego de forma un poco más rigurosa. Lo que sabemos es que los elementos del grupo están en correspondencia uno a uno con los de una variedad diferenciable. Esto significa que la variedad tiene un punto especial al que asignaremos las coordenadas $\{0,0,\ldots,0\}$, que se mapea a la identidad $\mathbf{1}\in G$. Intuitivamente, podemos imaginar un grupo de Lie como una variedad con un ``ombligo'',
+\[ g(0)=\mathbf{1}. \]
+Ahora bien, un punto $p$ ``infinitesimalmente cercano\footnote{La idea de esta sección es introducir nociones intuitivas, ¡por favor no pida rigor!} al ombligo'' debe corresponder a un elemento del grupo infinitesimalmente cercano a la identidad,
+\[ g(p)=\mathbf{1}+\epsilon\boldsymbol{X}. \]
+Aquí, $\epsilon$ es algún parámetro infinitesimal y $\boldsymbol{X}$ es un símbolo que parametriza nuestra ignorancia. ¡No tenemos idea de qué podría ser este $\boldsymbol{X}$!
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.55\linewidth]{lie}\end{center}
+Marius Sophus Lie (1842--1899) fue un extraordinario matemático noruego. Descubrió lo que llamó ``grupos continuos de transformaciones'' y que hoy llamamos grupos de Lie. Fue él quien tuvo la brillante idea de entenderlos mejor usando campos vectoriales sobre ellos, es decir, lo que hoy llamamos álgebras de Lie. Fue quien editó y publicó el trabajo de su compatriota Niels Henrik Abel, y también propuso la creación del Premio Abel. Además, fue el director de doctorado de nuestro héroe Élie Cartan, y Hermann Weyl usó las ideas de Lie para formular las primeras versiones de lo que hoy conocemos en física como teorías de gauge.
+
+Era intenso, inquieto, ocasionalmente caótico y a veces directamente difícil. Pero detrás de ese temperamento había una de las intuiciones geométricas más poderosas que alguien haya tenido jamás.
+
+Quizás el punto de inflexión de su vida ocurrió durante un viaje a París, donde tuvo lo que solo puede describirse como una epifanía matemática. Se dio cuenta de que los métodos desarrollados por Évariste Galois para las ecuaciones algebraicas podían extenderse a las ecuaciones diferenciales. Esa idea suena técnica, pero en realidad es descabellada: significa que en lugar de resolver ecuaciones diferenciales una por una, uno mira sus simetrías y las clasifica. Esa idea fue la semilla que dio origen a los grupos de Lie.
+
+Durante la guerra franco-prusiana fue arrestado en Francia bajo sospecha de espionaje porque andaba deambulando dibujando figuras geométricas en un cuaderno. Para un soldado nervioso, eso aparentemente parecía espionaje. Terminó en la cárcel hasta que alguien se dio cuenta de que los ``códigos'' que escribía eran solo matemática. Es uno de esos momentos en que la realidad se siente como un cuento de Borges.
+
+Lo llamativo es que Lie no contribuyó solo con unos pocos teoremas. Creó un lenguaje. Hoy, cada vez que los físicos hablan de simetría, leyes de conservación, teorías de gauge, básicamente la columna vertebral de la física teórica moderna, están hablando en el lenguaje de Lie, a menudo sin darse cuenta.
+
+Hay algo casi poético en eso: un hombre confundido alguna vez con un espía, garabateando extraños símbolos en un cuaderno, terminó dándonos la gramática de la simetría misma.
+\end{recuadro}
+
+Podemos escribir este $\epsilon$ con ingenio. Por ejemplo, algo como $\epsilon=\frac1n$, haciendo que $n$ tienda a infinito. Seguimos sin tener idea de qué es $\boldsymbol{X}$, pero sí sabemos que $g(p)=\mathbf{1}+\frac1n\boldsymbol{X}$ debe ser un elemento del grupo de Lie. Como el producto es cerrado, podemos actuar con el elemento del grupo sobre sí mismo,
+\[ g(p)\,g(p)=\left(\mathbf{1}+\frac1n\boldsymbol{X}\right)\left(\mathbf{1}+\frac1n\boldsymbol{X}\right) \]
+y eso debe darnos algún otro elemento del grupo de Lie $G$. En particular, podemos actuar $n$ veces,
+\[ g^n(p)=\left(\mathbf{1}+\frac1n\boldsymbol{X}\right)^n, \]
+y eso debe seguir siendo parte del grupo de Lie. Ahora bien, sin importar qué sea $\boldsymbol{X}$ (¡todavía no tenemos idea de qué podría ser!), podemos escribir
+\begin{align*}
+g^n(p) &= \lim_{n\to\infty}\left(\mathbf{1}+\frac1n\boldsymbol{X}\right)^n,\\
+&= \exp(\boldsymbol{X}),\\
+&= \mathbf{1}+\boldsymbol{X}+\frac1{2!}\boldsymbol{X}^2+\frac1{3!}\boldsymbol{X}^3+\cdots.
+\end{align*}
+Esto indica que aquellos elementos del grupo que se pueden obtener dando pequeños ``pasos'' desde el origen (es decir, que están \textbf{conectados} con el origen por un camino continuo) pueden escribirse como
+\[ g=\exp(\boldsymbol{X}), \]
+donde $\boldsymbol{X}$ sigue siendo solo una manera astuta de parametrizar nuestra ignorancia.
+
+Es sumamente incómodo trabajar con una criatura $\boldsymbol{X}$ que no entendemos. Intentemos descubrir qué son, o al menos qué propiedades tienen estos $\boldsymbol{X}$. Supongamos que tenemos dos elementos infinitesimalmente cercanos a la identidad,
+\begin{align*}
+g_1 &= \mathbf{1}+\epsilon_1\boldsymbol{X}_1,\\
+g_2 &= \mathbf{1}+\epsilon_2\boldsymbol{X}_2.
+\end{align*}
+Como ambos son casi la identidad, su producto también debe ser infinitesimalmente cercano a la identidad. A primer orden, tenemos
+\[ g_1g_2=\mathbf{1}+\epsilon_1\boldsymbol{X}_1+\epsilon_2\boldsymbol{X}_2=\mathbf{1}+\epsilon_3\boldsymbol{X}_3=g_3. \]
+Esto significa que estas criaturas $\boldsymbol{X}$ deben poder multiplicarse por números y sumarse entre sí, obteniendo siempre el mismo tipo de entidad. Sean lo que sean estos $\boldsymbol{X}$, deben tener la estructura de un \textbf{espacio vectorial}. En resumen, hemos descubierto que los elementos del grupo de Lie $G$ pueden escribirse como $g=e^{\boldsymbol{X}}$, donde estos $\boldsymbol{X}$ son elementos de un espacio vectorial $\mathfrak{G}$ sobre un cuerpo $K$.
+
+Pero eso no es suficiente. Consideremos dos criaturas $\boldsymbol{X}$ e $\boldsymbol{Y}\in\mathfrak{G}$ y los elementos de $G$ asociados a ellas, $g=e^{\boldsymbol{X}}$ y $h=e^{\boldsymbol{Y}}$. Como el producto en $G$ es cerrado, existe un $\boldsymbol{Z}\in\mathfrak{G}$ tal que
+\[ e^{\boldsymbol{X}}e^{\boldsymbol{Y}}=e^{\boldsymbol{Z}}. \]
+Por otro lado, la operación $\exp(\boldsymbol{X})\exp(\boldsymbol{Y})$ está descrita por la fórmula de Dynkin--Poincaré--Baker--Campbell--Hausdorff\footnote{Poincaré, Baker, Campbell y Hausdorff demostraron la existencia de una serie en términos de conmutadores anidados. La forma completa de la serie (que es bastante compleja y requiere un análisis combinatorio muy ingenioso) fue descubierta por Eugene Borisovich Dynkin en 1947.},
+\begin{multline*}
+\exp(\boldsymbol{X})\exp(\boldsymbol{Y})=\exp\Big(\boldsymbol{X}+\boldsymbol{Y}+\tfrac12[\boldsymbol{X},\boldsymbol{Y}]+\tfrac1{12}[\boldsymbol{X},[\boldsymbol{X},\boldsymbol{Y}]]\\
+-\tfrac1{12}[\boldsymbol{Y},[\boldsymbol{X},\boldsymbol{Y}]]-\tfrac1{24}[\boldsymbol{X},[\boldsymbol{Y},[\boldsymbol{X},\boldsymbol{Y}]]]+\cdots\Big),
+\end{multline*}
+donde el conmutador está dado por $[\boldsymbol{X},\boldsymbol{Y}]=\boldsymbol{XY}-\boldsymbol{YX}$.
+
+Esto significa que no basta con que los argumentos de la exponencial sean miembros de un espacio vectorial. También deben formar un álgebra cerrada bajo el conmutador $[\cdot,\cdot]:\mathfrak{G}\times\mathfrak{G}\to\mathfrak{G}$, de modo que el lado derecho de la última ecuación también sea un elemento del grupo.
+
+El espacio vectorial dotado de este producto se llama el \textbf{álgebra de Lie} $\mathfrak{G}$ asociada al grupo de Lie $G$.
+
+Es interesante observar que esta álgebra en general no es asociativa,
+\[ [[\boldsymbol{X},\boldsymbol{Y}],\boldsymbol{Z}]\neq[\boldsymbol{X},[\boldsymbol{Y},\boldsymbol{Z}]]. \]
+En lugar de la asociatividad, cualesquiera elementos $\boldsymbol{X},\boldsymbol{Y},\boldsymbol{Z}\in\mathfrak{G}$ satisfacen una condición más débil llamada \textbf{identidad de Jacobi},
+\[ [[\boldsymbol{X},\boldsymbol{Y}],\boldsymbol{Z}]+[[\boldsymbol{Y},\boldsymbol{Z}],\boldsymbol{X}]+[[\boldsymbol{Z},\boldsymbol{X}],\boldsymbol{Y}]=0. \]
+
+En física es usual elegir una base linealmente independiente dentro de $\mathfrak{G}$. Llamaremos \textbf{generadores} del álgebra de Lie a los elementos de esta base $\{\boldsymbol{T}_A\}_{A=1}^N$. Así, cualquier elemento de $\mathfrak{G}$ puede escribirse como $\boldsymbol{X}=x^A\boldsymbol{T}_A$, donde los $x^A$ toman valores en el cuerpo $K$ del álgebra.
+
+Dada cierta base, el álgebra puede describirse mediante las \textbf{constantes de estructura} $C_{AB}{}^C$ en esa base,
+\[ [\boldsymbol{T}_A,\boldsymbol{T}_B]=C_{AB}{}^C\boldsymbol{T}_C. \]
+En general, cualquier álgebra (no solo un álgebra de Lie) se caracteriza por estas constantes, que describen cómo se cierra el álgebra. Un álgebra de Lie se caracteriza además porque estas constantes satisfacen dos criterios fundamentales:
+\begin{enumerate}
+\item Antisimetría en los índices inferiores: $C_{AB}{}^C=-C_{BA}{}^C$.
+\item Identidad de Jacobi: $C_{AB}{}^EC_{EC}{}^D+C_{BC}{}^EC_{EA}{}^D+C_{CA}{}^EC_{EB}{}^D=0$.
+\end{enumerate}
+
+Aunque todavía no hemos dicho nada sobre esos $\boldsymbol{T}_A$, es directo que dado un elemento de $G$ descrito por
+\[ g=e^{g^A\boldsymbol{T}_A}, \]
+tenemos trivialmente, a partir de la ecuación de Dynkin--Poincaré--Baker--Campbell--Hausdorff, que
+\[ g^{-1}=e^{-g^A\boldsymbol{T}_A}. \]
+
+Lo que hemos discutido es válido para grupos de Lie conexos (comenzamos nuestro argumento avanzando paso a paso desde la identidad). Un grupo de Lie puede no ser conexo, pero siempre tiene un entorno conexo alrededor del origen donde el razonamiento anterior es válido. Lo importante es que comenzamos suponiendo muy poco y concluimos que todo grupo de Lie tiene un álgebra de Lie asociada. Lo recíproco también es cierto. Un resultado llamado\footnote{El nombre correcto de este resultado es ``teorema de Cartan--Lie'', pues en realidad fue demostrado por Élie Cartan. Sophus Lie solo demostró una versión local de este teorema. El malentendido se debe a unos apuntes de teoría de grupos muy influyentes de Jean-Pierre Serre, \emph{Lie Algebras and Lie Groups} (1964).} ``tercer teorema de Lie'' establece que para toda álgebra de Lie de dimensión finita (es decir, para cualquier conjunto finito de constantes antisimétricas $C_{AB}{}^C$ que satisfagan la condición de Jacobi) existe al menos un grupo de Lie. Es necesario notar que la correspondencia no es uno a uno. Grupos distintos pueden tener la misma álgebra de Lie. Esto se refleja en la existencia de entidades como el grupo de recubrimiento. El ejemplo más emblemático es la relación entre $SO(3)$ y $SU(2)$, que es importante para estudiar el comportamiento de los espinores bajo rotaciones.
+
+Un detalle simple pero a veces ignorado en la literatura tiene que ver con el producto usado en la definición
+\begin{align}
+g=e^{g^A\boldsymbol{T}_A}=\mathbf{1}+\frac1{1!}g^{A_1}\boldsymbol{T}_{A_1}+\frac1{2!}g^{A_1}g^{A_2}\boldsymbol{T}_{A_1}\boldsymbol{T}_{A_2}+\frac1{3!}g^{A_1}g^{A_2}g^{A_3}\boldsymbol{T}_{A_1}\boldsymbol{T}_{A_2}\boldsymbol{T}_{A_3}+\cdots.\label{eq:exp-grupo}
+\end{align}
+Aquí, el producto de elementos del cuerpo $g^{A_1}\cdots g^{A_p}$ es simétrico bajo intercambio de índices. Por lo tanto, solo extrae la parte simétrica del producto de generadores $\boldsymbol{T}_{A_1}\cdots\boldsymbol{T}_{A_p}$. Así, es posible escribir sin pérdida de generalidad
+\begin{equation}\label{eq:exp-simetrizada}
+g=\mathbf{1}+\frac1{1!}g^{A_1}\boldsymbol{T}_{A_1}+\frac1{2!}g^{A_1}g^{A_2}\left(\boldsymbol{T}_{A_1}\boldsymbol{T}_{A_2}\right)+\frac1{3!}g^{A_1}g^{A_2}g^{A_3}\left(\boldsymbol{T}_{A_1}\boldsymbol{T}_{A_2}\boldsymbol{T}_{A_3}\right)+\cdots,
+\end{equation}
+donde $\left(\boldsymbol{T}_{A_1}\cdots\boldsymbol{T}_{A_p}\right)$ denota el producto simetrizado de generadores.
+
+El producto de generadores, incluyendo las partes antisimétricas y simetrizadas, genera el \textbf{álgebra envolvente universal} $U(\mathfrak{G})$. Es un álgebra de dimensión infinita, pero dada una representación matricial de $G$, esta induce una representación de dimensión finita de $U(\mathfrak{G})$. Por favor, no confunda esto con el grupo de recubrimiento universal, que es un grupo de Lie más grande que comparte la misma álgebra de Lie que el original.
+
+\section{Breve interludio sobre campos vectoriales y pushforwards}
+Antes de proseguir con el estudio de los grupos y álgebras de Lie, debemos hacer una pausa para introducir ciertas operaciones íntimamente conectadas con la noción de simetría, incluso cuando la variedad subyacente $M^d$ no es en sí misma una variedad de grupo. Por ejemplo, en física estas operaciones son esenciales para formular el teorema de Noether sobre el espaciotiempo. Cuando la variedad resulta ser un grupo de Lie, los mismos conceptos nos entregan una perspectiva poderosa sobre la verdadera naturaleza de los elementos de un álgebra de Lie.
+
+Recordemos que el espacio tangente $T_xM^{(d)}$ es el conjunto de todos los vectores definidos en el punto de coordenadas $x$ de una variedad $M^{(d)}$. Además, un campo vectorial $\vec\zeta$ sobre $M^{(d)}$ corresponde a una sección del fibrado tangente $\sigma:M^{(d)}\to TM^{(d)}$, es decir, a elegir un vector $\vec\zeta(x)=\zeta^\mu\partial_\mu\in T_xM^{(d)}$ en cada punto de $M^{(d)}$. Además, recordemos que habíamos denotado por $\Gamma\left(TM^{(d)}\right)$ el conjunto de todos los campos vectoriales sobre una variedad $M^{(d)}$.
+
+Entre las muchas contribuciones ingeniosas del matemático noruego Marius Sophus Lie estuvo darse cuenta de que los vectores son operadores diferenciales. Así, se puede calcular el conmutador de dos vectores $\vec U(x)$ y $\vec V(x)$ sobre una función de prueba $f(x)$,
+\begin{align*}
+\left[\vec U(x),\vec V(x)\right]f(x) &= U^\mu\partial_\mu\left(V^\nu\partial_\nu f\right)-V^\mu\partial_\mu\left(U^\nu\partial_\nu f\right),\\
+&= U^\mu\partial_\mu V^\nu\partial_\nu f-V^\mu\partial_\mu U^\nu\partial_\nu f+U^\mu V^\nu\partial_\mu\partial_\nu f-V^\mu U^\nu\partial_\mu\partial_\nu f,\\
+&= \left(U^\mu\partial_\mu V^\nu-V^\mu\partial_\mu U^\nu\right)\partial_\nu f,
+\end{align*}
+y por lo tanto
+\[ \left[\vec U(x),\vec V(x)\right]=\left[U^\mu(x)\partial_\mu V^\nu(x)-V^\mu(x)\partial_\mu U^\nu(x)\right]\partial_\nu. \]
+
+Este conmutador se llama ``corchete de Lie'' y es uno de los ejemplos más simples de una operación que estudiaremos en detalle más adelante: la derivada de Lie.
+
+Lo importante es que el conmutador de dos vectores es cerrado, porque da otro vector,
+\[ [\bullet,\bullet]:T_xM^{(d)}\times T_xM^{(d)}\to T_xM^{(d)}, \]
+es antisimétrico
+\[ \left[\vec U,\vec V\right]=-\left[\vec V,\vec U\right] \]
+y además satisface la identidad de Jacobi,
+\[ \left[\left[\vec U,\vec V\right],\vec W\right]+\left[\left[\vec V,\vec W\right],\vec U\right]+\left[\left[\vec W,\vec U\right],\vec V\right]=0. \]
+
+Uno podría entonces pensar que el corchete de Lie de vectores arbitrarios en una variedad $M^{(d)}$ corresponde a un álgebra de Lie, ¡pero no es tan simple! El punto es más sutil.
+
+Definamos una base $\{\vec e_a(x)\}$ para $T_xM^{(d)}$,
+\[ \vec e_a(x)=e_a{}^\mu(x)\,\partial_\mu, \]
+donde los $e_a{}^\mu(x)$ son las ``matrices de cambio de base'' entre $\partial_\mu$ y $\vec e_a(x)$. También podemos escribir
+\[ \partial_\mu=e^a{}_\mu(x)\,\vec e_a(x), \]
+donde $e^a{}_\mu(x)$ es la inversa de $e_a{}^\mu(x)$,
+\[ e_a{}^\mu(x)\,e^b{}_\mu(x)=\delta^b_a. \]
+En ese caso, tenemos
+\[ [\vec e_a(x),\vec e_b(x)]=\left[e_a{}^\mu(x)\partial_\mu e_b{}^\nu(x)-e_b{}^\mu(x)\partial_\mu e_a{}^\nu(x)\right]\partial_\nu, \]
+y por lo tanto
+\[ [\vec e_a(x),\vec e_b(x)]=C_{ab}{}^c(x)\,\vec e_c \]
+con
+\begin{equation}\label{eq:Cabc}
+C_{ab}{}^c(x)=\left[e_a{}^\mu(x)\partial_\mu e_b{}^\nu(x)-e_b{}^\mu(x)\partial_\mu e_a{}^\nu(x)\right]e^c{}_\nu(x).
+\end{equation}
+El problema que tenemos aquí es que estos $C_{ab}{}^c(x)$ no son constantes. Peor aún, dependen de nuestra elección arbitraria de una base para $T_xM^{(d)}$. En resumen, sí, podemos tener un ``álgebra de Lie'' distinta para cada $T_xM^{(d)}$, pero puede ser cualquier cosa. Un álgebra de este tipo se llama \textbf{álgebra abierta}. No tiene un significado geométrico o físico intrínseco. De hecho, también podemos elegir como base (en un abierto de la variedad) $\{\partial_\mu\}$, en cuyo caso solo tenemos el álgebra trivial
+\[ [\partial_\mu,\partial_\nu]=0. \]
+
+Eso no significa que los coeficientes $C_{ab}{}^c(x)$ no sean interesantes. Para verlo, usando la misma matriz de cambio de base, definamos una base local de 1-formas $\{e^a\}$ como
+\[ e^a=e^a{}_\mu\,\dd x^\mu. \]
+Es automáticamente dual a la base de vectores $\{\vec e_a\}$, es decir, satisface
+\[ e^a(\vec e_b)=\vec e_b(e^a)=\delta^a_b. \]
+El hecho de que $\{e^a\}$ forme una base significa que podemos expresar cualquier 2-forma en esta base,
+\[ \alpha=\frac12\alpha_{\mu\nu}\dd x^\mu\wedge\dd x^\nu=\frac12\alpha_{ab}\,e^a\wedge e^b. \]
+En particular, esto también es cierto para la 2-forma $\dd e^c$,
+\begin{align*}
+\dd e^c &= \partial_\mu e^c{}_\nu\,\dd x^\mu\wedge\dd x^\nu\\
+&= \frac12\left(\partial_\mu e^c{}_\nu-\partial_\nu e^c{}_\mu\right)\dd x^\mu\wedge\dd x^\nu,\\
+&= \frac12\left(\partial_\mu e^c{}_\nu-\partial_\nu e^c{}_\mu\right)e_a{}^\mu e_b{}^\nu\,e^a\wedge e^b,\\
+&= \frac12\left(e_a{}^\mu e_b{}^\nu\partial_\mu e^c{}_\nu-e_b{}^\nu e_a{}^\mu\partial_\nu e^c{}_\mu\right)e^a\wedge e^b.
+\end{align*}
+Como
+\[ e^b{}_\nu e_c{}^\nu=\delta^b_c, \]
+entonces $\partial_\mu e^b{}_\nu\,e_c{}^\nu+e^b{}_\nu\,\partial_\mu e_c{}^\nu=0$, y por lo tanto
+\begin{align*}
+\dd e^c &= -\frac12\left(e_a{}^\mu e^c{}_\nu\,\partial_\mu e_b{}^\nu-e_b{}^\nu e^c{}_\mu\,\partial_\nu e_a{}^\mu\right)e^a\wedge e^b,\\
+&= -\frac12\left(e_a{}^\mu\partial_\mu e_b{}^\nu-e_b{}^\mu\partial_\mu e_a{}^\nu\right)e^c{}_\nu\,e^a\wedge e^b,\\
+&= -\frac12C_{ab}{}^c(x)\,e^a\wedge e^b.
+\end{align*}
+Es decir,
+\begin{equation}\label{eq:de}
+\dd e^c=-\frac12C_{ab}{}^c(x)\,e^a\wedge e^b.
+\end{equation}
+Esto es notable: los mismos coeficientes $C_{ab}{}^c(x)$ que aparecieron al calcular el corchete de Lie de la base de vectores reaparecen cuando intentamos expresar la derivada exterior de la base de 1-formas en términos de la misma base. Ambas relaciones (corchete de Lie de los vectores base y derivada exterior de la cobase de 1-formas) son duales entre sí. De la misma manera, elegir la base y el álgebra triviales $[\partial_\mu,\partial_\nu]=0$ para los vectores equivale a
+\[ \dd\dd x^\mu=0 \]
+en la base de 1-formas.
+
+\subsection{Pushforwards de corchetes de Lie}
+El corchete de Lie se comporta de manera interesante al considerar el \emph{pushforward} asociado con una incrustación. Sea $X$ una incrustación
+\[ X:N^{(n)}\to M^{(d)} \]
+con $n\le d$. La variedad $N^{(n)}$ tendrá coordenadas $y^i$ y la variedad $M^{(d)}$ tendrá coordenadas $x^\mu$. Así, la incrustación se describe mediante
+\[ X: x^\mu=X^\mu\left(y^i\right). \]
+Consideremos ahora los campos vectoriales $\vec u,\vec v\in\Gamma(TN)$ y sus \emph{pushforwards} $\vec U,\vec V\in\Gamma(TM)$,
+\begin{align*}
+\vec U &= X_*\vec u=u^i\frac{\partial x^\mu}{\partial y^i}\partial_\mu,\\
+\vec V &= X_*\vec v=v^j\frac{\partial x^\mu}{\partial y^j}\partial_\mu.
+\end{align*}
+Entonces, tenemos que (escribiendo $\partial_i=\partial/\partial y^i$ y $\partial_\mu=\partial/\partial x^\mu$)
+\begin{align*}
+\left[\vec U,\vec V\right] &= \left(\left[u^i\frac{\partial x^\mu}{\partial y^i}\right]\partial_\mu\left[v^j\frac{\partial x^\nu}{\partial y^j}\right]-\left[v^i\frac{\partial x^\mu}{\partial y^i}\right]\partial_\mu\left[u^j\frac{\partial x^\nu}{\partial y^j}\right]\right)\partial_\nu,\\
+[X_*\vec u,X_*\vec v] &= \left(u^i\partial_i\left[v^j\partial_jx^\nu\right]-v^i\partial_i\left[u^j\partial_jx^\nu\right]\right)\partial_\nu,\\
+&= \left(u^i\partial_iv^j\,\partial_jx^\nu-v^i\partial_iu^j\,\partial_jx^\nu+u^iv^j\partial_i\partial_jx^\nu-v^iu^j\partial_i\partial_jx^\nu\right)\partial_\nu,\\
+&= \left(u^i\partial_iv^j-v^i\partial_iu^j\right)\frac{\partial x^\nu}{\partial y^j}\partial_\nu,\\
+&= X_*[\vec u,\vec v].
+\end{align*}
+Por lo tanto, tenemos que bajo un \emph{pushforward}
+\[ [X_*\vec u,X_*\vec v]=X_*[\vec u,\vec v]. \]
+Armados con estas herramientas geométricas, volvamos a nuestra discusión sobre los grupos de Lie.
+
+\section{Significado geométrico de los generadores de un álgebra de Lie}
+El hecho de que el grupo $G$ sea una variedad implica que existen dos incrustaciones del grupo en sí mismo para cada elemento $g$ del grupo. Dado un elemento $g$, existe una incrustación izquierda del grupo en sí mismo dada por
+\begin{align*}
+L_g &: G\to G\\
+&: h\in G\to gh\in G.
+\end{align*}
+De manera similar, para cada elemento $g$ del grupo existe una incrustación derecha dada por
+\begin{align*}
+R_g &: G\to G\\
+&: h\in G\to hg\in G.
+\end{align*}
+Estas nociones son conceptualmente simples pero importantes. Estas operaciones son mapeos uno a uno de $G$ en sí mismo, es decir, estamos desplazando $G$ sobre sí mismo. Esto significa que el origen de $G$, correspondiente a la identidad $\mathbf{1}$, deja de ser el origen. Bajo $L_g$ y $R_g$ tenemos
+\[ \mathbf{1}\to g. \]
+Y bajo ambas operaciones,
+\[ g^{-1}\to\mathbf{1}. \]
+Como $g$ es cualquier elemento del grupo, esto simplemente significa que podemos elegir cualquier punto de $G$ como la identidad y es tan bueno como cualquier otro: una variedad de grupo es particularmente simétrica. Estas incrustaciones del grupo en sí mismo se llaman traslaciones izquierdas y derechas, por razones obvias.
+
+Como con cualquier incrustación, $L_g:G\to G$ y $R_g:G\to G$ tienen sus correspondientes \emph{pushforwards}. Serán los protagonistas de nuestra discusión.
+
+Consideremos un campo vectorial en $\Gamma(TG)$ (¡no solo un vector en un punto!) definido sobre toda la variedad de grupo $G$. Diremos que este campo $\vec U^{(L)}$ es \textbf{invariante por la izquierda} cuando el \emph{pushforward} $L_{g*}\vec U^{(L)}$ deja invariante al campo,
+\[ L_{g*}\vec U^{(L)}=\vec U^{(L)}. \]
+De manera similar, diremos que $\vec U^{(R)}$ es \textbf{invariante por la derecha} cuando
+\[ R_{g*}\vec U^{(R)}=\vec U^{(R)}. \]
+Esto significa que dado un vector $\vec U^{(L)}(h)$ de este campo invariante en el punto correspondiente al elemento $h$, $\vec U^{(L)}(h)\in T_hG$, tenemos que
+\[ L_{g*}\vec U^{(L)}(h)=\vec U^{(L)}(gh) \]
+en el caso izquierdo. Para el caso derecho tenemos, de manera similar,
+\[ R_{g*}\vec U^{(R)}(h)=\vec U^{(R)}(hg). \]
+
+La pregunta natural es cómo crear campos vectoriales invariantes por la izquierda y por la derecha: ¡en realidad es muy simple! Consideremos cualquier vector $\vec t$, definido en la identidad de $G$, $\vec t(\mathbf{1})\in T_{\mathbf{1}}G$. Es posible definir un campo vectorial invariante por la izquierda $\vec U^{(L)}_t$ sobre todo $G$, que asigna a cada $h\in G$ el vector $\vec U^{(L)}_t(h)$ mediante la operación
+\[ \vec U^{(L)}_t(h)=L_{h*}\vec t(\mathbf{1}). \]
+En efecto, este campo es invariante por la izquierda porque
+\[ L_{g*}\vec U^{(L)}_t(h)=L_{g*}L_{h*}\vec t(\mathbf{1}), \]
+y como dos \emph{pushforwards} sucesivos son lo mismo que el \emph{pushforward} de la incrustación compuesta, $X_*Y_*=(XY)_*$,
+\begin{align*}
+L_{g*}\vec U^{(L)}_t(h) &= (L_gL_h)_*\vec t(\mathbf{1}),\\
+&= (L_{gh})_*\vec t(\mathbf{1}),\\
+&= \vec U^{(L)}_t(gh).
+\end{align*}
+De manera similar, es posible definir un campo vectorial invariante por la derecha a partir de $\vec t(\mathbf{1})$ mediante
+\[ \vec U^{(R)}_t(h)=R_{h*}\vec t(\mathbf{1}). \]
+
+Ahora podemos considerar el espacio vectorial $\mathfrak{G}^{(L)}$ cuyos elementos son los campos vectoriales invariantes por la izquierda definidos sobre $G$. Note que $\mathfrak{G}^{(L)}$ no debe confundirse con un $T_gG$. Cada vector de $\mathfrak{G}^{(L)}$ es un campo vectorial completo sobre todo $G$, que satisface $L_{g*}\vec U^{(L)}=\vec U^{(L)}$. Por ejemplo, esto significa que dados dos campos invariantes por la izquierda $\vec U^{(L)}$ y $\vec V^{(L)}$ podemos definir otro campo invariante por la izquierda dado por
+\[ \vec W^{(L)}=a\vec U^{(L)}+b\vec V^{(L)}, \]
+con $a$ y $b$ constantes. Note que $a$ y $b$ no pueden ser funciones de un punto de $G$ porque los elementos de nuestro espacio vectorial son campos vectoriales completos, definidos sobre todo $G$. Más aún, dado un campo vectorial invariante por la izquierda $\vec U^{(L)}$, el campo vectorial definido por
+\[ \vec U'(g)=a(g)\,\vec U^{(L)}(g) \]
+(con $a(g)$ alguna función de un punto de $G$) NO corresponde a un campo vectorial invariante por la izquierda a menos que $a=\text{cte.}$
+
+Como cada campo vectorial invariante por la izquierda se genera a partir de un elemento de $T_{\mathbf{1}}G$, tenemos que
+\[ \dim\left(\mathfrak{G}^{(L)}\right)=\dim\left(T_{\mathbf{1}}G\right)=\dim(G). \]
+Así, dada una base linealmente independiente $\{\vec t_A\}$ de $T_{\mathbf{1}}G$ podemos generar una base $\left\{\vec T^{(L)}_A\right\}$ para $\mathfrak{G}^{(L)}$. Obviamente, lo hacemos definiendo el campo vectorial que asigna a cada punto $h$ de $G$ el vector
+\[ \vec T^{(L)}_A(h)=L_{h*}\vec t_A(\mathbf{1}). \]
+Cada elemento de la base satisface, por supuesto,
+\[ L_{g*}\vec T^{(L)}_A=\vec T^{(L)}_A \]
+para todo $g\in G$.
+
+Esto significa que
+\[ \left[L_{g*}\vec T^{(L)}_A,L_{g*}\vec T^{(L)}_B\right]=\left[\vec T^{(L)}_A,\vec T^{(L)}_B\right]. \]
+Pero como para cualquier \emph{pushforward} se cumple que
+\[ \left[L_{g*}\vec T^{(L)}_A,L_{g*}\vec T^{(L)}_B\right]=L_{g*}\left[\vec T^{(L)}_A,\vec T^{(L)}_B\right], \]
+esto significa que
+\[ L_{g*}\left[\vec T^{(L)}_A,\vec T^{(L)}_B\right]=\left[\vec T^{(L)}_A,\vec T^{(L)}_B\right], \]
+y por lo tanto el conmutador de campos invariantes por la izquierda da otro campo vectorial invariante por la izquierda,
+\[ [\bullet,\bullet]:\mathfrak{G}^{(L)}\times\mathfrak{G}^{(L)}\to\mathfrak{G}^{(L)}. \]
+El hecho de que el conmutador sea cerrado en $\mathfrak{G}^{(L)}$ implica que puede escribirse como una combinación lineal de la base de $\mathfrak{G}^{(L)}$,
+\[ \left[\vec T^{(L)}_A,\vec T^{(L)}_B\right]=L_{AB}{}^C\,\vec T^{(L)}_C, \]
+donde los $L_{AB}{}^C$ son ahora constantes.
+
+De manera similar, y mediante un argumento completamente análogo, es posible crear el espacio vectorial $\mathfrak{G}^{(R)}$ de todos los campos vectoriales invariantes por la derecha. Su base está dada por
+\[ \vec T^{(R)}_A(h)=R_{h*}\vec t_A(\mathbf{1}) \]
+y el conmutador también es cerrado sobre él,
+\[ [\bullet,\bullet]:\mathfrak{G}^{(R)}\times\mathfrak{G}^{(R)}\to\mathfrak{G}^{(R)}, \]
+de modo que tenemos
+\[ \left[\vec T^{(R)}_A,\vec T^{(R)}_B\right]=R_{AB}{}^C\,\vec T^{(R)}_C, \]
+con $R_{AB}{}^C$ constantes.
+
+Es posible demostrar que
+\[ L_{AB}{}^C=-R_{AB}{}^C \]
+y que
+\[ \left[\vec T^{(L)}_A,\vec T^{(R)}_B\right]=0. \]
+Lo importante es que estos campos vectoriales invariantes por la izquierda (o por la derecha) son una representación del álgebra de Lie que discutimos al comienzo de este capítulo,
+\[ \boldsymbol{T}_A\iff\vec T^{(L)}_A\iff-\vec T^{(R)}_A, \]
+y por lo tanto
+\[ C_{AB}{}^C=L_{AB}{}^C=-R_{AB}{}^C. \]
+
+Analicemos el significado de estas afirmaciones matemáticas. Lo que ocurre es que una variedad de grupo $n$-dimensional $G$ se distingue de cualquier otra variedad $M^{(d)}$ porque admite la existencia de dos grupos de $n$ campos vectoriales linealmente independientes $\vec T_A=T_A{}^\mu\frac{\partial}{\partial g^\mu}$ (nuestros campos vectoriales invariantes por la izquierda y por la derecha) tales que en la ecuación~\eqref{eq:Cabc}
+\[ \left[\vec T_A,\vec T_B\right]=C_{AB}{}^C\,\vec T_C \]
+el término
+\begin{align*}
+C_{AB}{}^C &= \left[T_A{}^\mu(x)\partial_\mu T_B{}^\nu(x)-T_B{}^\mu(x)\partial_\mu T_A{}^\nu(x)\right]T^C{}_\nu(x)\\
+&= -T_A{}^\mu(x)\,T_B{}^\nu(x)\left[\partial_\mu T^C{}_\nu(x)-\partial_\nu T^C{}_\mu(x)\right]\\
+&= C_{AB}{}^C
+\end{align*}
+resulta ser constante. Solo las variedades de grupo admiten la existencia de tales $d$ campos vectoriales.
+
+\section{Formas de Maurer--Cartan, representación adjunta y formas valuadas en álgebras}
+Los campos vectoriales invariantes por la izquierda tienen\footnote{Por supuesto, los campos vectoriales invariantes por la derecha también tienen su dual, pero me quedaré con los invariantes por la izquierda para no sobrecargar la notación.} un dual $\theta^A\in\Omega^1(G)$,
+\[ \theta^A=\Theta^A{}_\mu\,\dd g^\mu, \]
+que se llaman 1-formas de Maurer--Cartan sobre $G$ y donde $g^\mu$ es algún conjunto de coordenadas sobre $G$. Por supuesto, el conjunto $\{\theta^A\}$ forma una base para el espacio de 1-formas sobre $G$. Estas 1-formas satisfacen las ecs.~\eqref{eq:de} con coeficientes constantes $C_{AB}{}^C=\text{cte.}$ Este resultado se conoce como las \textbf{ecuaciones de Maurer--Cartan}
+\begin{equation}\label{eq:MC}
+F^C\equiv\dd\theta^C+\frac12C_{AB}{}^C\,\theta^A\wedge\theta^B=0.
+\end{equation}
+Esta 2-forma $F^C\in\Omega^2(G)$ es la \textbf{curvatura de gauge}.
+
+Las 1-formas $\theta^A$ contienen la misma información que los $\boldsymbol{T}_A$, y la ecuación
+\[ [\boldsymbol{T}_A,\boldsymbol{T}_B]=C_{AB}{}^C\boldsymbol{T}_C \]
+codifica exactamente la misma información que
+\[ \dd\theta^C+\frac12C_{AB}{}^C\theta^A\wedge\theta^B=0. \]
+
+Cuando pensamos en términos de 1-formas de Maurer--Cartan, la identidad de Jacobi es equivalente a $\dd^2\theta^A=0$. En efecto,
+\begin{align*}
+\dd\left(\dd\theta^D+\frac12C_{EP}{}^D\theta^E\wedge\theta^P\right) &= 0,\\
+\dd^2\theta^D+\frac12C_{EP}{}^D\left(\dd\theta^E\wedge\theta^P-\theta^E\wedge\dd\theta^P\right) &= 0,\\
+C_{EP}{}^D\,\dd\theta^E\wedge\theta^P &= 0,\\
+-\frac12C_{MN}{}^EC_{EP}{}^D\,\theta^P\wedge\theta^M\wedge\theta^N &= 0,\\
+-\frac12C_{MN}{}^EC_{EP}{}^D\,\frac1{3!}\delta^{PMN}_{CAB}\,\theta^C\wedge\theta^A\wedge\theta^B &= 0,\\
+-\frac12C_{MN}{}^EC_{EP}{}^D\,\frac1{3!}\left(\delta^P_C\delta^{MN}_{AB}-\delta^P_A\delta^{MN}_{CB}+\delta^P_B\delta^{MN}_{CA}\right)\theta^A\wedge\theta^B\wedge\theta^C &= 0,\\
+-\frac1{3!}\left(C_{AB}{}^EC_{EC}{}^D-C_{AE}{}^DC_{BC}{}^E+C_{BE}{}^DC_{AC}{}^E\right)\theta^A\wedge\theta^B\wedge\theta^C &= 0,\\
+-\frac1{3!}\left(C_{AB}{}^EC_{EC}{}^D+C_{BC}{}^EC_{EA}{}^D+C_{CA}{}^EC_{EB}{}^D\right)\theta^A\wedge\theta^B\wedge\theta^C &= 0,
+\end{align*}
+y por lo tanto, $C_{AB}{}^EC_{EC}{}^D+C_{BC}{}^EC_{EA}{}^D+C_{CA}{}^EC_{EB}{}^D=0$.
+
+\subsection{Representación adjunta}
+Para entender un poco más la naturaleza de estas formas de Maurer--Cartan, necesitamos hablar un poco de representaciones\footnote{La teoría de representaciones es un tema extremadamente importante en física, que por sí solo puede llenar volúmenes enteros. Aquí solo cubriremos brevemente algunos de los aspectos más relevantes para nuestra discusión.}, y especialmente de la representación adjunta.
+
+Hemos capturado el concepto de continuidad de un grupo de Lie representando el grupo como una variedad. Pero debe notarse que el grupo en sí es un \textbf{conjunto de operaciones de transformación} que satisfacen ciertos axiomas. Lo que ocurre es que tenemos un mapeo \textbf{uno a uno} entre estas operaciones y los puntos de cierta variedad.
+
+De manera similar, hemos \textbf{representado} los elementos del álgebra de Lie mediante campos vectoriales invariantes (es decir, campos de operadores diferenciales) sobre dicha variedad. Sin embargo, esa es solo una representación (entre muchas otras) del álgebra de Lie. El mismo operador puede representarse de múltiples maneras, adaptadas al objeto que estamos transformando.
+
+Cualquier álgebra de Lie (y por lo tanto cualquier grupo de Lie) puede representarse mediante matrices. Esto es directo a partir de la identidad de Jacobi,
+\[ C_{AB}{}^EC_{EC}{}^D+C_{BC}{}^EC_{EA}{}^D+C_{CA}{}^EC_{EB}{}^D=0. \]
+Podemos reescribirla como
+\[ C_{AB}{}^EC_{EC}{}^D-C_{AE}{}^DC_{BC}{}^E+C_{BE}{}^DC_{AC}{}^E=0 \]
+y de ahí tenemos
+\[ C_{AE}{}^DC_{BC}{}^E-C_{BE}{}^DC_{AC}{}^E=C_{AB}{}^EC_{EC}{}^D. \]
+Definiendo matrices $\mathbb{T}_A$ con componentes
+\begin{equation}\label{eq:adj}
+[\mathbb{T}_A]^D{}_E=C_{AE}{}^D
+\end{equation}
+tenemos entonces
+\[ [\mathbb{T}_A]^D{}_E[\mathbb{T}_B]^E{}_C-[\mathbb{T}_B]^D{}_E[\mathbb{T}_A]^E{}_C=C_{AB}{}^E[\mathbb{T}_E]^D{}_C, \]
+y por lo tanto descubrimos que
+\[ [\mathbb{T}_A,\mathbb{T}_B]=C_{AB}{}^C\,\mathbb{T}_C. \]
+¡Esto significa que las propias constantes de estructura nos entregan una representación del álgebra! Es una representación que viene ``gratis'' con el álgebra, y por eso se llama la \textbf{representación adjunta} del álgebra de Lie,
+\[ \mathbb{T}_A=\mathrm{ad}(\boldsymbol{T}_A). \]
+Así, dado un grupo de Lie $n$-dimensional, su álgebra siempre puede representarse al menos mediante una base de $n$ matrices de $n\times n$. Por supuesto, en esta representación los elementos del grupo también corresponden a matrices de $n\times n$, que se obtienen como
+\begin{multline}\label{eq:ad-g}
+\mathrm{ad}(g)=\mathbf{1}_{n\times n}+\frac1{1!}g^{A_1}\mathbb{T}_{A_1}+\frac1{2!}g^{A_1}g^{A_2}\left(\mathbb{T}_{A_1}\mathbb{T}_{A_2}\right)\\
++\frac1{3!}g^{A_1}\cdots g^{A_3}\left(\mathbb{T}_{A_1}\cdots\mathbb{T}_{A_3}\right)+\frac1{4!}g^{A_1}\cdots g^{A_4}\left(\mathbb{T}_{A_1}\cdots\mathbb{T}_{A_4}\right)+\cdots
+\end{multline}
+donde $\left(\mathbb{T}_{A_1}\cdots\mathbb{T}_{A_p}\right)$ corresponde al producto completamente simetrizado de $p$ matrices con componentes dadas por la ec.~\eqref{eq:adj}.
+
+Esta representación es importante para entender otra operación importante, la \textbf{acción adjunta} del grupo $G$ sobre el álgebra de Lie $\mathfrak{G}$,
+\begin{align*}
+\mathrm{Ad}&:G\times\mathfrak{G}\to\mathfrak{G}\\
+&(g,\boldsymbol{X})\to\mathrm{Ad}_g(\boldsymbol{X})=g\boldsymbol{X}g^{-1}.
+\end{align*}
+Esta definición de adjunta puede parecer no relacionada con la definición que dimos antes para el álgebra de Lie. Para ver la relación, observemos que dados un elemento del grupo $g=e^{\boldsymbol{Y}}$ y un $\boldsymbol{X}=X^A\boldsymbol{T}_A\in\mathfrak{G}$, tenemos que
+\begin{align*}
+\mathrm{Ad}_g(\boldsymbol{X}) &= e^{\boldsymbol{Y}}\boldsymbol{X}e^{-\boldsymbol{Y}},\\
+&= \boldsymbol{X}+[\boldsymbol{Y},\boldsymbol{X}]+\frac1{2!}[\boldsymbol{Y},[\boldsymbol{Y},\boldsymbol{X}]]+\frac1{3!}[\boldsymbol{Y},[\boldsymbol{Y},[\boldsymbol{Y},\boldsymbol{X}]]]+\cdots,\\
+&= \boldsymbol{T}_A\Big(\delta^A_B+Y^QC_{QB}{}^A+\frac1{2!}Y^DC_{DC}{}^AY^QC_{QB}{}^C+\frac1{3!}Y^FC_{FE}{}^AY^DC_{DC}{}^EY^QC_{QB}{}^C+\cdots\Big)X^B,\\
+&= \boldsymbol{T}_A\Big(\delta^A_B+Y^Q[\mathbb{T}_Q]^A{}_B+\frac1{2!}Y^DY^Q(\mathbb{T}_D\mathbb{T}_Q)^A{}_B+\frac1{3!}Y^FY^DY^Q(\mathbb{T}_F\mathbb{T}_D\mathbb{T}_Q)^A{}_B+\cdots\Big)X^B,\\
+&= \boldsymbol{T}_A\,\mathrm{ad}(g)^A{}_B\,X^B.
+\end{align*}
+Esta acción adjunta del grupo sobre el álgebra no altera el álgebra. En efecto,
+\begin{align*}
+\left[\mathrm{Ad}_g(\boldsymbol{T}_A),\mathrm{Ad}_g(\boldsymbol{T}_B)\right] &= g\boldsymbol{T}_Ag^{-1}g\boldsymbol{T}_Bg^{-1}-g\boldsymbol{T}_Bg^{-1}g\boldsymbol{T}_Ag^{-1},\\
+&= g[\boldsymbol{T}_A,\boldsymbol{T}_B]g^{-1},\\
+&= C_{AB}{}^C\,g\boldsymbol{T}_Cg^{-1},\\
+&= C_{AB}{}^C\,\mathrm{Ad}_g(\boldsymbol{T}_C).
+\end{align*}
+
+\subsection{Formas valuadas en un álgebra de Lie}
+Hasta ahora solo hemos considerado elementos de un cuerpo $K$ asociados con el álgebra de Lie. Pero también es posible definir $p$-formas valuadas en un álgebra de Lie.
+
+Consideremos una variedad $M^{(d)}$ y un álgebra de Lie $\mathfrak{G}$. Es posible definir una $p$-forma valuada en el álgebra de Lie, $\alpha^{(p)}\in\Omega^p\left(M^{(d)}\right)\otimes\mathfrak{G}$, como
+\begin{align*}
+\alpha^{(p)} &= \alpha^A(x)\otimes\boldsymbol{T}_A,\\
+&= \frac1{p!}\alpha^A{}_{\mu_1\cdots\mu_p}(x)\,\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}\otimes\boldsymbol{T}_A.
+\end{align*}
+Es posible generalizar el corchete de Lie para diferenciales de una $p$-forma y una $q$-forma, como el mapeo
+\[ [\bullet,\bullet]:\Omega^p\left(M^{(d)}\right)\otimes\mathfrak{G}\times\Omega^q\left(M^{(d)}\right)\otimes\mathfrak{G}\to\Omega^{p+q}\left(M^{(d)}\right)\otimes\mathfrak{G} \]
+dado explícitamente por
+\begin{align*}
+\left[\alpha^{(p)},\beta^{(q)}\right] &= \alpha^{(p)}\wedge\beta^{(q)}-(-1)^{pq}\beta^{(q)}\wedge\alpha^{(p)},\\
+&= \alpha^A\wedge\beta^B\otimes\boldsymbol{T}_A\boldsymbol{T}_B-(-1)^{pq}\beta^B\wedge\alpha^A\otimes\boldsymbol{T}_B\boldsymbol{T}_A,\\
+&= \alpha^A\wedge\beta^B\otimes\boldsymbol{T}_A\boldsymbol{T}_B-\alpha^A\wedge\beta^B\otimes\boldsymbol{T}_B\boldsymbol{T}_A,\\
+&= \alpha^A\wedge\beta^B\otimes[\boldsymbol{T}_A,\boldsymbol{T}_B],\\
+&= \alpha^A\wedge\beta^B\,C_{AB}{}^C\otimes\boldsymbol{T}_C.
+\end{align*}
+Esta idea es práctica, pero es posible generalizarla aún más con el concepto de \textbf{multicorchete}. La idea es tener un mapeo
+\[ [\bullet,\bullet]:\Omega^m\left(M^{(d)}\right)\times\Omega^{n_1}\left(M^{(d)}\right)\times\cdots\times\Omega^{n_p}\left(M^{(d)}\right)\otimes\mathfrak{G}^{p+1}\to\Omega^{m+n_1+\cdots+n_p}\left(M^{(d)}\right)\otimes\mathfrak{G}^p, \]
+definido iterativamente como
+\[ \left[M^{(m)},N_1^{(n_1)}\wedge\cdots\wedge N_p^{(n_p)}\right]=\left[M^{(m)},N_1^{(n_1)}\right]\wedge N_2^{(n_2)}\wedge\cdots\wedge N_p^{(n_p)}+(-1)^{mn_1}N_1^{(n_1)}\wedge\left[M^{(m)},N_2^{(n_2)}\wedge\cdots\wedge N_p^{(n_p)}\right] \]
+o explícitamente como
+\begin{equation}\label{eq:multibracket}
+\left[M^{(m)},N_1^{(n_1)}\wedge\cdots\wedge N_p^{(n_p)}\right]=\sum_{i=1}^p(-1)^{m(n_1+\cdots+n_{i-1})}N_1^{(n_1)}\wedge\cdots\wedge N_{i-1}^{(n_{i-1})}\wedge\left[M^{(m)},N_i^{(n_i)}\right]\wedge N_{i+1}^{(n_{i+1})}\wedge\cdots\wedge N_p^{(n_p)}.
+\end{equation}
+Con la ayuda de estos conceptos, volveremos a las formas de Maurer--Cartan como formas valuadas en el álgebra de Lie.
+
+\subsection{Las formas de Maurer--Cartan como formas valuadas en un álgebra de Lie dada}
+Definamos un objeto curioso sobre la variedad de grupo $G$, dado por
+\[ \theta=g\,\dd g^{-1}. \]
+En un sentido muy genérico, podría parecer la acción adjunta del grupo sobre el operador derivada exterior. El primer problema es que ni siquiera sabemos a qué conjunto pertenece este objeto $\theta$. Por lo tanto, comencemos haciendo un ``chequeo de identidad'' de este objeto $\theta$.
+
+Comencemos escribiendo
+\[ g^{-1}=e^{-\boldsymbol{X}}, \]
+con $\boldsymbol{X}=g^A\boldsymbol{T}_A$. Aquí $g^A$ denota las coordenadas de $g$ en la variedad de grupo, y $\boldsymbol{T}_A$ pertenece al álgebra de Lie.
+
+Por lo tanto, tenemos
+\begin{align*}
+\dd g^{-1} &= \dd\left(\mathbf{1}-\boldsymbol{X}+\frac1{2!}\boldsymbol{X}^2-\frac1{3!}\boldsymbol{X}^3+\cdots\right),\\
+&= -\dd\boldsymbol{X}+\frac1{2!}\left(\dd\boldsymbol{X}\,\boldsymbol{X}+\boldsymbol{X}\dd\boldsymbol{X}\right)-\frac1{3!}\left(\dd\boldsymbol{X}\,\boldsymbol{X}^2+\boldsymbol{X}\dd\boldsymbol{X}\,\boldsymbol{X}+\boldsymbol{X}^2\dd\boldsymbol{X}\right)+\cdots
+\end{align*}
+y así, después de algo de álgebra, tenemos
+\begin{align*}
+g\,\dd g^{-1} &= \left(\mathbf{1}+\boldsymbol{X}+\frac1{2!}\boldsymbol{X}^2+\frac1{3!}\boldsymbol{X}^3+\cdots\right)\left[-\dd\boldsymbol{X}+\frac1{2!}\left(\dd\boldsymbol{X}\,\boldsymbol{X}+\boldsymbol{X}\dd\boldsymbol{X}\right)-\frac1{3!}\left(\dd\boldsymbol{X}\,\boldsymbol{X}^2+\boldsymbol{X}\dd\boldsymbol{X}\,\boldsymbol{X}+\boldsymbol{X}^2\dd\boldsymbol{X}\right)+\cdots\right]\\
+&= \dd\boldsymbol{X}+\frac1{2!}[\dd\boldsymbol{X},\boldsymbol{X}]+\frac1{3!}[[\dd\boldsymbol{X},\boldsymbol{X}],\boldsymbol{X}]+\cdots
+\end{align*}
+En términos de coordenadas, tenemos que
+\[ g\,\dd g^{-1}=\dd g^A\otimes\boldsymbol{T}_A+\frac1{2!}\dd g^Ag^{B_1}\otimes[\boldsymbol{T}_A,\boldsymbol{T}_{B_1}]+\frac1{3!}\dd g^Ag^{B_1}g^{B_2}\otimes[[\boldsymbol{T}_A,\boldsymbol{T}_{B_1}],\boldsymbol{T}_{B_2}]+\cdots \]
+Esto significa que $g\,\dd g^{-1}$ es un objeto bastante especial, pues no es un elemento del grupo de Lie. En cambio, $\theta\in\Omega^1(G)\otimes\mathfrak{G}$, es decir, $\theta$ es una 1-forma sobre $G$ valuada en el álgebra de Lie.
+
+Esta 1-forma $\theta$ es en realidad una vieja conocida disfrazada. Primero que nada, notemos que
+\[ \dd\theta=\dd g\wedge\dd g^{-1} \]
+y
+\[ \theta\wedge\theta=g\,\dd g^{-1}\wedge g\,\dd g^{-1}. \]
+Como $gg^{-1}=\mathbf{1}$,
+\begin{align*}
+\dd\left(gg^{-1}\right) &= 0,\\
+\dd g\,g^{-1}+g\,\dd g^{-1} &= 0,
+\end{align*}
+lo que implica que
+\begin{align*}
+\theta\wedge\theta &= -\dd g\,g^{-1}\wedge g\,\dd g^{-1},\\
+&= -\dd g\wedge\dd g^{-1},\\
+&= -\dd\theta.
+\end{align*}
+Por lo tanto, llegamos a una ecuación sospechosamente parecida a la que satisfacen las formas de Maurer--Cartan,
+\[ \dd\theta+\theta\wedge\theta=0. \]
+Para confirmar nuestras sospechas, observemos que
+\[ \theta\wedge\theta=\frac12\left(\theta\wedge\theta+\theta\wedge\theta\right)=\frac12[\theta,\theta], \]
+y por lo tanto finalmente tenemos
+\[ F^{\mathfrak{G}}=\dd\theta+\frac12[\theta,\theta]=0. \]
+En componentes, esto es simplemente
+\[ \left[\dd\theta^C+\frac12C_{AB}{}^C\theta^A\wedge\theta^B\right]\otimes\boldsymbol{T}_C=0, \]
+de modo que es obvio que estamos tratando con la misma 1-forma de la ec.~\eqref{eq:MC}, pero como una forma valuada en el álgebra; en otras palabras, tenemos $\theta=\theta^A\otimes\boldsymbol{T}_A$, donde los $\theta^A$ son nuestras viejas 1-formas de Maurer--Cartan. Esta 1-forma $\theta^A$ es la dual de los campos invariantes por la izquierda.
+
+Con esto, hemos aprendido a describir un álgebra de Lie usando campos vectoriales invariantes, las matrices de la representación adjunta y las 1-formas de Maurer--Cartan. Hay muchas otras representaciones y el tema es mucho más extenso. En particular, en algún momento necesitaremos hablar de fibrados principales, conexiones y teorías de gauge. Pero por ahora, volvamos al concepto de invarianza y simetría.
+
+\section{Polinomios invariantes}
+En este punto, quizás nos hemos concentrado tanto en las transformaciones que podríamos olvidar que el concepto fundamental que captura un grupo de Lie es el concepto de simetría. Lo que necesitamos identificar son objetos simétricos, es decir, aquellos que no cambian bajo la acción de un grupo. Encontrar este tipo de objetos será crucial al buscar los principios de acción que describen la naturaleza. Las ideas que analizaremos en los siguientes párrafos fueron formuladas en un contexto moderno por Claude Chevalley, un matemático genial a quien probablemente no le habría gustado este libro.
+
+Consideremos un álgebra de Lie $\mathfrak{G}$ y su cuerpo correspondiente $K$. Nos concentraremos en mapeos multilineales del tipo
+\[ \langle\bullet,\cdots,\bullet\rangle:\mathfrak{G}^n\to K, \]
+que llamaremos ``polinomios'', pues su carácter multilineal implica que son de la forma
+\[ \langle Z_1,\cdots,Z_n\rangle=Z_1^{A_1}\cdots Z_n^{A_n}K_{A_1\cdots A_n}, \]
+donde
+\[ K_{A_1\cdots A_n}=\langle\boldsymbol{T}_{A_1},\cdots,\boldsymbol{T}_{A_n}\rangle\in K. \]
+Recordemos que definimos la acción adjunta del grupo sobre el álgebra de Lie como
+\begin{align*}
+\mathrm{Ad}&:G\times\mathfrak{G}\to\mathfrak{G}\\
+&(g,\boldsymbol{X})\to\mathrm{Ad}_g(\boldsymbol{X})=g\boldsymbol{X}g^{-1}.
+\end{align*}
+Diremos que el polinomio es invariante cuando se cumple que para todo $g\in G$ y $Z_i\in\mathfrak{G}$,
+\[ \langle\mathrm{Ad}_g(Z_1),\cdots,\mathrm{Ad}_g(Z_n)\rangle=\langle Z_1,\cdots,Z_n\rangle, \]
+es decir,
+\[ \langle gZ_1g^{-1},\cdots,gZ_ng^{-1}\rangle=\langle Z_1,\cdots,Z_n\rangle. \]
+Como cualquier parte antisimétrica dentro del polinomio crea un conmutador que se mapea al mismo álgebra $[\bullet,\bullet]:\mathfrak{G}\times\mathfrak{G}\to\mathfrak{G}$, en general solo sobrevive la parte simétrica del polinomio. Esto significa que nos interesan los polinomios que, para todo $Z_i\in\mathfrak{G}$, satisfacen que
+\[ \langle Z_1,\cdots,Z_i,\cdots,Z_j,\cdots,Z_n\rangle=\langle Z_1,\cdots,Z_j,\cdots,Z_i,\cdots,Z_n\rangle. \]
+En general, los matemáticos detestan expresar las cosas en cierta base y hablan de polinomios simétricos invariantes. En física, a menudo es más práctico elegir una base para el álgebra de Lie y pensar esto en términos de un tensor simétrico invariante,
+\[ K_{A_1\cdots A_n}=\langle\boldsymbol{T}_{A_1},\cdots,\boldsymbol{T}_{A_n}\rangle\in K. \]
+
+\newpage
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.55\linewidth]{chevalley}\end{center}
+Claude Chevalley (1909--1984), alias ``Prof.~B'', fue un matemático involucrado en uno de los proyectos colectivos más influyentes y secretos de la historia: Nicolas Bourbaki. Chevalley fue uno de los fundadores más jóvenes y audaces de este grupo que decidió, con una mezcla de ambición y audacia, reescribir prácticamente toda la matemática desde cero, usando un lenguaje más limpio, más estructural, casi quirúrgico, es decir, exactamente lo opuesto a este libro. Y lo curioso es que lo hicieron no como ``profesores respetables'', sino casi como una sociedad secreta con un seudónimo colectivo, reuniones intensas y un sentido del humor bastante peculiar.
+
+En ese contexto, Chevalley encajaba perfectamente.
+
+No estaba particularmente interesado en casos específicos o ejemplos concretos, sino en las formas generales, las simetrías, la estructura subyacente de las cosas que permanece cuando se elimina todo lo superficial. Su trabajo sobre grupos algebraicos (hoy llamados grupos de Chevalley) es un buen ejemplo: logró construir objetos extremadamente abstractos de una manera notablemente uniforme, casi como si siguiera una receta escondida en la lógica de la propia teoría.
+
+Hay algo muy chevalleyano en eso: tomar algo que parecía depender de detalles finos (como trabajar sobre los números reales o complejos) y mostrar que, de hecho, puede hacerse en un marco mucho más amplio. Es una especie de minimalismo conceptual, pero llevado al extremo. En lo personal, no era exactamente un académico rígido. Tenía un espíritu bastante independiente, a veces incluso rebelde. Pasó un tiempo en Estados Unidos durante la Segunda Guerra Mundial y más tarde su vida tomó algunos giros poco convencionales: se interesó por temas políticos y sociales y en ciertos períodos se alejó del circuito matemático más tradicional. No era alguien que se quedara cómodamente instalado en una torre de marfil. También era conocido por ser directo, con poco filtro.
+
+Un detalle interesante es cómo su estilo refleja el espíritu de Bourbaki: eliminar lo no esencial, quedarse solo con el núcleo y reconstruir desde ahí. Es un tipo de genio menos visible que el de un gran ``resolvedor de problemas'', pero en cierto sentido más profundo: cambia la forma en que todos los demás piensan.
+
+Hoy, muchas de las herramientas básicas del álgebra moderna, especialmente en teoría de grupos, geometría algebraica y teoría de números, llevan su sello, aunque su nombre no siempre aparezca en primer plano. Es como si hubiera ayudado a rediseñar todo el escenario, en lugar de actuar en una sola obra.
+\end{recuadro}
+
+Los tensores simétricos invariantes de un álgebra la caracterizan a un nivel muy íntimo. Simetrizar un tensor parece simple\footnote{Parece simple en principio. En casos prácticos y con tensores invariantes grandes, puede consumir bastantes recursos.}, pero resolver la condición de invarianza armados solo con
+\begin{equation}\label{eq:inv-grupo}
+\langle g\boldsymbol{T}_{A_1}g^{-1},\cdots,g\boldsymbol{T}_{A_n}g^{-1}\rangle=\langle\boldsymbol{T}_{A_1},\cdots,\boldsymbol{T}_{A_n}\rangle
+\end{equation}
+parece mucho más difícil.
+
+En la práctica, encontrar algunos tensores invariantes para el álgebra es simple. Encontrarlos todos y separar los ``primitivos'' (aquellos que no pueden expresarse como producto de otros tensores invariantes) resulta mucho más difícil.
+
+Dada cualquier representación matricial del grupo y su álgebra, es posible demostrar que la traza siempre entrega un tensor invariante. En efecto,
+\[ \mathrm{tr}\left(g\boldsymbol{T}_{A_1}g^{-1}\,g\boldsymbol{T}_{A_2}g^{-1}\cdots g\boldsymbol{T}_{A_{n-1}}g^{-1}\,g\boldsymbol{T}_{A_n}g^{-1}\right)=\mathrm{tr}\left(g\boldsymbol{T}_{A_1}\boldsymbol{T}_{A_2}\cdots\boldsymbol{T}_{A_{n-1}}\boldsymbol{T}_{A_n}g^{-1}\right), \]
+y dado que la traza es cíclica,
+\[ \mathrm{tr}\left(g\boldsymbol{T}_{A_1}g^{-1}\,g\boldsymbol{T}_{A_2}g^{-1}\cdots g\boldsymbol{T}_{A_{n-1}}g^{-1}\,g\boldsymbol{T}_{A_n}g^{-1}\right)=\mathrm{tr}\left(\boldsymbol{T}_{A_1}\cdots\boldsymbol{T}_{A_n}\right). \]
+
+Para decidir si un tensor es invariante o no, resulta práctico considerar transformaciones infinitesimalmente cercanas a la identidad en la ec.~\eqref{eq:inv-grupo}.
+
+Considerando un elemento $g$ infinitesimalmente cercano a la identidad $g=\mathbf{1}+\lambda$ y $Z\in\mathfrak{G}$, tenemos a primer orden que
+\begin{align*}
+gZg^{-1} &= (\mathbf{1}+\lambda)Z(\mathbf{1}-\lambda),\\
+&= Z+[\lambda,Z].
+\end{align*}
+Así, tenemos a primer orden que
+\[ \langle gZ_1g^{-1},gZ_2g^{-1},\cdots,gZ_ng^{-1}\rangle=\langle Z_1Z_2\cdots Z_n\rangle+\langle[\lambda,Z_1]Z_2\cdots Z_n\rangle+\langle Z_1[\lambda,Z_2]\cdots Z_n\rangle+\cdots+\langle Z_1Z_2\cdots[\lambda,Z_n]\rangle. \]
+Usando la definición del multicorchete de la ec.~\eqref{eq:multibracket} tenemos que
+\[ \langle gZ_1g^{-1},gZ_2g^{-1},\cdots,gZ_ng^{-1}\rangle=\langle Z_1Z_2\cdots Z_n\rangle+\langle[\lambda,Z_1Z_2\cdots Z_n]\rangle. \]
+Así, la condición de invarianza del polinomio se traduce, a nivel del álgebra de Lie, en
+\[ \langle[\lambda,Z_1Z_2\cdots Z_n]\rangle=0. \]
+En términos de las constantes de estructura, la condición de invarianza significa que $K_{A_1\cdots A_n}=\langle\boldsymbol{T}_{A_1}\cdots\boldsymbol{T}_{A_n}\rangle$ debe satisfacer
+\begin{equation}\label{eq:inv-algebra}
+\sum_{p=1}^nC_{AB_p}{}^C\,K_{B_1\cdots B_{p-1}CB_{p+1}\cdots B_n}=0.
+\end{equation}
+
+El tensor invariante más usado en física es la métrica del grupo o forma de Killing. Se construye a partir de las matrices de la representación adjunta $\mathbb{T}_A=\mathrm{ad}(\boldsymbol{T}_A)$ definidas en la ec.~\eqref{eq:adj} a partir de las constantes de estructura.
+
+La métrica de Killing está dada por
+\begin{align*}
+K_{AB} &= \mathrm{tr}\left(\mathbb{T}_A\mathbb{T}_B\right),\\
+&= C_{AN}{}^MC_{BM}{}^N.
+\end{align*}
+Este objeto $K_{AB}$ es simétrico debido a la ciclicidad de la traza. También es invertible si y solo si el álgebra de Lie $\mathfrak{G}$ es semisimple\footnote{Un álgebra semisimple es aquella que no tiene ideales abelianos salvo los triviales ($0$ y $\mathfrak{G}$). Un ideal $\mathcal{I}\subset\mathfrak{G}$ es un subconjunto del álgebra de Lie que satisface las propiedades
+\[ [\mathcal{I},\mathcal{I}]\subset\mathcal{I},\qquad [\mathfrak{G},\mathcal{I}]\subset\mathcal{I}. \]
+Cuando hablamos de un ideal abeliano, queremos decir además que $[\mathcal{I},\mathcal{I}]=0$.}. En ese caso, denotamos la métrica de Killing inversa como $K^{AB}$,
+\[ K^{AC}K_{CB}=\delta^A_B. \]
+Estas definiciones pueden parecer abstractas, pero la métrica de Killing es la piedra angular de los lagrangianos de Yang--Mills y de gravedad en $d=4$.
+
+\subsection{Operadores de Casimir}
+Un pariente cercano de los polinomios invariantes son los operadores de Casimir. Un operador de Casimir $\boldsymbol{C}\in\mathfrak{G}^n$ se define como
+\[ \boldsymbol{C}=C^{A_1\cdots A_n}\boldsymbol{T}_{A_1}\cdots\boldsymbol{T}_{A_n} \]
+donde las constantes $C^{A_1\cdots A_n}$ toman valores en $K$, y para todo $g\in G$ satisface
+\[ g\boldsymbol{C}g^{-1}=\boldsymbol{C}. \]
+Esto equivale a exigir que para todo $\boldsymbol{T}_A\in\mathfrak{G}$
+\[ [\boldsymbol{T}_A,\boldsymbol{C}]=0, \]
+donde, usando la definición del multicorchete de la ec.~\eqref{eq:multibracket}, llegamos a
+\[ \sum_{p=1}^nC_{AB}{}^{C_p}\,C^{C_1\cdots C_{p-1}BC_{p+1}\cdots C_n}=0. \]
+Esto es muy parecido a la condición que dedujimos para los tensores invariantes. Por supuesto, esto no es casualidad. Dado un operador de Casimir, podemos construir las componentes de un tensor invariante mediante
+\[ K_{A_1\cdots A_n}=K_{A_1B_1}\cdots K_{A_nB_n}C^{B_1\cdots B_n}, \]
+y, a la inversa, usando la métrica inversa (cuando existe),
+\[ C^{A_1\cdots A_n}=K^{A_1B_1}\cdots K^{A_nB_n}K_{B_1\cdots B_n}. \]
+La relación entre tensores invariantes y operadores de Casimir continúa. Algunas propiedades interesantes son que, dados un tensor invariante y un operador de Casimir, es posible contraerlos para crear nuevos tensores invariantes y operadores de Casimir como
+\[ K_{B_1\cdots B_n}=C^{A_1\cdots A_m}K_{A_1\cdots A_mB_1\cdots B_n}=\langle\boldsymbol{C}\boldsymbol{T}_{B_1}\cdots\boldsymbol{T}_{B_n}\rangle, \]
+o, por ejemplo,
+\[ C^{A_1\cdots A_m}=C^{A_1\cdots A_mB_1\cdots B_n}K_{B_1\cdots B_n}. \]
+
+\section{\texorpdfstring{Los grupos $SO$}{Los grupos SO}}
+Los grupos de simetría están en el corazón de las leyes de la física. Entre todos estos grupos, algunos de particular importancia son los que preservan una noción de tamaño\footnote{Aquí hay cierto sesgo respecto del tema de estudio. Estamos enfatizando los grupos $SO$ porque queremos estudiar la geometría diferencial y sus aplicaciones a la gravedad. Si estuviéramos hablando de física de partículas, daríamos especial énfasis a los grupos $SU$.}. Consideremos un espacio vectorial $d$-dimensional $V^{(d)}$ con $\R$ como cuerpo. Además, hay una métrica $\eta:V^{(d)}\to V^{(d)*}$ que mapea elementos de $V^{(d)}$ al espacio dual $V^{(d)*}$ y su inversa $\eta^{-1}:V^{(d)*}\to V^{(d)}$ que hace lo opuesto (véanse las ecs.~(1.5) y~(1.6)).
+
+Dado un espacio vectorial $V^{(d)}$, tenemos bastante libertad para cambiar de base $e_a\to\bar e_a$. Sin embargo, sin importar cómo lo hagamos, siempre debemos poder expresar la base antigua en términos de los nuevos vectores base,
+\[ e_b=\Lambda^a{}_b\,\bar e_a. \]
+El cambio de base cambia las componentes del vector, $V^a\to\bar V^a$, pero no puede alterar el vector mismo,
+\[ \vec V=\bar V^a\bar e_a=V^be_b. \]
+Esto implica que bajo el cambio de base las componentes deben cambiar como
+\[ V^a\to\bar V^a=\Lambda^a{}_bV^b. \]
+En cierta base $\{\hat e_a\}$, la métrica puede escribirse como
+\[
+\eta_{ab}=\begin{pmatrix}
+-1 & 0 & \cdots & 0 & 0 & 0 & \cdots & 0\\
+0 & -1 & \cdots & 0 & 0 & 0 & \cdots & 0\\
+\vdots & & \ddots & \vdots & \vdots & \vdots & & \vdots\\
+0 & 0 & \cdots & -1 & 0 & 0 & \cdots & 0\\
+0 & 0 & \cdots & 0 & +1 & 0 & \cdots & 0\\
+0 & 0 & \cdots & 0 & 0 & +1 & \cdots & 0\\
+\vdots & & & \vdots & \vdots & & \ddots & \vdots\\
+0 & 0 & \cdots & 0 & 0 & 0 & \cdots & +1
+\end{pmatrix},
+\]
+con $\eta_-$ signos negativos ($-$) y $d-\eta_-$ signos positivos ($+$), es decir, en forma diagonal. Lo que buscaremos ahora es el conjunto de cambios de base que preservan esta forma de la métrica.
+
+Para que el producto interno entre dos vectores tenga sentido, debe preservarse bajo estos cambios de base,
+\[ \left\langle\vec U,\vec V\right\rangle=\eta_{mn}U^mV^n=\eta_{ab}\bar U^a\bar V^b, \]
+y por lo tanto
+\begin{equation}\label{eq:eta-inv}
+\eta_{mn}=\eta_{ab}\Lambda^a{}_m\Lambda^b{}_n.
+\end{equation}
+Hay mucho que descubrir en la engañosa simplicidad de la ec.~\eqref{eq:eta-inv}.
+
+Lo primero es que este conjunto de operaciones es cerrado. En efecto, dos cambios de base sucesivos estarían descritos por
+\[ \tilde\Lambda^a{}_b=\bar\Lambda^a{}_c\Lambda^c{}_b. \]
+Supongamos que $\bar\Lambda^a{}_c$ y $\Lambda^c{}_b$ satisfacen la ec.~\eqref{eq:eta-inv}, y queremos descubrir si $\tilde\Lambda^a{}_b$ también lo hace. En efecto,
+\begin{align*}
+\eta_{ab}\tilde\Lambda^a{}_m\tilde\Lambda^b{}_n &= \eta_{ab}\bar\Lambda^a{}_p\Lambda^p{}_m\bar\Lambda^b{}_q\Lambda^q{}_n,\\
+&= \eta_{pq}\Lambda^p{}_m\Lambda^q{}_n,\\
+&= \eta_{mn},
+\end{align*}
+y por lo tanto $\tilde\Lambda^a{}_b$ también satisface la condición. Este conjunto de transformaciones es cerrado bajo la multiplicación de matrices.
+
+Comencemos subiendo y bajando índices para expresar la ec.~\eqref{eq:eta-inv} en una forma más familiar. Llegamos fácilmente a la expresión
+\[ \delta^m_n=\Lambda_b{}^m\Lambda^b{}_n, \]
+donde, interpretando el índice superior de $\Lambda^a{}_b$ como filas y el inferior como columnas, tenemos en lenguaje matricial
+\begin{equation}\label{eq:LL}
+\mathbf{1}=\Lambda^T\Lambda.
+\end{equation}
+Con esto vemos que cada una de estas transformaciones tiene una inversa,
+\[ \Lambda^{-1}=\Lambda^T, \]
+y por lo tanto podemos verificar que el conjunto de transformaciones que satisface la ec.~\eqref{eq:eta-inv} forma un grupo $G$:
+\begin{enumerate}
+\item El producto es cerrado: $\forall\bar\Lambda,\Lambda\in G$, $\tilde\Lambda=\bar\Lambda\Lambda\in G$.
+\item El producto es asociativo porque la multiplicación de matrices es asociativa: $\forall\tilde\Lambda,\bar\Lambda,\Lambda\in G$, $\left(\tilde\Lambda\bar\Lambda\right)\Lambda=\tilde\Lambda\left(\bar\Lambda\Lambda\right)$.
+\item El producto tiene una identidad $\mathbf{1}=\delta^a_b\in G$, porque $\eta_{mn}=\eta_{ab}\delta^a_m\delta^b_n$.
+\item Cada elemento tiene un inverso, es decir, $\forall\Lambda\in G$, $\exists\Lambda^{-1}=\Lambda^T\in G$.
+\end{enumerate}
+Además, como el determinante del producto es el producto de los determinantes, la ec.~\eqref{eq:LL} implica que
+\begin{align*}
+\det(\mathbf{1}) &= \det\left(\Lambda^T\right)\det(\Lambda),\\
+1 &= [\det(\Lambda)]^2,
+\end{align*}
+y por lo tanto,
+\[ \det(\Lambda)=\pm1. \]
+El signo del determinante separa este conjunto de transformaciones en dos tipos. Como el determinante del producto es el producto de los determinantes, el subconjunto de transformaciones con determinante positivo es cerrado y por lo tanto forma un subgrupo,
+\begin{align*}
+\tilde\Lambda^{(+)} &= \bar\Lambda^{(+)}\Lambda^{(+)},\\
+\tilde\Lambda^{(-)} &= \bar\Lambda^{(+)}\Lambda^{(-)},\\
+\tilde\Lambda^{(+)} &= \bar\Lambda^{(-)}\Lambda^{(-)}.
+\end{align*}
+El grupo de transformaciones que satisface la ec.~\eqref{eq:LL} se llama \textbf{grupo ortogonal} $O(d-\eta_-,\eta_-)$, pues está definido por matrices ortogonales de $d\times d$ que dejan invariante una métrica con $d-\eta_-$ signos positivos ($+$) y $\eta_-$ signos negativos ($-$). El subgrupo de aquellas con $\det(\Lambda)=+1$ se llama \textbf{grupo ortogonal especial} $SO(d-\eta_-,\eta_-)$, donde ``especial'' es una manera elegante de decir que los elementos tienen determinante unitario.
+
+Los elementos con determinante negativo no son cerrados bajo el producto y no pueden obtenerse mediante transformaciones infinitesimales desde la identidad. Esto significa que el grupo $O(d-\eta_-,\eta_-)$ no es simplemente conexo: una transformación con determinante negativo no puede relacionarse continuamente con la identidad. Por lo tanto, vale la pena distinguir $SO(d-\eta_-,\eta_-)$ del resto de $O(d-\eta_-,\eta_-)$. Esta separación tiene un significado geométrico intuitivo. Las transformaciones con $\det(\Lambda)=+1$ son rotaciones que preservan la orientación del espacio vectorial $V^{(d)}$. Por otro lado, las transformaciones con $\det(\Lambda)=-1$ son reflexiones que cambian la orientación de $V^{(d)}$ (véase la discusión sobre orientabilidad en el Cap.~2). Esto es evidente al considerar una transformación del tipo
+\[
+\Lambda^a{}_b=\begin{pmatrix}
+1 & 0 & 0 & \cdots & 0\\
+0 & -1 & 0 & \cdots & 0\\
+0 & 0 & 1 & \cdots & 0\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+0 & 0 & 0 & \cdots & 1
+\end{pmatrix}
+\]
+con una diagonal de solo 1 excepto un elemento $-1$. Esta transformación se parece mucho a la identidad pero invierte una dirección del espacio, resultando en $\det(\Lambda)=-1$. Estas reflexiones no pueden obtenerse suavemente a partir de la identidad porque $V^{(d)}$ es isomorfo a $\R^d$ y, por lo tanto, es orientable. En $\R^d$, ninguna rotación puede convertir un zapato izquierdo en uno derecho.
+
+Debemos notar que dos grupos distintos, $O(d-\eta_-,\eta_-)$ y $SO(d-\eta_-,\eta_-)$, comparten el origen y, por lo tanto, ¡a pesar de ser diferentes, tienen la misma álgebra de Lie! Esto suena trivial, pero hay todavía un tercer grupo, $\mathrm{Spin}(d-\eta_-,\eta_-)$, que se comporta de manera aún más extraña y que también tiene la misma álgebra de Lie. Llegaremos a eso.
+
+Esta representación en términos de matrices de $d\times d$ no es la única ni la más importante para el grupo. Sin embargo, es la \textbf{representación definitoria} del grupo, es decir, la que se usó históricamente para descubrir su regla de producto, su álgebra y, a partir de ahí, encontrar otras representaciones.
+
+\newpage
+
+\subsection{\texorpdfstring{El álgebra de Lie $\mathfrak{so}(d-\eta_-,\eta_-)$}{El álgebra so(d-η−,η−)}}
+Usaremos la representación definitoria de $SO(d-\eta_-,\eta_-)$ para descubrir su álgebra de Lie\footnote{Existe una convención (popular, pero no oficial) de usar caracteres latinos estándar para el nombre del grupo y los mismos caracteres en fraktur para el álgebra correspondiente.}, $\mathfrak{so}(d-\eta_-,\eta_-)$.
+
+Para descubrir el álgebra, consideremos una transformación de Lorentz infinitesimalmente cercana a la identidad,
+\[ \Lambda^a{}_b=\delta^a_b+\lambda^a{}_b, \]
+con $\lambda^a{}_b\ll1$. Note que no tenemos idea de qué tipo de objeto es $\lambda^a{}_b$. Solo estamos parametrizando nuestra ignorancia. La ec.~\eqref{eq:eta-inv} a orden lineal en $\lambda^a{}_b$ nos entrega la condición
+\begin{align*}
+\eta_{mn} &= \eta_{ab}\left(\delta^a_m+\lambda^a{}_m\right)\left(\delta^b_n+\lambda^b{}_n\right),\\
+\eta_{mn} &= \eta_{mn}+\lambda_{mn}+\lambda_{nm},
+\end{align*}
+y por lo tanto, ¡esos $\lambda^a{}_b$ son antisimétricos\footnote{Es posible hablar de simetría o antisimetría solo para índices a la misma altura. En general, no tiene sentido hablar de simetría o antisimetría con un índice arriba y uno abajo. Por otro lado, no es sorprendente que este $\lambda^{ab}$ sea antisimétrico. En general, para cualquier matriz $X$ se cumple que $\det\left(e^X\right)=e^{\mathrm{tr}(X)}$. Como las transformaciones de $SO(d-\eta_-,\eta_-)$ tienen determinante 1, esto significa que la traza de los elementos de $\mathfrak{so}(d-\eta_-,\eta_-)$ debe ser nula. Esto es automático para $\lambda^{ab}=-\lambda^{ba}$.}!
+\[ \lambda_{ab}=-\lambda_{ba}. \]
+Hemos aprendido la forma de estos $\lambda^a{}_b$, pero todavía necesitamos descubrir el álgebra de Lie. Para lograrlo, haremos una simple acrobacia que nos lleva a la respuesta correcta.
+
+Sabemos que un elemento de $SO(d-\eta_-,\eta_-)$ es de la forma $\Lambda^a{}_b=\delta^a_b+\lambda^a{}_b$, con $\lambda^{ab}$ un objeto antisimétrico. Lo importante es que $\lambda^{ab}$ toma valores en el cuerpo (en este caso $\R$) y por lo tanto también podría servir como parámetro del grupo. Si logramos encontrar un conjunto de matrices constantes $J_{mn}$ que satisfagan
+\[ \Lambda^a{}_b=\delta^a_b+\lambda^a{}_b=\delta^a_b+\frac12\lambda^{mn}\left[J_{mn}\right]^a{}_b \]
+(donde hemos incluido un $\frac12$ para\footnote{Lo que ocurre es que, como estamos sumando sobre un par de índices antisimétricos, estamos sumando lo mismo dos veces. Es simplemente sentido común normalizar con un factor $\frac12$.} la buena suerte), entonces esos $J_{mn}=-J_{nm}$ serían los generadores del álgebra $\mathfrak{so}(d-\eta_-,\eta_-)$.
+
+Estas matrices existen y están dadas por
+\[ [J_{mn}]^a{}_b=\delta^a_m\eta_{nb}-\delta^a_n\eta_{mb}. \]
+Usando estas matrices, podemos calcular el álgebra de Lie de $\mathfrak{so}(d-\eta_-,\eta_-)$
+\begin{equation}\label{eq:so}
+[J_{ab},J_{cd}]=\eta_{bd}J_{ca}-\eta_{ad}J_{cb}+\eta_{bc}J_{ad}-\eta_{ac}J_{bd},
+\end{equation}
+una expresión que debe ser válida para cualquier representación de $\mathfrak{so}(d-\eta_-,\eta_-)$.
+
+Antes de proceder con aspectos más formales, es bueno tener algo de intuición sobre lo que significan estas transformaciones. En general, todos los grupos $SO$ generalizan el concepto de rotación. Una rotación ordinaria en el espacio euclidiano tridimensional corresponde al caso $SO(3)$. El grupo de transformaciones de Lorentz en el espaciotiempo de Minkowski de cuatro dimensiones corresponde a $SO(3,1)$. A priori, como los generadores son de la forma $J_{ab}$ y el rango de los índices es $d$, uno podría pensar erróneamente que la dimensión de $\mathfrak{so}(d-\eta_-,\eta_-)$ es $d^2$. No es así porque los generadores son antisimétricos $J_{ab}=-J_{ba}$ y por lo tanto algunos son nulos y otros están relacionados entre sí. Una forma de contar cuántos generadores independientes hay es ponerlos todos en una matriz,
+\[
+\begin{pmatrix}
+J_{11} & J_{12} & J_{13} & \cdots & J_{1d}\\
+J_{21} & J_{22} & J_{23} & \cdots & J_{2d}\\
+J_{31} & J_{32} & J_{33} & \cdots & J_{3d}\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+J_{d1} & J_{d2} & J_{d3} & \cdots & J_{dd}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 & J_{12} & J_{13} & \cdots & J_{1d}\\
+-J_{12} & 0 & J_{23} & \cdots & J_{2d}\\
+-J_{13} & -J_{23} & 0 & \cdots & J_{3d}\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+-J_{1d} & -J_{2d} & -J_{3d} & \cdots & 0
+\end{pmatrix},
+\]
+lo que deja claro que la dimensión del álgebra es
+\begin{align*}
+\dim\left[\mathfrak{so}(d-\eta_-,\eta_-)\right] &= \sum_{n=1}^{d-1}n,\\
+&= \frac12d(d-1).
+\end{align*}
+¿Por qué este número? En $d=1$ no hay rotaciones. En $d=2$ hay solo una rotación posible en el plano. En $d=3$ hay tres direcciones independientes posibles de rotación: una alrededor del eje $x$, otra alrededor del eje $y$ y otra alrededor del eje $z$. Para desarrollar nuestra intuición, consideremos el generador $J_{12}$ de $\mathfrak{so}(3)$. Dado que
+\begin{align*}
+[J_{12}]^a{}_b &= \delta^a_1\eta_{2b}-\delta^a_2\eta_{1b},\\
+&= \begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix},
+\end{align*}
+es obvio que corresponde a una matriz de rotación de $\pi/2$ en el plano $xy$. Las componentes $\lambda^{12}$, $\lambda^{23}$ y $\lambda^{13}$ están relacionadas con los famosos ángulos de Euler.
+
+Uno pensaría intuitivamente que en $d=4$ habría cuatro rotaciones independientes, ¡pero en realidad hay seis! Lo que ocurre es que no hay que pensar en términos de ejes de rotación, sino en términos de planos de rotación. Por ejemplo, consideremos un espaciotiempo de cuatro dimensiones con $x^0=ct$ y las transformaciones de Lorentz que constituyen $SO(3,1)$. Contienen las tres rotaciones espaciales ordinarias en los planos $xy$, $yz$ y $xz$ de $SO(3)$ junto con los tres \emph{boosts} de Lorentz en los planos $tx$, $ty$ y $tz$. Por supuesto, rotar en el plano $yx$ es simplemente la operación inversa de rotar en el plano $xy$; por eso $J_{21}=-J_{12}$.
+
+\subsection{Las álgebras (A)dS, de Poincaré y conforme}
+Hay álgebras $\mathfrak{so}$ que se usan con frecuencia en física, aunque a veces la literatura usa bases para estas álgebras que las hacen parecer algo inusuales para el ojo no entrenado.
+
+Un truco común es trabajar con un espaciotiempo de dimensión $d$, pero estudiar sobre él la acción de un álgebra $\mathfrak{so}$ definida naturalmente en un espacio de dimensión mayor que $d$.
+
+Por ejemplo, consideremos un espaciotiempo de cuatro dimensiones con una métrica $\eta_{ab}$ de signatura $(-,+,+,+)$, con índices $a,b=0,1,2,3$. Lo que haremos es considerar el álgebra $\mathfrak{so}$ que deja invariante la mega-métrica en cinco dimensiones
+\[
+\eta_{AB}=\begin{pmatrix}
+& & & 0\\
+& \eta_{ab} & & \vdots\\
+& & & 0\\
+0 & \cdots & 0 & \sigma
+\end{pmatrix},
+\]
+donde $\sigma=\pm1$ y $A,B=0,1,2,3,4$.
+
+Podemos definir el álgebra $\mathfrak{so}$ que deja invariante a $\eta_{AB}$
+\[ [J_{AB},J_{CD}]=\eta_{BD}J_{CA}-\eta_{AD}J_{CB}+\eta_{BC}J_{AD}-\eta_{AC}J_{BD}, \]
+y etiquetar los generadores como $P_a=\frac1lJ_{a4}$, donde $l$ es un parámetro de longitud. En esta nueva base tenemos
+\begin{align*}
+[J_{ab},J_{cd}] &= \eta_{bd}J_{ca}-\eta_{ad}J_{cb}+\eta_{bc}J_{ad}-\eta_{ac}J_{bd},\\
+[J_{ab},P_c] &= \eta_{bc}P_a-\eta_{ac}P_b,\\
+[P_a,P_b] &= -\frac1{l^2}\sigma J_{ab}.
+\end{align*}
+Cuando $\sigma=+1$ decimos que esta es el álgebra de De Sitter $\mathrm{dS}=\mathfrak{so}(4,1)$. Cuando $\sigma=-1$ decimos que es el álgebra de anti-De Sitter, $\mathrm{AdS}=\mathfrak{so}(3,2)$.
+
+Aquí es común tomar el límite $l\to\infty$. Este procedimiento se llama contracción de Inönü--Wigner, y nos da el álgebra de Poincaré en $d$ dimensiones $\mathfrak{iso}(3,1)$
+\begin{align*}
+[J_{ab},J_{cd}] &= \eta_{bd}J_{ca}-\eta_{ad}J_{cb}+\eta_{bc}J_{ad}-\eta_{ac}J_{bd},\\
+[J_{ab},P_c] &= \eta_{bc}P_a-\eta_{ac}P_b,\\
+[P_a,P_b] &= 0.
+\end{align*}
+Es importante notar que $\mathrm{dS}_d$ y $\mathrm{AdS}_d$ son semisimples, al igual que todos los grupos $SO$. Sin embargo, el álgebra de Poincaré no es semisimple; los $P_a$ forman la base de un ideal abeliano.
+
+Otro procedimiento común es considerar el mismo espaciotiempo de cuatro dimensiones con una métrica $\eta_{ab}$ de signatura $(-,+,+,+)$ pero estudiar el álgebra $\mathfrak{so}$ que deja invariante una mega-métrica en seis dimensiones,
+\[
+\eta_{AB}=\begin{pmatrix}
+& & & 0 & 0\\
+& \eta_{ab} & & \vdots & \vdots\\
+& & & 0 & 0\\
+0 & \cdots & 0 & +1 & 0\\
+0 & \cdots & 0 & 0 & -1
+\end{pmatrix},
+\]
+donde ahora $A,B=0,1,2,3,4,5$.
+
+En este caso, la elección canónica es elegir una base de la forma
+\begin{align*}
+P_a &= \frac1{\sqrt2}\left(J_{a4}+J_{a5}\right),\\
+K_a &= \frac1{\sqrt2}\left(J_{a4}-J_{a5}\right),\\
+D &= J_{45},
+\end{align*}
+en la cual el álgebra toma la forma
+\begin{align*}
+[J_{ab},J_{cd}] &= \eta_{bd}J_{ca}-\eta_{ad}J_{cb}+\eta_{bc}J_{ad}-\eta_{ac}J_{bd},\\
+[J_{ab},P_c] &= \eta_{bc}P_a-\eta_{ac}P_b,\\
+[J_{ab},K_c] &= \eta_{bc}K_a-\eta_{ac}K_b,\\
+[P_a,P_b] &= 0,\\
+[K_a,K_b] &= 0,\\
+[K_a,P_b] &= \eta_{ab}D-J_{ab},\\
+[D,P_a] &= -P_a,\\
+[D,K_a] &= K_a.
+\end{align*}
+Esta es la base tradicional en la que se presenta el álgebra conforme $\mathfrak{conf}(4)=\mathfrak{so}(4,2)$. A pesar de esos conmutadores $[P_a,P_b]=0$ y $[K_a,K_b]=0$, esta es un álgebra semisimple, como todas las álgebras $\mathfrak{so}$.
+
+Es importante notar que esta construcción puede repetirse en cualquier dimensión, con la notable excepción de $d=2$. En ese caso, el álgebra conforme se convierte en un álgebra con infinitos generadores. No exploraré ese caso aquí, pero estas propiedades en $d=2$ son de vital importancia en teoría de cuerdas y en teoría cuántica de campos conforme, y merecen un libro entero para abordar el tema.
+
+\subsection{Elementos básicos de la representación espinorial}
+La representación del álgebra $\mathfrak{so}(d-\eta_-,\eta_-)$ en términos de $\frac12d(d-1)$ matrices de $d\times d$
+\[ [J_{mn}]^a{}_b=\delta^a_m\eta_{nb}-\delta^a_n\eta_{mb} \]
+es ideal cuando queremos actuar sobre vectores $\vec V=V^a\hat e_a$ pertenecientes a un espacio vectorial $d$-dimensional $V^{(d)}$ dotado de una métrica $\eta_{ab}$.
+
+¡Pero esa es solo una entre muchas posibilidades!
+
+Una de las acrobacias más hermosas de la historia de la matemática y la física fue realizada por Paul Adrien Maurice Dirac (1902--1984) para descifrar la mecánica cuántica relativista del electrón. La clave fue el problema irresoluble de sacar la raíz cuadrada del operador de onda. Dirac resolvió este enredo asociando el espacio $d$-dimensional $V^{(d)}$ con otro espacio vectorial\footnote{Aquí $[\bullet]$ significa extraer la parte entera. Por ejemplo, $[5/2]=2$.} de dimensión $2^{[d/2]}$. Este nuevo espacio vectorial es el espacio de espinores.
+
+Sobre este espacio de espinores es posible definir la acción de matrices de $2^{[d/2]}\times2^{[d/2]}$. Comenzaremos la construcción definiendo $d$ matrices $\Gamma_a$ de $2^{[d/2]}\times2^{[d/2]}$ componentes. Las llamaremos matrices de Dirac, y exigiremos que satisfagan la famosa relación
+\[ \Gamma_a\Gamma_b+\Gamma_b\Gamma_a=2\eta_{ab}\mathbf{1}, \]
+donde $\mathbf{1}$ es la matriz identidad de $2^{[d/2]}\times2^{[d/2]}$.
+
+En términos de estas $\Gamma_a$, es posible definir las matrices de Dirac generalizadas,
+\[ \Gamma_{a_1\cdots a_p}=\frac1{p!}\delta^{b_1\cdots b_p}_{a_1\cdots a_p}\Gamma_{b_1}\cdots\Gamma_{b_p}, \]
+con $0\le p\le d$.
+
+En el caso $p=0$ definiremos
+\[ \Gamma=\mathbf{1}. \]
+El caso $p=d$ nos permite definir una matriz especial que llamaremos $\Gamma_*$,
+\[ \Gamma_*=\frac1{d!}\epsilon^{a_1\cdots a_d}\Gamma_{a_1\cdots a_d}. \]
+Esta matriz satisface
+\begin{align*}
+\Gamma_*^2 &= (-1)^{\frac12(d-2)(d+1)}\mathbf{1},\\
+\Gamma_*\Gamma_{a_1\cdots a_p} &= (-1)^{p(d+1)}\Gamma_{a_1\cdots a_p}\Gamma_*,
+\end{align*}
+pero su mayor virtud es que relaciona las matrices $\Gamma_{a_1\cdots a_p}$ con las matrices $\Gamma_{a_1\cdots a_{d-p}}$ mediante
+\[ \Gamma_{a_1\cdots a_{d-p}}=\frac1{p!}(-1)^{\frac12p(p-1)}\epsilon_{a_1\cdots a_d}\Gamma_*\Gamma^{a_{d-p+1}\cdots a_d}. \]
+El conjunto de matrices $\left\{\Gamma_{a_1\cdots a_p}\right\}_{p=1}^d$ forma una base sin traza (es decir, excepto $\mathbf{1}$, por supuesto) en el espacio de matrices de $2^{[\frac d2]}\times2^{[\frac d2]}$. En otras palabras, cualquier matriz de $2^{[\frac d2]}\times2^{[\frac d2]}$ puede escribirse en general como
+\[ M=\sum_{p=0}^d\frac1{p!}m^{a_1\cdots a_p}\Gamma_{a_1\cdots a_p}. \]
+Sin embargo, dependiendo de si $d$ es par o impar, algunos elementos de esta base pueden no ser linealmente independientes de los demás.
+
+En efecto, cuando $d$ es par, las $\Gamma_{a_1\cdots a_p}$ son linealmente independientes entre sí para todo $p$. Pero en el caso impar $d=2n+1$, las cosas cambian. En ese caso, $\Gamma_*$ conmuta con todas las $\Gamma_{a_1\cdots a_p}$ y por lo tanto debe ser proporcional a la identidad $\mathbf{1}$. En ese caso, tenemos
+\begin{align*}
+\Gamma_*^2 &= (-1)^{\frac12(2n+1-2)(2n+1+1)}\mathbf{1},\\
+&= (-1)^{(2n-1)(n+1)}\mathbf{1},\\
+&= (-1)^{n+1}\mathbf{1},
+\end{align*}
+y por lo tanto
+\[ \Gamma_*=\pm i^{n+1}\mathbf{1}, \]
+donde el signo $\pm$ etiqueta dos representaciones distintas de las matrices de Dirac. El punto es que en este caso
+\[ \Gamma_{a_1\cdots a_{d-p}}=\pm i^{n+1}\frac1{p!}(-1)^{\frac12p(p-1)}\epsilon_{a_1\cdots a_d}\Gamma^{a_{d-p+1}\cdots a_d} \]
+y por lo tanto $\Gamma_{a_1\cdots a_p}$ y $\Gamma_{a_1\cdots a_{d-p}}$ no son linealmente independientes. Por lo tanto, en el caso impar basta considerar
+\[ M=\sum_{p=0}^{[d/2]}\frac1{p!}m^{a_1\cdots a_p}\Gamma_{a_1\cdots a_p}. \]
+El espacio de matrices de $2^{[\frac d2]}\times2^{[\frac d2]}$ es cerrado bajo la multiplicación de matrices. Esto significa que el conjunto de matrices de Dirac generalizadas $\left\{\Gamma_{a_1\cdots a_p}\right\}_p$ debe obedecer un álgebra cerrada bajo la multiplicación de matrices. En efecto, el producto de matrices de Dirac generalizadas está dado por
+\begin{multline}\label{eq:clifford}
+\Gamma_{m_1\cdots m_i}\Gamma_{n_1\cdots n_j}=\sum_{s=0}^{\min(i,j)}(-1)^{s(s-1)/2}\,\frac{1}{(s!)^2(i-s)!(j-s)!}\,\eta_{[b_1\cdots b_s][c_1\cdots c_s]}\\
+\times\,\delta^{a_1\cdots a_{i-s}b_1\cdots b_s}_{m_1\cdots\cdots\cdots m_i}\,\delta^{c_1\cdots c_s\,a_{i-s+1}\cdots a_{i+j-2s}}_{n_1\cdots\cdots\cdots\cdots n_j}\,\Gamma_{a_1\cdots a_{i+j-2s}},
+\end{multline}
+donde
+\[ \eta_{[a_1\cdots a_s][b_1\cdots b_s]}=\eta_{a_1c_1}\cdots\eta_{a_sc_s}\delta^{c_1\cdots c_s}_{b_1\cdots b_s}. \]
+La ec.~\eqref{eq:clifford} constituye la famosa \textbf{álgebra de Clifford} $C\ell(d-\eta_-,\eta_-)$ asociada a la signatura de la métrica $\eta_{ab}$.
+
+Usando esta relación, es posible demostrar que
+\[ \frac12\Gamma_{ab}=\frac14[\Gamma_a,\Gamma_b] \]
+satisface exactamente los conmutadores de la ec.~\eqref{eq:so}, y por lo tanto tenemos
+\[ \boldsymbol{J}_{ab}=\frac12\Gamma_{ab} \]
+que forma otra representación de $\mathfrak{so}(d-\eta_-,\eta_-)$. Esta representación es adecuada para actuar sobre un espinor de Dirac $\psi^\alpha$ de $2^{[d/2]}$ componentes. Así, bajo una transformación de Lorentz, un espinor se transforma como
+\[ \psi^\alpha\to\psi^{\alpha\prime}=\left[\exp\left(\frac14\lambda^{ab}\Gamma_{ab}\right)\right]^\alpha{}_\beta\,\psi^\beta. \]
+Lo curioso es que aunque los $\boldsymbol{J}_{ab}=\frac12\Gamma_{ab}$ satisfacen el álgebra de $\mathfrak{so}(d-\eta_-,\eta_-)$, su exponenciación no genera un elemento de $SO(d-\eta_-,\eta_-)$. Genera un elemento del grupo $\mathrm{Spin}(d-\eta_-,\eta_-)$, que corresponde al recubrimiento doble de $SO(d-\eta_-,\eta_-)$. Esto es particularmente notorio en el conocido hecho de que una rotación espacial de $2\pi$ de un espinor no lo devuelve a la identidad, sino que corresponde a $\psi\to-\psi$. Solo una rotación de $4\pi$ lo devuelve a su estado original. Volveremos sobre este punto al estudiar cohomología.
+
+En general, distintos campos en física se transforman de diferentes maneras bajo ``rotaciones''. Desde un punto de vista matemático, la pregunta ``¿Qué es el espín?'' tiene una respuesta concreta: el espín de un campo es la etiqueta que me dice qué representación del álgebra $\mathfrak{so}(d-\eta_-,\eta_-)$ debo usar para transformar el campo en cuestión. Por ejemplo, debo usar la representación
+\[ \boldsymbol{J}_{ab}=\frac12\Gamma_{ab} \]
+para actuar sobre un espinor de Dirac (espín 1/2) y la representación
+\[ [J_{mn}]^a{}_b=\delta^a_m\eta_{nb}-\delta^a_n\eta_{mb} \]
+para actuar sobre un vector $\vec V=V^ae_a$ (espín 1).
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.35\linewidth]{clifford}\end{center}
+William Kingdon Clifford (1845--1879) fue uno de los matemáticos más brillantes de todos los tiempos. En cierto sentido, fue un matemático supernova: ardió rápido, murió joven y dejó algo increíble tras de sí.
+
+Fue una figura victoriana que no encajaba del todo en el molde victoriano. Un matemático serio en Cambridge, pero también un intelectual público, un escéptico, un narrador y alguien que disfrutaba genuinamente explicando grandes ideas a no especialistas. Dio conferencias populares, escribió ensayos y tenía una especie de energía intelectual inquieta que se desbordaba más allá de la academia.
+
+Matemáticamente, Clifford tenía un don para ver estructura donde otros veían fórmulas. Tomó ideas de Hermann Grassmann (que la mayoría de la gente de la época encontraba oscuras, por decirlo suavemente) y las llevó hacia algo nuevo: lo que hoy llamamos álgebras de Clifford. Hoy descansan silenciosamente en los cimientos de la geometría y la física, especialmente en el lenguaje de los espinores y la teoría cuántica. Pero para Clifford esto no era una cuestión de formalismo, sino de entender el espacio mismo.
+
+Y aquí es donde las cosas se vuelven algo misteriosas, casi mágicas.
+
+Clifford murió once días antes de que naciera Einstein, pero sugirió que la gravedad podría no ser una fuerza en el sentido usual, sino una manifestación de la curvatura del espacio. Todavía no el espaciotiempo, no del todo formado, pero la semilla de la idea está inconfundiblemente ahí. Imaginó pequeñas colinas en el espacio y la materia moviéndose a lo largo de ellas. Es uno de esos momentos en que uno se da cuenta de que estaba asomándose al futuro de la física con herramientas muy limitadas.
+
+Pero Clifford no era solo un pensador tranquilo. Tenía un ingenio agudo y un lado rebelde. Rechazó abiertamente la ortodoxia religiosa en una época en que eso podía costarte la carrera. Su famoso ensayo \emph{The Ethics of Belief} (La ética de la creencia) sostiene, sin rodeos, que es incorrecto siempre, en todas partes y para cualquiera, creer algo con evidencia insuficiente. No era precisamente una opinión segura en la Inglaterra victoriana, pero es lectura obligada en nuestra época llena de conspiranoia.
+
+También hay algo curiosamente encantador en cómo mezclaba lo serio con lo lúdico. Escribió cuentos de hadas para niños, entre ellos \emph{The Little People}. Pero incluso allí se puede sentir al matemático acechando por debajo: geometrías extrañas, transformaciones curiosas, mundos que no se comportan como deberían.
+
+Físicamente, se exigió demasiado. Trabajó intensamente, viajó por su salud y siguió adelante incluso cuando su cuerpo le fallaba. Murió a los 33 años de tuberculosis, dejando una viuda y dos hijos.
+
+Lo que hace que Clifford se sienta tan humano es esa mezcla de brillantez y urgencia. No tuvo tiempo de pulir todo, de construir un gran sistema terminado. No fue el arquitecto tranquilo de una teoría completa, sino el tipo de mente que abre puertas y luego desaparece antes de que hayamos explorado del todo lo que hay al otro lado.
+\end{recuadro}
+
+\section{Tarea del capítulo 3}
+\begin{enumerate}
+\item \medio Demuestre que, dado un campo vectorial invariante por la izquierda $\vec U^{(L)}$ en una variedad de grupo de Lie, el campo vectorial definido por
+\[ \vec U'(g)=a(g)\,\vec U^{(L)}(g) \]
+(con $a(g)$ alguna función puntual sobre $G$) en general NO corresponde a un campo vectorial invariante por la izquierda a menos que $a=\text{constante}$.
+
+\item \medio Considere un álgebra de Lie $\mathfrak{G}$, que tiene dos tipos de generadores: $T_a$ y $T_\mu$. El álgebra de Lie $\mathfrak{G}$ es de la forma
+\begin{align*}
+[T_a,T_b] &= C_{ab}{}^cT_c+C_{ab}{}^\lambda T_\lambda,\\
+[T_a,T_\nu] &= C_{a\nu}{}^\lambda T_\lambda,\\
+[T_\mu,T_\nu] &= C_{\mu\nu}{}^cT_c+C_{\mu\nu}{}^\lambda T_\lambda.
+\end{align*}
+Demuestre que en este caso las constantes de estructura $C_{ab}{}^c$ satisfacen por sí solas la identidad de Jacobi. Esto significa que pueden describir un álgebra de Lie distinta, de la forma
+\[ [t_a,t_b]=C_{ab}{}^ct_c. \]
+Este procedimiento se llama a veces una ``reducción'' del álgebra de Lie, o ``división por un ideal'' cuando $C_{\mu\nu}{}^c=C_{\mu\nu}{}^\lambda=0$.
+
+\item \facil Sean $X$ una $x$-forma, $Y$ una $y$-forma y $Z$ una $z$-forma, todas valuadas en el álgebra de Lie $\mathfrak{G}$. Demuestre que, en términos de ellas, la identidad de Jacobi corresponde a
+\[ (-1)^{xz}[[X,Y],Z]+(-1)^{yx}[[Y,Z],X]+(-1)^{zy}[[Z,X],Y]=0. \]
+
+\item \facil Dada una $m$-forma $M^{(m)}$ valuada en el álgebra y un conjunto de $n_i$-formas $N_i^{(n_i)}$ valuadas en el álgebra, definimos el multicorchete con la Ec.~\eqref{eq:multibracket}. Demuestre que esta definición satisface la regla de Leibniz,
+\begin{multline*}
+\left[M^{(m)},N_1^{(n_1)}\wedge\cdots\wedge N_q^{(n_q)}\right]=\left[M^{(m)},N_1^{(n_1)}\wedge\cdots\wedge N_p^{(n_p)}\right]\wedge N_{p+1}^{(n_{p+1})}\wedge\cdots\wedge N_q^{(n_q)}\\
++(-1)^{m(n_1+\cdots+n_p)}N_1^{(n_1)}\wedge\cdots\wedge N_p^{(n_p)}\wedge\left[M^{(m)},N_{p+1}^{(n_{p+1})}\wedge\cdots\wedge N_q^{(n_q)}\right].
+\end{multline*}
+
+\item \facil Considere las componentes de las 1-formas de Maurer--Cartan $\theta=\frac12\omega^{ab}J_{ab}$ para $\mathfrak{so}(d-\eta_-,\eta_-)$. Usando los conmutadores de $\mathfrak{so}(d-\eta_-,\eta_-)$, calcule la forma explícita de las ecuaciones de Maurer--Cartan para las componentes $\theta^{ab}$.
+
+\item \medio Considere la 1-forma de Maurer--Cartan $\theta=\frac12\omega^{ab}J_{ab}+e^aP_a$ para el álgebra (A)dS. Calcule la forma explícita de las ecuaciones de Maurer--Cartan para sus componentes.
+
+\item \medio Demuestre que la métrica de Killing $K_{AB}=\mathrm{tr}\left(\mathbb{T}_A\mathbb{T}_B\right)$ de un álgebra arbitraria satisface la condición de invarianza, Ec.~\eqref{eq:inv-algebra}, y que por lo tanto es un tensor invariante del álgebra.
+
+\item \medio Demuestre que el tensor
+\[ \langle J_{ab}J_{cd}\rangle=\eta_{ac}\eta_{bd}-\eta_{bc}\eta_{ad} \]
+\begin{enumerate}
+\item es simétrico, y
+\item satisface la condición de la Ec.~\eqref{eq:inv-algebra} para $\mathfrak{so}(d-\eta_-,\eta_-)$, es decir, es un tensor invariante.
+\end{enumerate}
+
+\newpage
+
+\item \dificil Demuestre que cuando $d=2m$, el tensor
+\[ \langle J_{a_1a_2}\cdots J_{a_{2m-1}a_{2m}}\rangle=\epsilon_{a_1\cdots a_{2m}} \]
+\begin{enumerate}
+\item es simétrico, y
+\item satisface la condición de la Ec.~\eqref{eq:inv-algebra} para $\mathfrak{so}(d-\eta_-,\eta_-)$, es decir, es un tensor invariante.
+\end{enumerate}
+
+\item \medio Encuentre una expresión explícita para los generadores de $\mathfrak{so}(d-\eta_-,\eta_-)$ en la representación adjunta, Ec.~\eqref{eq:adj}.
+
+\item \medio Encuentre la métrica de Killing $K_{(ab)(cd)}$ para $\mathfrak{so}(d-\eta_-,\eta_-)$.
+
+\item \medio Encuentre la inversa de la métrica de Killing $K^{(ab)(cd)}$ para $\mathfrak{so}(d-\eta_-,\eta_-)$.
+
+\item \medio Use esta métrica de Killing para construir explícitamente los Casimires cuadráticos de $\mathfrak{so}(3,1)$ duales a los tensores invariantes
+\begin{align*}
+\langle J_{ab}J_{cd}\rangle &= \eta_{ac}\eta_{bd}-\eta_{bc}\eta_{ad},\\
+\langle J_{ab}J_{cd}\rangle &= \epsilon_{abcd}.
+\end{align*}
+
+\item \dificil Demuestre que las matrices de Dirac
+\begin{align*}
+J_{ab} &= \frac12\Gamma_{ab},\\
+P_a &= \frac12\Gamma_a
+\end{align*}
+forman una representación del álgebra AdS en $d$ dimensiones.
+
+\item \medio Hemos representado los generadores de $\mathfrak{so}(d-\eta_-,\eta_-)$ mediante matrices. Sin embargo, recordemos que sobre la variedad de grupo los generadores estaban representados por campos vectoriales invariantes. Esto también puede hacerse en espacios extraordinariamente simétricos, aunque no sean variedades de grupo. El estudio de estas representaciones se realiza usando vectores de Killing, parientes cercanos de los campos vectoriales invariantes por la izquierda y por la derecha que consideramos en este capítulo.
+
+Un espacio con un alto grado de simetría es el espaciotiempo plano de Minkowski. Consideremos un espacio de Minkowski $d$-dimensional con signatura $\eta_{ab}=(\eta_-,d-\eta_-)$. En coordenadas cartesianas canónicas $x^a$, definimos los campos vectoriales
+\begin{align*}
+\vec J_{ab} &= x^c\left(\eta_{ac}\partial_b-\eta_{bc}\partial_a\right),\\
+\vec P_a &= -\partial_a,\\
+\vec K_a &= \eta_{ac}\left(2x^bx^c-\eta^{bc}x^dx_d\right)\partial_b,\\
+\vec D &= x^a\partial_a.
+\end{align*}
+Demuestre que estos campos vectoriales generan el álgebra conforme.
+
+\item \facil Demuestre que el álgebra $\mathfrak{so}(3)$ toma la forma
+\[ [J_i,J_j]=\epsilon_{ijk}J^k \]
+bajo el cambio de base
+\[ J_i=\frac12\epsilon_{ijk}J^{jk}. \]
+\end{enumerate}

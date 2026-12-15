@@ -1,0 +1,280 @@
+\section{El teorema de Hodge}
+En el capítulo anterior aprendimos que todo $p$-agujero de $M^{(d)}$ admite un representante infinitamente concentrado: la delta $\delta_\Sigma^{(p)}[X]$ de una subvariedad cerrada. El problema es que este representante no es único. Podemos sumarle el borde de cualquier cosa y seguimos teniendo el mismo agujero. La clase de cohomología es un vasto espacio de corrientes, todas igualmente válidas pero llenas de bordes inútiles. Así que la pregunta que un físico, acostumbrado a fijar un gauge, hace de inmediato es: entre todos esos representantes, ¿hay uno mejor? La teoría de Hodge responde que sí, y para responder necesitamos el único ingrediente que en el capítulo anterior tratamos como andamiaje. La métrica, ahora, va a funcionar como un ingrediente crucial: tendremos que exigir una signatura euclidiana $(+,\cdots,+)$ para que los teoremas funcionen. Esto no es una limitación tan seria como puede parecer: en física estamos acostumbrados a hacer una ``rotación de Wick'', es decir, trabajar con tiempo euclidiano y luego volver a la querida signatura lorentziana original. Aquí ocurre lo mismo; podemos buscar nuestras respuestas topológicas en signatura euclidiana y luego volver a la signatura que más nos guste.
+
+\subsection{El producto interno y el operador de de Rham}
+Sobre una variedad compacta de signatura euclidiana definimos el producto interno de dos $p$-formas como
+\begin{equation}
+\left\langle\alpha^{(p)},\beta^{(p)}\right\rangle=\int_{M^{(d)}}\alpha^{(p)}\wedge*\beta^{(p)},
+\end{equation}
+que es definido positivo, en el sentido de que $\left\|\alpha^{(p)}\right\|^2:=\left\langle\alpha^{(p)},\alpha^{(p)}\right\rangle\ge0$, con igualdad si y solo si $\alpha^{(p)}=0$. Destaquemos dos cosas aquí. Primero, que la positividad será todo; por eso pedimos signatura euclidiana. Segundo, que es un producto interno funcional, que depende de los valores de las $p$-formas sobre toda $M^{(d)}$, y es la generalización a $p$-formas de lo que podríamos llamar funciones $L^2$ o funciones de cuadrado integrable en espacios de Hilbert (con la $L$ en honor al genio de Lebesgue). Con respecto a él, y sobre una variedad cerrada (sin frontera, $\partial M^{(d)}=\emptyset$), la coderivada $\dd^\dagger$ resulta ser la adjunta de la derivada exterior $\dd$, de una manera muy similar a lo que vimos en la última sección. En efecto,
+\begin{align}
+\left\langle\dd\alpha^{(p-1)},\beta^{(p)}\right\rangle &= \int_{M^{(d)}}\dd\alpha^{(p-1)}\wedge*\beta^{(p)}\\
+&= \int_{M^{(d)}}\dd\left(\alpha^{(p-1)}\wedge*\beta^{(p)}\right)-(-1)^{p-1}\int_{M^{(d)}}\alpha^{(p-1)}\wedge\dd*\beta^{(p)},\\
+&= (-1)^p\int_{M^{(d)}}\alpha^{(p-1)}\wedge\dd*\beta^{(p)},
+\end{align}
+y como $*\dd^\dagger=(-1)^p\dd*$,
+\begin{equation}
+\left\langle\dd\alpha^{(p-1)},\beta^{(p)}\right\rangle=\int_{M^{(d)}}\alpha^{(p-1)}\wedge*\dd^\dagger\beta^{(p)},
+\end{equation}
+así que
+\begin{equation}
+\left\langle\dd\alpha^{(p-1)},\beta^{(p)}\right\rangle=\left\langle\alpha^{(p-1)},\dd^\dagger\beta^{(p)}\right\rangle.
+\end{equation}
+Por cierto, obtener este comportamiento fue la verdadera motivación original de Hodge para $\dd^\dagger$ y para sus signos. El operador laplaciano de Hodge (o de de Rham) es la combinación natural de ambos,
+\begin{equation}
+\triangle_{\mathrm{dR}}=\dd\dd^\dagger+\dd^\dagger\dd.
+\end{equation}
+
+\subsection{Formas armónicas}
+Llamamos armónica a una $p$-forma cuando $\triangle_{\mathrm{dR}}\omega=0$. La caracterización que hace útiles a las formas armónicas cabe en un par de líneas. Como $\dd$ y $\dd^\dagger$ son operadores adjuntos, tenemos que
+\begin{align}
+\langle\triangle_{\mathrm{dR}}\omega,\omega\rangle &= \left\langle\dd\dd^\dagger\omega,\omega\right\rangle+\left\langle\dd^\dagger\dd\omega,\omega\right\rangle,\\
+&= \left\langle\dd^\dagger\omega,\dd^\dagger\omega\right\rangle+\langle\dd\omega,\dd\omega\rangle,\\
+&= \left\|\dd^\dagger\omega\right\|^2+\|\dd\omega\|^2\ge0.
+\end{align}
+Por lo tanto, para $\omega$ armónica $\triangle_{\mathrm{dR}}\omega=0$, el lado derecho se anula si y solo si se anula cada sumando. Por lo tanto, sobre una variedad compacta de signatura euclidiana,
+\begin{equation}
+\triangle_{\mathrm{dR}}\omega=0\iff\dd\omega=0\ \text{y}\ \dd^\dagger\omega=0,
+\end{equation}
+es decir, armónica significa cerrada y co-cerrada. Volveremos sobre esto.
+
+\subsection{La descomposición de Hodge}
+Como $\left\langle\alpha^{(p)},\beta^{(p)}\right\rangle$ es un producto interno, también podemos decir que $\alpha^{(p)}$ y $\beta^{(p)}$ son ``ortogonales'' cuando
+\begin{equation}
+\left\langle\alpha^{(p)},\beta^{(p)}\right\rangle=\int_{M^{(d)}}\alpha^{(p)}\wedge*\beta^{(p)}=0.
+\end{equation}
+No significa que $\alpha^{(p)}\wedge*\beta^{(p)}=0$ punto a punto, sino que su integral sobre $M^{(d)}$ es cero.
+
+Esto es importante porque el teorema de descomposición de Hodge establece que en nuestro contexto (variedad cerrada de signatura euclidiana) el espacio de $p$-formas se divide en tres piezas mutuamente ortogonales:
+\begin{equation}\label{eq:hodge-dec}
+\Omega^p\left(M^{(d)}\right)=\mathcal{H}^p\oplus\dd\Omega^{p-1}\oplus\dd^\dagger\Omega^{p+1},
+\end{equation}
+donde $\mathcal{H}^p$ es el espacio de $p$-formas armónicas, $\dd\Omega^{p-1}$ el espacio de $p$-formas exactas y $\dd^\dagger\Omega^{p+1}$ el espacio de $p$-formas coexactas. Es simple demostrar que los espacios de formas exactas y coexactas son ortogonales entre sí. En efecto,
+\begin{align}
+\left\langle\dd\alpha^{(p-1)},\dd^\dagger\beta^{(p+1)}\right\rangle &= \left\langle\dd^2\alpha^{(p-1)},\beta^{(p+1)}\right\rangle,\\
+&= 0.
+\end{align}
+Y como $\omega^{(p)}$ armónica $\triangle_{\mathrm{dR}}\omega^{(p)}=0$ equivale a ser simultáneamente cerrada $\dd\omega^{(p)}=0$ y co-cerrada $\dd^\dagger\omega^{(p)}=0$,
+\begin{align}
+\left\langle\dd\alpha^{(p-1)},\omega^{(p)}\right\rangle &= \left\langle\alpha^{(p-1)},\dd^\dagger\omega^{(p)}\right\rangle,\\
+&= 0,
+\end{align}
+y
+\begin{align}
+\left\langle\omega^{(p)},\dd^\dagger\beta^{(p+1)}\right\rangle &= \left\langle\dd\omega^{(p)},\beta^{(p+1)}\right\rangle,\\
+&= 0,
+\end{align}
+de modo que $\mathcal{H}^p$ también es ortogonal a $\dd\Omega^{p-1}$ y a $\dd^\dagger\Omega^{p+1}$. Notemos que esto implica que una forma no puede ser exacta o coexacta y a la vez armónica. En efecto, para una forma simultáneamente exacta $\omega^{(p)}=\dd\alpha^{(p-1)}$ y armónica $\triangle_{\mathrm{dR}}\omega^{(p)}=0$ tendríamos
+\begin{equation}
+\left\langle\omega^{(p)},\omega^{(p)}\right\rangle=\left\langle\dd\alpha^{(p-1)},\omega^{(p)}\right\rangle=0,
+\end{equation}
+y para una forma coexacta $\omega^{(p)}=\dd^\dagger\beta^{(p+1)}$ armónica tendríamos
+\begin{equation}
+\left\langle\omega^{(p)},\omega^{(p)}\right\rangle=\left\langle\omega^{(p)},\dd^\dagger\beta^{(p+1)}\right\rangle=0,
+\end{equation}
+lo que implica $\omega^{(p)}=0$.
+
+Lo que no es trivial es el hecho de que sea posible descomponer todo el espacio $\Omega^p\left(M^{(d)}\right)$ en estas tres piezas sin ningún ingrediente extra, como en la ec.~\eqref{eq:hodge-dec}. Podemos convencernos de esto por contradicción. Supongamos que hay alguna forma $\omega^{(p)}$ que es simultáneamente ortogonal a las piezas armónica, exacta y coexacta; es decir, $\triangle_{\mathrm{dR}}\omega^{(p)}\neq0$ y no es exacta ni coexacta. La ortogonalidad de $\omega^{(p)}$ a $\dd\Omega^{p-1}$ y a $\dd^\dagger\Omega^{p+1}$ significa que para toda $\alpha^{(p-1)}\in\Omega^{p-1}$ y $\alpha^{(p+1)}\in\Omega^{p+1}$ tenemos
+\begin{align}
+\left\langle\omega^{(p)},\dd\alpha^{(p-1)}\right\rangle &= 0,\\
+\left\langle\omega^{(p)},\dd^\dagger\alpha^{(p+1)}\right\rangle &= 0.
+\end{align}
+Pero como $\dd^\dagger$ y $\dd$ son operadores adjuntos, esto implica que
+\begin{align}
+\left\langle\dd^\dagger\omega^{(p)},\alpha^{(p-1)}\right\rangle &= 0,\\
+\left\langle\dd\omega^{(p)},\alpha^{(p+1)}\right\rangle &= 0,
+\end{align}
+para $\alpha^{(p-1)}$ y $\alpha^{(p+1)}$ arbitrarias; por lo tanto, $\dd^\dagger\omega^{(p)}=0$ y $\dd\omega^{(p)}=0$. Pero esto significa que $\omega^{(p)}$ también debe ser armónica $\triangle_{\mathrm{dR}}\omega=0$, contradiciendo nuestra suposición inicial. De hecho, la única $\omega^{(p)}$ armónica ortogonal a las armónicas,
+\begin{equation}
+\left\langle\omega^{(p)},\omega^{(p)}\right\rangle=0
+\end{equation}
+es
+\begin{equation}
+\omega^{(p)}=0.
+\end{equation}
+Por lo tanto, una $\omega^{(p)}\neq0$ no trivial no puede ser simultáneamente ortogonal a todo ($\mathcal{H}^p$, $\dd\Omega^{p-1}$ y $\dd^\dagger\Omega^{p+1}$). Es posible demostrar\footnote{Demostrar esto es trivial para espacios vectoriales de dimensión finita, pero no en el caso de dimensión infinita. Una demostración formal requiere teoría elíptica, en particular la desigualdad de Gårding, la compacidad de Rellich y los espacios de Sobolev.} que esto implica que $\omega^{(p)}$ debe pertenecer a alguno de estos espacios, es decir, que podemos hacer la descomposición en subespacios mutuamente ortogonales
+\begin{equation}
+\Omega^p\left(M^{(d)}\right)=\mathcal{H}^p\oplus\dd\Omega^{p-1}\oplus\dd^\dagger\Omega^{p+1}.
+\end{equation}
+Más aún, es posible mostrar que cuando $\omega^{(p)}\in H^p_{\mathrm{dR}}\left(M^{(d)}\right)$ entonces $\omega^{(p)}\notin\dd^\dagger\Omega^{p+1}$. En efecto, toda $\omega^{(p)}\in H^p_{\mathrm{dR}}\left(M^{(d)}\right)$ es cerrada, $\dd\omega^{(p)}=0$. Así que consideremos alguna $\omega^{(p)}=\dd^\dagger c^{(p+1)}$ coexacta, forma cerrada $\dd\omega^{(p)}=0$. Entonces,
+\begin{align}
+\left\langle\omega^{(p)},\omega^{(p)}\right\rangle &= \left\langle\dd^\dagger c^{(p+1)},\omega^{(p)}\right\rangle,\\
+&= \left\langle c^{(p+1)},\dd\omega^{(p)}\right\rangle,\\
+&= 0,
+\end{align}
+así que $\omega^{(p)}=0$. Esto significa que toda forma cerrada $\omega^{(p)}$ pertenece a $\mathcal{H}^p\oplus\dd\Omega^{p-1}$, y por lo tanto puede escribirse como
+\begin{equation}
+\omega^{(p)}=h^{(p)}+\dd b^{(p-1)},
+\end{equation}
+con $h^{(p)}$ armónica $\triangle_{\mathrm{dR}}h^{(p)}=0$. A veces los matemáticos escriben esto de manera compacta como $\ker\dd=\ker\triangle_{\mathrm{dR}}\oplus\mathrm{im}\,\dd$. Como
+\begin{equation}
+H^p_{\mathrm{dR}}\left(M^{(d)}\right)=\frac{\ker\dd}{\mathrm{im}\,\dd},
+\end{equation}
+significa que
+\begin{equation}
+H^p_{\mathrm{dR}}\left(M^{(d)}\right)\simeq\ker\triangle_{\mathrm{dR}}.
+\end{equation}
+Digerámoslo. El punto es que toda forma cerrada $\omega^{(p)}$ puede escribirse como $\omega^{(p)}=h^{(p)}+\dd b^{(p-1)}$. Por lo tanto, como no hay formas armónicas exactas (es decir, $\triangle_{\mathrm{dR}}\dd b^{(p-1)}=0$ implica $\dd b^{(p-1)}=0$), esta forma armónica $h^{(p)}$ debe ser cerrada y no exacta. Esto significa que
+\begin{equation}
+H^p_{\mathrm{dR}}\left(M^{(d)}\right)\simeq\mathcal{H}^p\left(M^{(d)}\right),
+\end{equation}
+y aún más, las $h^{(p)}$ son las formas ``más puras'' de $H^p_{\mathrm{dR}}\left(M^{(d)}\right)$, sin piezas exactas. Más aún, cada elemento en $\mathcal{H}^p\left(M^{(d)}\right)$ define toda una clase de cohomología dentro de $H^p_{\mathrm{dR}}\left(M^{(d)}\right)$, de todas las formas que pueden escribirse como $\omega^{(p)}=h^{(p)}+\dd b^{(p-1)}$. El espacio de todas estas clases de cohomología de $p$-formas es precisamente $H^p_{\mathrm{dR}}\left(M^{(d)}\right)$; y su dimensión es el $p$-ésimo número de Betti,
+\begin{equation}
+\dim H^p_{\mathrm{dR}}\left(M^{(d)}\right)=\beta_p.
+\end{equation}
+Por lo tanto, la dimensión del espacio de $p$-formas armónicas es exactamente la misma, $\dim\mathcal{H}^p\left(M^{(d)}\right)=\beta_p$. Todo elemento de $H^p_{\mathrm{dR}}\left(M^{(d)}\right)$ puede escribirse como $\omega^{(p)}=h^{(p)}+\dd b^{(p-1)}$, y por lo tanto cada elemento $h^{(p)}\in\mathcal{H}^p\left(M^{(d)}\right)$ es el generador de una clase de cohomología de formas del tipo $\omega^{(p)}=h^{(p)}+\dd b^{(p-1)}\in H^p_{\mathrm{dR}}\left(M^{(d)}\right)$. Más aún, en cada una de estas clases tenemos
+\begin{align}
+\left\langle\omega^{(p)},\omega^{(p)}\right\rangle &= \left\langle h^{(p)}+\dd b^{(p-1)},h^{(p)}+\dd b^{(p-1)}\right\rangle,\\
+&= \left\langle h^{(p)},h^{(p)}\right\rangle+2\left\langle h^{(p)},\dd b^{(p-1)}\right\rangle+\left\langle\dd b^{(p-1)},\dd b^{(p-1)}\right\rangle,\\
+&= \left\|h^{(p)}\right\|^2+2\left\langle\dd^\dagger h^{(p)},b^{(p-1)}\right\rangle+\left\|\dd b^{(p-1)}\right\|^2,\\
+&= \left\|h^{(p)}\right\|^2+\left\|\dd b^{(p-1)}\right\|^2.
+\end{align}
+Esto significa que $h^{(p)}$ es el representante ``más pequeño'' de cada clase dentro de $H^p_{\mathrm{dR}}\left(M^{(d)}\right)$: no desperdicia norma en piezas exactas inútiles, es el representante con menor tensión. Y hay más. Como
+\begin{align}
+\dd^\dagger* &= (-1)^{p+1-\eta_-}*\dd,\\
+*\dd^\dagger &= (-1)^p\dd*,
+\end{align}
+tenemos que
+\begin{align}
+*\triangle_{\mathrm{dR}}\omega^{(p)} &= *\left(\dd\dd^\dagger+\dd^\dagger\dd\right)\omega^{(p)},\\
+&= \left((-1)^p\dd^\dagger*\dd^\dagger+(-1)^{p+1}\dd*\dd\right)\omega^{(p)},\\
+&= \left((-1)^p(-1)^p\dd^\dagger\dd*+(-1)^{p+1}(-1)^{p+1}\dd\dd^\dagger*\right)\omega^{(p)},\\
+&= \triangle_{\mathrm{dR}}*\omega^{(p)}.
+\end{align}
+Por lo tanto, $\triangle_{\mathrm{dR}}\omega^{(p)}=0$ equivale a $\triangle_{\mathrm{dR}}*\omega^{(p)}=0$, y para toda $p$-forma armónica $\omega^{(p)}$ hay una $(d-p)$-forma armónica dual $*\omega^{(p)}$. Esto implica que
+\begin{equation}
+\mathcal{H}^p\left(M^{(d)}\right)\simeq\mathcal{H}^{d-p}\left(M^{(d)}\right),
+\end{equation}
+demostrando de manera elegante la dualidad de Poincaré
+\begin{equation}
+H^p_{\mathrm{dR}}\left(M^{(d)}\right)\simeq H^{d-p}_{\mathrm{dR}}\left(M^{(d)}\right)
+\end{equation}
+y $\beta_p=\beta_{d-p}$.
+
+Una advertencia honesta antes de seguir. Todo esto vive en signatura euclidiana. El argumento de una línea de la sección anterior necesitaba que $\langle\cdot,\cdot\rangle$ fuera definido positivo, y en signatura lorentziana no lo es: hay formas no nulas de norma cero. Allí $\triangle_{\mathrm{dR}}$ deja de ser elíptico y se convierte en el operador de ondas, hiperbólico, cuya pregunta natural no es ``minimizar una energía sobre una variedad compacta'' sino ``evolucionar datos en el tiempo''. La descomposición de Hodge, en su forma fuerte, es un teorema euclidiano. Lo que sobrevive es su cosecha, que es topológica, y la topología no tiene signatura: para calcular los agujeros de un espaciotiempo lorentziano basta hacer las cuentas en una métrica euclidiana auxiliar sobre la misma variedad. Lo único que se pierde de verdad es la imagen de ``mínima tensión'', porque donde había un mínimo de energía ahora hay una onda que se propaga\footnote{Otra manera de decirlo: en signatura lorentziana la forma armónica sigue existiendo, pero ya no es el fondo de un valle, es una señal causal. La cohomología deja de ser un problema de minimización y pasa a ser uno de evolución.}.
+
+Un último punto es que la $(d-p)$-corriente $\tau_\Sigma^{(d-p)}$ asociada a un $p$-ciclo $\Sigma^{(p)}\in H_p\left(M^{(d)}\right)$ es cerrada, $\dd\tau_\Sigma^{(d-p)}=0$, y pertenece a $H^{d-p}_{\mathrm{dR}}\left(M^{(d)}\right)$, pero no es armónica,
+\begin{equation}
+\triangle_{\mathrm{dR}}\tau_\Sigma^{(d-p)}\neq0.
+\end{equation}
+Su falla en ser armónica es extremadamente interesante, pero excede el contenido de este capítulo. Volveremos sobre este punto más adelante de maneras sorprendentes.
+
+\section{La física de los agujeros}
+Revisaremos ahora algunos de los ejemplos más conocidos de la física que giran en torno al concepto de ``agujeros''. Van desde la mecánica cuántica hasta la electrodinámica y la gravedad, y proveen una hermosa fuente de intuición sobre cómo la topología afecta los fenómenos físicos.
+
+La mayoría de estos ejemplos están relacionados con la más simple de las interacciones fundamentales: el electromagnetismo. Por lo tanto, antes de considerar las aplicaciones propiamente tales, repasemos brevemente algunos aspectos del electromagnetismo como interacción de gauge.
+
+\subsection{El electromagnetismo como teoría de gauge}
+En general, cuando discutimos teorías de gauge usamos la derivada covariante $D:\Omega^p\to\Omega^{p+1}$,
+\begin{equation}
+D=\dd+A,
+\end{equation}
+con la 1-forma de conexión valuada en el álgebra
+\begin{equation}
+A=\tilde A^A\otimes\boldsymbol{T}_A=\tilde A^A{}_\mu\dd x^\mu\otimes\boldsymbol{T}_A,
+\end{equation}
+que se transforma bajo una transformación de gauge producida por un elemento $g$ del grupo de Lie como
+\begin{equation}
+A\to A'=gAg^{-1}+g\,\dd g^{-1}.
+\end{equation}
+La correspondiente intensidad de campo (o curvatura de gauge)
+\begin{equation}
+F=\dd A+\frac12[A,A]
+\end{equation}
+se transforma como
+\begin{equation}
+F\to F'=gFg^{-1}.
+\end{equation}
+Desde el punto de vista de la física, es natural preguntar por las unidades. A primera vista esto parece simple: como
+\[ \dd=\dd x^\mu\wedge\partial_\mu \]
+es adimensional, la definición $D=\dd+A$ sugiere que la conexión $A=\tilde A^A\otimes\boldsymbol{T}_A$ también debería ser adimensional. Además, si elegimos una representación del álgebra de Lie con generadores adimensionales (lo cual siempre podemos hacer), se sigue que las componentes $\tilde A^A$ de la 1-forma son ellas mismas adimensionales.
+
+Todo esto es correcto, pero la mayoría de nuestras unidades físicas se establecieron mucho antes de la noción moderna de teorías de gauge. Como resultado, en algunos casos los potenciales de gauge elegidos históricamente tienen dimensiones (son proporcionales a lo que un matemático llamaría una 1-forma de conexión).
+
+En el caso del electromagnetismo, el grupo de gauge es $U(1)$, con elementos de la forma $e^{i\theta}$ y un único generador del álgebra de Lie $i$ que satisface
+\begin{equation}
+[i,i]=0.
+\end{equation}
+En este caso,
+\begin{equation}
+A=\tilde A\,i,
+\end{equation}
+y la intensidad de campo electromagnética es
+\begin{equation}
+F=\dd\tilde A\,i,
+\end{equation}
+donde $\tilde A$ y $\tilde F=\dd\tilde A$ son adimensionales.
+
+Sin embargo, cuando escribimos el electromagnetismo en el sistema MKS, el 4-potencial está dado por
+\begin{equation}
+A_\mu=\left(-\frac\phi c,A_x,A_y,A_z\right),
+\end{equation}
+o, como una 1-forma en coordenadas cartesianas sobre el espaciotiempo plano de Minkowski,
+\begin{align}
+A &= -\frac\phi c\,c\,\dd t+A_i\dd x^i,\\
+&= -\phi\,\dd t+A_i\dd x^i,
+\end{align}
+con $i,j,k=1,2,3$. Esta 1-forma de potencial MKS $A$ tiene dimensiones
+\begin{equation}
+[A]=\frac{\text{Acción}}{\text{Carga eléctrica}},
+\end{equation}
+y por lo tanto debe estar relacionada con la 1-forma de conexión adimensional del matemático mediante
+\begin{equation}
+\tilde A=g_eA,
+\end{equation}
+donde $g_e$ tiene dimensiones
+\[ g_e=\frac{\text{Carga eléctrica}}{\text{Acción}} \]
+y se llama la constante de acoplamiento. Por esta razón, al actuar sobre un campo de carga eléctrica $q$ elegimos
+\begin{equation}
+g_e=\frac q\hbar.
+\end{equation}
+Por ejemplo, si $\psi$ describe un electrón de carga $q=-e$, su derivada covariante $U(1)$ es
+\begin{align}
+D\psi &= \dd\psi+A\psi,\\
+&= \dd\psi+\tilde A\,i\,\psi,\\
+&= \dd\psi-i\frac e\hbar A\psi.
+\end{align}
+Esto tiene consecuencias importantes en la mecánica cuántica. En general, las componentes espaciales del operador momentum forman un operador 1-forma,
+\begin{equation}
+\hat{\boldsymbol{p}}=-i\hbar\,\hat{\dd},
+\end{equation}
+donde el sombrero nos recuerda que nos estamos restringiendo a la parte espacial tridimensional. En presencia de un campo electromagnético, debemos reemplazarlo por su versión $U(1)$-covariante,
+\begin{equation}
+\hat{\boldsymbol{P}}=-i\hbar\left(\hat{\dd}+ig_e\hat A\right),
+\end{equation}
+y para un electrón,
+\begin{align}
+\hat{\boldsymbol{P}} &= -i\hbar\left(\hat{\dd}-i\frac e\hbar\hat A\right),\\
+&= -i\hbar\,\hat{\dd}-e\hat A,\\
+&= \hat{\boldsymbol{p}}-e\hat A.
+\end{align}
+Este momentum ``corregido'' se justifica a veces de maneras bastante confusas en la literatura de física; desde el punto de vista matemático es simplemente una consecuencia trivial de la invarianza de gauge.
+
+Las transformaciones de gauge inducidas por el elemento de grupo $g=e^{i\theta}$ (con $\theta$ adimensional, por supuesto) actúan como
+\begin{equation}
+ig_eA\longrightarrow(ig_eA)'=e^{i\theta}(ig_eA)e^{-i\theta}+e^{i\theta}\dd e^{-i\theta},
+\end{equation}
+y por lo tanto
+\begin{equation}
+A'=A-\dd\chi,
+\end{equation}
+con
+\begin{equation}
+\chi=\frac\theta{g_e}.
+\end{equation}
+Así que las transformaciones de gauge de $A$ están descritas por una función arbitraria $\chi$, ¡que lleva unidades!
+
+Para la intensidad de campo la situación es similar. En general, la 2-forma de curvatura de gauge es adimensional,
+\begin{equation}
+F=\dd A+\frac12[A,A].
+\end{equation}
+En el caso electromagnético,
+\begin{align}
+F &= \dd\tilde A,\\
+&= ig_e\dd A,
+\end{align}
+con $F=\dd A$ usualmente llamada la 2-forma de Faraday o de intensidad de campo:
+\begin{align}
+F &= \dd A,\\
+&= \frac12\left(\partial_\mu A_\nu-\partial_\nu A_\mu\right)\dd x^\mu\wedge\dd x^\nu.
+\end{align}

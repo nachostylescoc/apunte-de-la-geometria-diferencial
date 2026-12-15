@@ -1,0 +1,192 @@
+\documentclass[10pt,openright]{book}
+\input{preambulo}
+
+\title{Una introducción intuitiva a la\\ geometría diferencial}
+\author{Fernando Izaurieta\\[1ex] \small Traducción al español}
+\date{2026}
+
+\begin{document}
+\frontmatter
+\maketitle
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+\tableofcontents
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+\mainmatter
+\vspace*{2.5cm}
+
+% Epígrafe centrado
+\begin{center}
+    \small
+    \textit{``[\dots] había construido una esfera perfecta,}\\
+    \textit{cuya geometría y cálculo se correspondían con la armonía del universo''.}\\
+    --La esfera de Pascal, Jorge Luis Borges (1899-1986)
+
+\vspace{0.6cm}
+
+    \textit{``[\dots] he had built a perfect sphere,}\\
+    \textit{whose geometry and calculation corresponded to the harmony of the universe.''.}\\
+    --Pascal's Sphere, Jorge Luis Borges (1899-1986)
+
+\end{center}
+
+\vspace{1.2cm}
+
+% Título de la sección
+\begin{center}
+    {\LARGE ¿Por qué este texto?}
+\end{center}
+
+\vspace{0.8cm}
+
+% Cuerpo del texto
+Este texto está basado en el curso \textit{Introducción a la Geometría Diferencial para Físicos} para estudiantes de posgrado de la Universidad San Sebastián y la Universidad de Concepción, junto con varias charlas como invitado en México y Estonia.
+
+Esto significa que, si bien es un texto de matemáticas, está fuertemente orientado hacia los elementos más utilizados por los \textbf{físicos} que trabajan en Teoría de Campos y Gravitación. El lenguaje que introduciremos es el de las formas diferenciales pero, para empezar, asumiré únicamente conocimientos básicos de tensores sobre el espacio de Minkowski.
+
+Me gusta utilizar un estilo axiomático, donde quede muy claro desde el principio qué cosas estamos asumiendo como hipótesis. Esto puede molestar a las personas con una mentalidad más físico-constructivista, a quienes les gusta construir un ejemplo sencillo e ir eliminando gradualmente las suposiciones a medida que profundizan en casos más generales.
+
+Por otro lado, me gusta introducir ejemplos pictóricos (¡al estilo anti-Bourbaki!) e imágenes mentales para ilustrar intuitivamente las hipótesis matemáticas y, si de algo carece este curso, es de rigor. Hay muchos teoremas que enunciaré y para los cuales solo daré argumentos de plausibilidad o dejaré como tarea. Hay muchos conceptos muy importantes que pasaré por alto. Esto hará que el texto sea potencialmente irritante para quienes aman el rigor y la pureza de las matemáticas.
+
+En resumen, es un libro que la gran mayoría de los físicos encontraría demasiado matemático, y que la gran mayoría (si no todos) de los matemáticos consideraría terriblemente descuidado. En otras palabras, este libro puede resultar irritante para todo el mundo. Pero disfruto escribiéndolo de esta manera y así es como lo hago. Y espero que quizás no te sientas (tan) incómodo con este extraño malabarismo de intuiciones y teoremas entre la Física y las Matemáticas, y termines disfrutando de saltar y jugar entre ellas tanto como yo.
+
+\vspace{1.2cm}
+
+% Firma
+\noindent \hspace{0.5cm} \textit{Fernando Izaurieta, Concepción, 2026}
+
+\vspace{1cm}
+
+% Línea divisoria inferior con punto central
+\begin{center}
+    \rule{4cm}{0.4pt}\hspace{2pt}$\bullet$\hspace{2pt}\rule{4cm}{0.4pt}
+\end{center}
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.6\linewidth]{borges.png}\end{center}
+Jorge Luis Borges (1899 - 1986) fue el tipo de escritor que podía sostener sin esfuerzo el infinito en sus manos y luego extraviarlo casualmente en una biblioteca.
+
+Creció en una casa llena de libros en Buenos Aires y, cuando aún era un niño, ya era bilingüe y leía cosas con las que la mayoría de los adultos tendrían dificultades. Se dice que leyó el Quijote en inglés antes de leerlo en español: para él, el lenguaje mismo era más como un juego que como una frontera.
+
+Uno de los giros más extraños y poéticos de su vida es que se convirtió en director de la Biblioteca Nacional de Argentina justo cuando se estaba quedando ciego. El propio Borges bromeaba sobre la ironía: estar rodeado de cientos de miles de libros amados que ya no podía leer. En lugar de amargura, lo convirtió en literatura. La ceguera, para él, no se volvió una limitación, sino una forma diferente de ver, quizás más interior, más abstracta.
+
+\vspace{0.4cm}
+
+Y la abstracción es donde Borges se vuelve locamente matemático.
+
+\vspace{0.4cm}
+
+Estaba obsesionado con el infinito, los espejos, los laberintos y las paradojas cantorianas. Relatos como \textit{La biblioteca de Babel} imaginan un universo que es literalmente un objeto combinatorio: todos los libros posibles de un formato dado, dispuestos en una biblioteca interminable. No es solo literatura: es matemática discreta disfrazada de ficción. En \textit{El Aleph}, describe un punto en el espacio que contiene todos los puntos simultáneamente, una especie de análogo literario de las singularidades y los conjuntos completos. Y en \textit{Tlön, Uqbar, Orbis Tertius}, juega con la idea de si toda una realidad puede construirse a partir de ideas puras, casi como un sistema formal apoderándose del mundo físico.
+
+También tenía una personalidad maravillosamente excéntrica. No le gustaba el fútbol (casi un crimen en cualquier parte de América Latina), amaba la literatura anglosajona oscura y tenía un humor seco y sutil. Una vez, cuando le preguntaron sobre etiquetas políticas, respondió: ``No estoy seguro de estar de acuerdo con lo que pienso'', convirtiendo incluso su identidad en una paradoja.
+
+El genio borgeano tendió puentes que desafían la imaginación entre la literatura y las estructuras más profundas del pensamiento. Escribió relatos que se sienten como demostraciones, paradojas que se leen como poemas y metafísica disfrazada de cuentos cortos de ficción.
+
+Leer a Borges es un poco como caminar por un jardín laberíntico donde cada sendero es una idea, y cada idea conduce silenciosamente al infinito. Es por eso que iremos con él en este paseo tranquilo por algunos de los senderos en el jardín de la geometría.
+\end{recuadro}
+
+\part{El libro de arena}
+
+\vspace*{\fill}
+
+\begin{flushleft}
+    \small
+    \hspace*{0.8cm} \textit{``Me dijo que su libro se llamaba el Libro de Arena, porque ni el libro ni la arena tienen ni principio ni fin.''}\\
+    --El Libro de Arena, Jorge Luis Borges (1899-1986)
+
+    \vspace{0.5cm}
+
+    \hspace*{0.8cm} \textit{``He told me that his book was called The Book of Sand, because neither the book nor the sand have a beginning or an end.''}\\
+    --The Book of Sand, Jorge Luis Borges (1899-1986)
+\end{flushleft}
+
+\vspace*{\fill}
+
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+
+\input{capitulos/cap1_espacios}
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+\input{capitulos/cap2_calculo}
+\part{La muerte y la brújula}
+
+\vspace*{\fill}
+
+\begin{flushleft}
+    \small
+    \hspace*{0.8cm} \textit{``\dots a una Diana glacial en un nicho lóbrego correspondía en un segundo nicho otra Diana; un balcón se}\\
+    \textit{reflejaba en otro balcón; dobles escalinatas se abrían en doble balaustrada.''}\\
+    --\textit{La Muerte y la Brújula}, Jorge Luis Borges (1899-1986)
+
+    \vspace{0.8cm}
+
+    \hspace*{0.8cm} \textit{``\dots to an icy Diana in a gloomy niche corresponded in a second niche another Diana; a balcony was reflected}\\
+    \textit{in another balcony; double staircases opened onto double balustrades.''}\\
+    --\textit{The Death and the Compass}, Jorge Luis Borges (1899-1986)
+\end{flushleft}
+
+\vspace*{\fill}
+
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+
+\input{capitulos/cap3_simetrias}
+\input{capitulos/cap4_tamanos}
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+\part{Parábola del palacio}
+
+\vspace*{\fill}
+
+\begin{flushleft}
+    \small
+    \hspace*{0.8cm} \textit{\guillemotleft Alegremente se perdieron en él, al principio como si condescendieran a un juego y después no sin inquietud,}\\
+    \textit{porque sus rectas avenidas adolecían de una curvatura muy suave pero continua y secretamente eran círculos.\guillemotright}
+
+    \vspace{0.3cm}
+
+    --\textit{Parábola del palacio}, Jorge Luis Borges (1899-1986)
+
+    \vspace{0.8cm}
+
+    \hspace*{0.8cm} \textit{``Happily they got lost in it, at first as if indulging in a game and later not without unease, because its straight}\\
+    \textit{avenues suffered from a very gentle but continuous curvature and secretly were circles.''}
+
+    \vspace{0.3cm}
+
+    --\textit{Parable of the Palace}, Jorge Luis Borges (1899-1986)
+\end{flushleft}
+
+\vspace*{\fill}
+
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+
+\input{capitulos/cap5_lineas}
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+\input{capitulos/cap6_curvatura}
+\newpage
+\thispagestyle{empty}           
+~
+\newpage
+\input{capitulos/cap7_agujeros}
+\end{document}

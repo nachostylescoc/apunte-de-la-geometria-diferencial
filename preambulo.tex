@@ -1,0 +1,26 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figuras/}}
+
+\newtcbtheorem[number within=chapter]{definicion}{Definición}{breakable,colback=blue!4,colframe=blue!50!black}{def}
+\newtcbtheorem[number within=chapter]{proposicionc}{Proposición}{breakable,colback=red!4,colframe=red!50!black}{prop}
+\newtcbtheorem[number within=chapter]{ejemplo}{Ejemplo}{breakable,colback=green!4,colframe=green!35!black}{ej}
+\newtcbtheorem[number within=chapter]{observacion}{Observación}{breakable,colback=yellow!8,colframe=orange!70!black}{obs}
+\newtcolorbox{recuadro}{breakable,colback=black!4,colframe=black!50}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\figura}[2][0.7]{\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}}
+\newcommand{\facil}{\raisebox{-0.5ex}{\includegraphics[height=3ex]{facil}}\ }
+\newcommand{\medio}{\raisebox{-0.5ex}{\includegraphics[height=3ex]{medio}}\ }
+\newcommand{\dificil}{\raisebox{-0.5ex}{\includegraphics[height=3ex]{dificil}}\ }
+
+\hfuzz=20pt \vfuzz=20pt \hbadness=10000 \vbadness=10000

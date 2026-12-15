@@ -1,0 +1,514 @@
+\chapter{Espacios}
+
+\figura[0.75]{palimpsesto}
+\begin{recuadro}
+\itshape
+Esta es una imagen de una de las páginas del Palimpsesto de Arquímedes. Fue la última copia, hecha en el siglo~X, de una serie de manuscritos suyos del siglo~III a.\,C. La persona que escribió esas páginas copió hace 1000 años un libro que en ese momento ya tenía 1300 años de antigüedad. El manuscrito incluía varias obras de Arquímedes, como ``Sobre los cuerpos flotantes'', donde se demuestra con rigor matemático que, bajo la influencia de una fuerza gravitacional central, un fluido adoptará una forma esférica (es decir, los antiguos griegos no solo sabían que la Tierra era redonda, sino que también sabían por qué). Otra obra contenida en el libro era ``El método de los teoremas mecánicos'', donde se desarrollan el cálculo infinitesimal integral y las sumas de Riemann, tal como los descubrió originalmente Arquímedes. En este curso volveremos sobre estos conceptos en forma geométrica; me gustaría pensar que Arquímedes reconocería como propias algunas de las ideas presentadas en este texto.
+
+Este palimpsesto podría haber cambiado la historia. El cálculo es la base de la física, y tuvieron que pasar miles de años (hasta 1666) para que Newton lo redescubriera y se produjera nuestra actual revolución científica. Sin embargo, el manuscrito cayó en el olvido: en el siglo~XIII, un monje recicló lo que para él era un manuscrito viejo e incomprensible, raspó el pergamino para borrar el texto griego original y escribió encima un libro de oraciones. De ahí su nombre: \emph{palimpsesto} viene del griego \emph{palímpsēstos}, ``raspado de nuevo''.
+
+Esto ejemplifica la diferencia entre datos y conocimiento: para existir, el conocimiento requiere personas que sepan, comprendan y creen. De lo contrario, solo tenemos cadenas de bits, condenadas a degradarse con el tiempo bajo el inexorable aumento de la entropía.
+\end{recuadro}
+
+Hay una queja recurrente de los matemáticos contra los físicos: a menudo los físicos no dejan claro a qué espacio pertenece la entidad de la que están hablando. O peor, definen un mapeo y no indican con claridad desde dónde y hacia dónde va. Aunque soy físico, debo reconocer que los matemáticos tienen un punto. Es una buena práctica, al definir una entidad $X$, decir desde el principio ``Sea $X\in\cdots$''. Eso ahorra dolores de cabeza, evita parches absurdos y hace más transparente la física de lo que se está discutiendo.
+
+Por eso comenzaremos definiendo de manera muy básica algunos de los espacios con los que trabajaremos, cómo se relacionan entre sí y qué tipo de criaturas los habitan.
+
+\section{Álgebra lineal}
+Antes de hablar de variedades, curvaturas y todo lo bueno, repasemos algunos conceptos básicos de álgebra lineal. Lo primero es que los espacios vectoriales vienen en pares. Dado un espacio vectorial $V$, existe su espacio vectorial dual $V^*$. Este espacio dual $V^*$ es el conjunto de todos los mapeos lineales invertibles del espacio vectorial $V$ al cuerpo $K$ del espacio vectorial,
+\[ V^* : V\to K. \]
+
+Los cuerpos son conjuntos equipados con suma y multiplicación que generalizan el concepto de número. En el caso de la geometría clásica (y la relatividad general), el cuerpo son los números reales, $K=\R$. Al considerar la mecánica cuántica, el cuerpo son los números complejos, $K=\mathbb{C}$. Pero esto se puede estirar mucho más, como con los números anticonmutantes de Grassmann y cosas aún más extrañas.
+
+A la inversa, el espacio vectorial original también puede pensarse como el conjunto de todos los mapeos lineales que toman vectores de $V^*$ y los mapean al cuerpo,
+\[ V : V^*\to K. \]
+
+El ejemplo clásico es el ``espacio de kets'' en mecánica cuántica dentro de un espacio de Hilbert,
+\[ |\psi\rangle \in H, \]
+y el ``espacio de bras'',
+\[ \langle\chi| \in H^*, \]
+como su espacio dual, donde además el cuerpo es $\mathbb{C}$.
+
+Es obvio que $\dim V=\dim V^*$; llamaremos $N_V=\dim V=\dim V^*$. En general, para cualquier vector $\vec A\in V$ y covector $\tilde B\in V^*$, podemos elegir bases $\mathbf{e}_a\in V$ y $\mathbf{e}^a\in V^*$, $a=1,\dots,N_V$, tales que
+\begin{align}
+\vec A &= \sum_{a=1}^{N_V} A^a \mathbf{e}_a \in V, \label{eq:A-suma}\\
+\tilde B &= \sum_{a=1}^{N_V} B_a \mathbf{e}^a \in V^*. \label{eq:B-suma}
+\end{align}
+
+En este punto, Einstein se dio cuenta de algo que nos hará la vida mucho más fácil. Cuando publicó en 1916 su revolucionario artículo \emph{Die Grundlage der allgemeinen Relativitätstheorie} (Los fundamentos de la teoría de la relatividad general) en Annalen der Physik 4, 49, donde explicó al mundo la hoy famosa teoría de la relatividad general, notó algo muy útil para simplificar la notación: siempre que un par de índices aparecía repetido a distintas alturas en las ecuaciones, se sumaba sobre el rango de los índices, como en las ecuaciones que acabamos de escribir. No solo eso: en las ecuaciones, solo pueden repetirse y sumarse pares de índices a distintas alturas. Por ejemplo, una ecuación con términos del tipo $X_aY_a$ tiene que estar mal. Además, solo pueden repetirse y sumarse \emph{pares} de índices, no tríos, cuartetos ni ninguna otra cosa. Por ejemplo, una expresión de la forma $U_aV_aX^aY^a$ también tiene que estar mal.
+
+Por lo tanto, cansado de escribir $\Sigma$ todo el tiempo, y notando que las ecuaciones posibles tenían estructuras tan bien definidas, Einstein decidió crear lo que hoy se llama la \textbf{convención de suma de Einstein}: \emph{los pares de índices repetidos a distintas alturas se suman sobre su rango, sin necesidad de escribir el símbolo $\Sigma$}. Esta convención es extremadamente práctica y la usaremos intensivamente. Por ejemplo, de ahora en adelante escribiremos las Ecs.~\eqref{eq:A-suma} y~\eqref{eq:B-suma} como
+\begin{align}
+\vec A &= A^a\mathbf{e}_a \in V,\\
+\tilde B &= B_a\mathbf{e}^a \in V^*,
+\end{align}
+donde la suma sobre índices repetidos está implícita.
+
+En principio podemos usar cualquier cuerpo, pero el caso más simple es el que tratará este texto: geometría con los números reales como cuerpo, $K=\R$.
+
+Diremos que hemos elegido bases mutuamente ortonormales para $V$ y $V^*$ cuando se cumple:
+\[ \mathbf{e}^a(\mathbf{e}_b)=\mathbf{e}_b(\mathbf{e}^a)=\delta^a_b. \]
+Se podría elegir otra cosa, pero sería una complicación innecesaria; de ahora en adelante haremos siempre esta elección. Con ella, es obvio que
+\[ \tilde B\big(\vec A\big)=\vec A\big(\tilde B\big)=A^aB_a. \]
+
+En la jerga moderna de la relatividad general, llamamos \textbf{vectores} a los elementos de $V$ (vectores contravariantes en la jerga antigua) y \textbf{covectores} a los del espacio dual $V^*$ (vectores covariantes en la jerga antigua), por razones que veremos más adelante.
+
+Más allá de cómo se los quiera llamar, $V$ y $V^*$ son duales entre sí. Como tienen la misma dimensión, podemos crear un mapeo lineal invertible
+\begin{equation} g: V\to V^*, \end{equation}
+y su inverso
+\begin{equation} g^{-1}: V^*\to V. \end{equation}
+Este mapeo es precisamente lo que llamamos una \textbf{métrica}. Es importante recalcar que no es única, es bastante arbitraria y no viene ``de fábrica'' con los espacios vectoriales. Lo interesante es que cuando el cuerpo son los números reales, $K=\R$, este mapeo entre $V$ y $V^*$ se vuelve particularmente simple. En este caso, dado un $\vec A=A^a\mathbf{e}_a\in V$, su versión dual $\tilde A\in V^*$,
+\[ \tilde A=g\big(\vec A\big), \]
+tiene que ser de la forma
+\[ \tilde A=A_a\mathbf{e}^a=g_{ab}A^b\mathbf{e}^a\in V^* \]
+porque $g$ es un mapeo lineal. De manera similar, podemos ir de $V^*$ a $V$ con la inversa de la métrica, $g^{ab}$. Es directo demostrar que este mapeo inverso es también una inversa en sentido matricial, $g^{ac}g_{cb}=\delta^a_b$. Además, cuando el cuerpo son los números reales, la conmutatividad del producto entre reales hace también que $g_{ab}=+g_{ba}$ sea simétrica. Y por supuesto, como $K=\R$, las componentes de $g_{ab}$ en cualquier base solo pueden ser números reales. Estas propiedades son las que están detrás de lo que los físicos llaman ``subir y bajar índices''.
+
+A menudo se asume que estas propiedades vienen dadas por inspiración divina. En realidad, son solo un reflejo de la simplicidad de los números reales en comparación con otras estructuras algebraicas. En particular, cuando consideramos como cuerpo los números de Grassmann o los complejos, el juego se complica mucho más.
+
+Otra diferencia interesante entre matemáticos y físicos es la obsesión de los matemáticos por no referirse a ninguna base en particular. Comparto esta idea hasta cierto punto. Un matemático simplemente argumenta que, como la base es una mera elección, no vale la pena hacerla: ¡es mejor escribir todo sin referirse a ninguna base! En efecto, esto se puede hacer y en algunos contextos simplifica considerablemente la notación. Pero en otros la vuelve mucho más engorrosa. Por eso en algunos casos prefiero referirme a la base y en otros no. La idea es ser siempre lo más transparente posible.
+
+Esta obsesión matemática da origen a una notación muy curiosa para ``subir y bajar índices'' sin usar índices. Es la notación de los \textbf{isomorfismos musicales}, indicados por $\sharp$ y $\flat$. La idea es que, dado un vector $\vec A=A^a\mathbf{e}_a$, la métrica lo mapea a su versión dual ``bemol'' (bajar un semitono $\approx$ bajar un índice),
+\[ g:\vec A\in V\to A^\flat=g_{ab}A^b\mathbf{e}^a\in V^*, \]
+y dado un covector $\tilde B=B_a\mathbf{e}^a$, la inversa de la métrica lo mapea a su versión dual ``sostenido'' (subir un semitono $\approx$ subir un índice),
+\[ g^{-1}:\tilde B\in V^*\to B^\sharp=g^{ab}B_b\mathbf{e}_a\in V. \]
+
+\subsection{Producto tens\texorpdfstring{$\otimes$}{o}rial}
+Podemos definir el producto tensorial entre muchos espacios vectoriales y sus duales como
+\[ T\left({}^m{}_n{}^p{}_{\cdots}\right)=\underbrace{V\otimes\cdots\otimes V}_{m\ \text{veces}}\otimes\underbrace{V^*\otimes\cdots\otimes V^*}_{n\ \text{veces}}\otimes\underbrace{V\otimes\cdots\otimes V}_{p\ \text{veces}}\otimes\cdots. \]
+Las entidades que habitan este tipo de espacios son lo que llamamos \textbf{tensores}. El símbolo $\otimes$ funciona como el producto cartesiano $\times$, con la propiedad extra de que los elementos del cuerpo $K$, común a $V$ y $V^*$, pueden pasar de un subespacio a otro sin problema. Por ejemplo, sea
+\[ \vec X\otimes\vec Y\otimes 3\tilde Z\in T\left({}^2{}_1\right)=V\otimes V\otimes V^*, \]
+que podemos escribir en una base como
+\begin{align*}
+(X^a\mathbf{e}_a)\otimes(Y^b\mathbf{e}_b)\otimes(3Z_c\mathbf{e}^c) &= (X^a\mathbf{e}_a)\otimes(3Y^b\mathbf{e}_b)\otimes(Z_c\mathbf{e}^c)\\
+&= 3(X^a\mathbf{e}_a)\otimes(Y^b\mathbf{e}_b)\otimes(Z_c\mathbf{e}^c),\\
+&= 3X^aY^bZ_c\,\mathbf{e}_a\otimes\mathbf{e}_b\otimes\mathbf{e}^c.
+\end{align*}
+
+¿Por qué enfatizar una propiedad tan simple? Porque gracias a ella el espacio producto tensorial $T({}^m{}_n{}^p{}_{\cdots})$ asciende al estatus de espacio vectorial por derecho propio (con un simple producto cartesiano, el producto de espacios vectoriales no es un espacio vectorial). Vale la pena notar que los elementos de este megaespacio no tienen por qué ser productos de vectores y sus duales. Por ejemplo, una criatura del tipo
+\[ X=X^{ab}{}_c\,\mathbf{e}_a\otimes\mathbf{e}_b\otimes\mathbf{e}^c\in T\left({}^2{}_1\right) \]
+es un habitante completamente legítimo de $T({}^2{}_1)$, aun cuando no existan vectores y covectores $\vec A$, $\vec B$ y $\tilde C$ tales que $X=\vec A\otimes\vec B\otimes\tilde C$.
+
+Ahora bien, los elementos de $T({}^m{}_n{}^p{}_{\cdots})$ corresponden a mapeos multilineales que toman elementos de $T({}_m{}^n{}_p{}^{\cdots})$ y los mapean al cuerpo (en nuestro caso, $\R$). En otras palabras, $T({}^m{}_n{}^p{}_{\cdots})=T({}_m{}^n{}_p{}^{\cdots})^*$. Así, dado un $X\in T({}^m{}_n{}^p{}_{\cdots})$, tenemos que
+\[ X: T({}_m{}^n{}_p{}^{\cdots})\to\R. \]
+Por ejemplo, sea
+\[ X=X^{ab}{}_c\,\mathbf{e}_a\otimes\mathbf{e}_b\otimes\mathbf{e}^c\in T\left({}^2{}_1\right), \]
+y $\tilde u=u_a\mathbf{e}^a$, $\tilde v=v_a\mathbf{e}^a\in V^*$ y $w=w^a\mathbf{e}_a\in V$. Entonces tenemos $X: T({}_2{}^1)\to\R$. En efecto, como $\tilde u\otimes\tilde v\otimes w\in T({}_2{}^1)$, se tiene
+\begin{align*}
+X(\tilde u\otimes\tilde v\otimes w) &= X(\tilde u,\tilde v,w)\\
+&= X^{ab}{}_c\,\mathbf{e}_a(\tilde u)\,\mathbf{e}_b(\tilde v)\,\mathbf{e}^c(w)\\
+&= X^{ab}{}_c\,\mathbf{e}_a(u_m\mathbf{e}^m)\,\mathbf{e}_b(v_n\mathbf{e}^n)\,\mathbf{e}^c(w^l\mathbf{e}_l)\\
+&= X^{ab}{}_c\,u_mv_nw^l\,\mathbf{e}_a(\mathbf{e}^m)\,\mathbf{e}_b(\mathbf{e}^n)\,\mathbf{e}^c(\mathbf{e}_l) && \text{(¡linealidad!)}\\
+&= X^{ab}{}_c\,u_mv_nw^l\,\delta_a^m\delta_b^n\delta_l^c && \text{(¡bases ortonormales!)}\\
+&= X^{ab}{}_c\,u_av_bw^c\in\R.
+\end{align*}
+En particular, uno podría preguntarse cómo encontrar las componentes correspondientes a cierto mapeo lineal $X$. La respuesta es obvia: ¡actuar sobre las bases! Por ejemplo, en nuestro ejemplo anterior,
+\begin{align*}
+X(\mathbf{e}^a\otimes\mathbf{e}^b\otimes\mathbf{e}_c) &= [X^{mn}{}_p\,\mathbf{e}_m\otimes\mathbf{e}_n\otimes\mathbf{e}^p](\mathbf{e}^a\otimes\mathbf{e}^b\otimes\mathbf{e}_c),\\
+&= X^{mn}{}_p\,\mathbf{e}_m(\mathbf{e}^a)\,\mathbf{e}_n(\mathbf{e}^b)\,\mathbf{e}^p(\mathbf{e}_c),\\
+&= X^{mn}{}_p\,\delta_m^a\delta_n^b\delta_c^p,\\
+&= X^{ab}{}_c.
+\end{align*}
+Así, en general, las \textbf{componentes} de cualquier tensor $X\in T({}^m{}_n)$ corresponden simplemente a este actuando sobre un elemento de la base del espacio dual $\mathbf{e}^{a_1}\otimes\cdots\otimes\mathbf{e}^{a_m}\otimes\mathbf{e}_{b_1}\otimes\cdots\otimes\mathbf{e}_{b_n}\in T({}_m{}^n)$,
+\[ X^{a_1\cdots a_m}{}_{b_1\cdots b_n}=X(\mathbf{e}^{a_1}\otimes\cdots\otimes\mathbf{e}^{a_m}\otimes\mathbf{e}_{b_1}\otimes\cdots\otimes\mathbf{e}_{b_n}). \]
+
+Aquí las visiones de físicos y matemáticos divergen un poco. Los matemáticos en general odian referirse a una base específica y simplemente escriben $X(\tilde u,\tilde v;w)$ y dicen que es un mapeo lineal. ¡No les gustan los índices! Los físicos, en cambio, suelen tener un amor excesivo por los índices y ven estas cosas como criaturas con índices que encajan entre sí siguiendo las reglas de índices de Einstein, como piezas de LEGO. A la operación de sumar sobre índices iguales la llaman ``contracción''.
+
+Roger Penrose incluso desarrolló un lenguaje visual para estos LEGO tensoriales. No usaré esa notación en este curso, pero a algunos podría resultarles interesante.
+
+Al final, no importa. Es una cuestión de forma, no de fondo. Como físico, el único problema que le veo al lenguaje ``matemático'' es que requiere introducir entidades extra sobre las cuales los tensores actúan como mapeos. Y cuando ya escribiste una teoría de campos con varios protagonistas con un significado físico claro, introducir entidades auxiliares solo para que los campos puedan actuar sobre algo es crear una complicación innecesaria en la notación.
+
+Hasta ahora hemos hablado de vectores, covectores y tensores como elementos de espacios vectoriales (es decir, todo ha sido un repaso de álgebra lineal básica). Ahora nos referiremos al concepto de variedad. Es la formalización geométrica del concepto de espacio más allá de los límites del álgebra lineal. Así podremos crear el concepto de campo tensorial, es decir, un tensor definido en cada punto del espacio. Esa es una de las piedras angulares de la física.
+
+\section{Variedades}
+El concepto de variedad es altamente no trivial. El problema básico es que nos cuesta muchísimo imaginar el espacio como algo distinto de $\R^3$ dotado de un concepto de distancia dado por el teorema de Pitágoras (es decir, el espacio euclidiano $\mathbb{E}^3$).
+
+En comparación con los matemáticos, a los físicos nos ha costado mucho romper con estos prejuicios. Recién a principios del siglo~XX Einstein aceptó a regañadientes el espacio de Minkowski como el marco correcto para entender la relatividad especial. El espacio de Minkowski es una geometría no euclidiana pero plana; romper con la noción de espacio plano fue aún más difícil. Tras una década de arduo trabajo, Einstein pudo finalmente formular la relatividad general usando los conceptos de espacios curvos propuestos mucho antes por Bernhard Riemann.
+
+Uno de los problemas con la curvatura es que fácilmente aparecen espacios con topologías no triviales. Eso significa que hasta un proceso tan básico como nombrar los puntos del espacio (es decir, usar coordenadas) se vuelve complicado.
+
+Comencemos introduciendo el concepto de variedad. Una \textbf{variedad} es un conjunto de puntos que \textbf{localmente} se ve como un pedazo\footnote{Es evidente que tenemos una preferencia humana obsesiva por $\R^d$, de ahí la definición de variedad. Supongo que proviene simplemente del hecho de que nuestros sentidos parecen percibir algo similar a $\R^3$, y nos resulta tan natural como respirar. Hay muchos otros prejuicios matemáticos que surgen de nuestra biología. Por ejemplo, es evidente que nuestro lenguaje, y nuestra matemática como cadenas unidimensionales de símbolos, reflejan nuestra percepción del tiempo. En otras áreas de la matemática hemos intentado romper con estos prejuicios: hay mucha geometría y física en espacios que no son variedades, como fractales y redes de espín, o la geometría no conmutativa y la teoría de campos escrita en lenguajes que intentan, al menos en parte, ser bidimensionales.} de $\R^d$. Este ``localmente se ve como'' significa que para cualquier punto del conjunto siempre habrá una región a su alrededor que es isomorfa a un pedazo de $\R^d$. Algo importante de entender es que el concepto de variedad y el concepto de distancia son independientes. Una misma variedad puede dotarse de distintos conceptos de distancia. Por ejemplo, $\R^4$ puede tener una noción de distancia euclidiana (el teorema de Pitágoras), la noción minkowskiana de distancia, ¡o ningún concepto de distancia!
+
+Encontrar ejemplos de variedades es muy simple:
+\begin{enumerate}
+\item El propio $\R^d$ es, por supuesto, una variedad.
+\item La $d$-esfera $S^d$ es otra variedad muy importante. Una forma de entenderla es verla como un subconjunto de $\R^{d+1}$. En efecto, dado $\R^{d+1}$ con coordenadas cartesianas $x^1,x^2,\dots,x^{d+1}$, la $d$-esfera corresponde a los puntos de $\R^{d+1}$ que están a distancia euclidiana unitaria del centro,
+\[ S^d=\left\{x=(x^1,x^2,\dots,x^{d+1})\in\R^{d+1}\ \text{tales que}\ \delta_{ab}x^ax^b=1\right\}. \]
+Por ejemplo, $S^1$ es la circunferencia.
+\item El $n$-toro $T^n$, que resulta de tomar un cubo $n$-dimensional e identificar los lados opuestos:
+\figura[0.8]{toro}
+Así, por ejemplo, $T^2$ es la superficie bidimensional de un toro (la superficie de una dona).
+\item Sea $M^{(m)}$ una variedad y $M^{(n)}$ otra. Entonces el producto cartesiano $M^{(m)}\times M^{(n)}$ es otra variedad, $(m+n)$-dimensional. Por ejemplo, el cilindro bidimensional es $S^1\times\R$.
+\end{enumerate}
+
+Encontrar ejemplos de variedades es simple. Intuitivamente, casi cualquier cosa suave parece ser localmente isomorfa a $\R^d$. Pero eso no es cierto. Hay muchas construcciones naturales que \textbf{no} son variedades.
+\figura[0.8]{no_variedades}
+Un trozo de tela deshilachado en el borde no es una variedad. Un zapato con la suela despegada tampoco. Dos conos pegados por sus vértices tampoco son una variedad. Antes de continuar, intente pensar por qué no logran serlo.
+
+\subsection{Definiciones un poco más rigurosas}
+Definamos un mapeo $\varphi$ entre dos conjuntos de puntos $M$ y $N$,
+\[ \varphi: M\to N, \]
+como una función que asocia a cada punto de $M$ un \textbf{único} punto en $N$. Este mapeo se llama:
+\begin{enumerate}
+\item \textbf{inyectivo} cuando $\forall x_1,x_2\in M$, $x_1\neq x_2\Rightarrow\varphi(x_1)\neq\varphi(x_2)$,
+\item \textbf{sobreyectivo} cuando $\forall y\in N$, $\exists x\in M$ tal que $\varphi(x)=y$.
+\end{enumerate}
+Cuando es inyectivo y sobreyectivo, se llama \textbf{invertible}, \textbf{biyectivo} o \textbf{uno a uno}: cada punto de $M$ está asociado con un único punto de $N$ y viceversa.
+\figura[0.85]{mapeos}
+
+Llamaremos \textbf{carta coordenada} $d$-dimensional a un subconjunto $U\subset M$, junto con un mapeo \textbf{uno a uno} $\varphi: U\to\R^d$, tal que $\varphi(U)$ es un subconjunto abierto de $\R^d$ (decimos entonces que ``$U$ es un abierto en $M$''; estrictamente hablando, el concepto de conjunto abierto solo está definido en $\R^d$ en términos de la unión de (infinitas) bolas abiertas),
+\figura[0.85]{carta}
+
+Llamaremos \textbf{variedad $d$-dimensional} a un conjunto de puntos $M$ cuando existe un conjunto de cartas $\{U_\alpha,\varphi_\alpha\}_\alpha$ (es decir, los abiertos $U_\alpha\subset M$ y sus correspondientes mapeos uno a uno $\varphi_\alpha: U_\alpha\to\R^d$) tal que
+\[ M=\bigcup_\alpha U_\alpha, \]
+y además se cumplen algunas condiciones extra:
+\begin{enumerate}
+\item Este recubrimiento debe ser tal que en las regiones donde los abiertos se superponen, $U_\alpha\cap U_\beta\neq\emptyset$, todo sea ``autoconsistente y suave'' (es decir, pueden existir transformaciones de coordenadas; veremos más sobre esto).
+\item Debe cumplirse la condición de Hausdorff: $\forall p,q\in M$, si $p\neq q\Rightarrow\exists$ un par de abiertos $U_p,U_q$ tales que $p\in U_p$, $q\in U_q$ pero $U_p\cap U_q=\emptyset$. Cuando no se cumple la condición de Hausdorff, se pueden tener variedades con ramificaciones (típicas del cálculo en $\mathbb{C}$).
+\end{enumerate}
+Una visión intuitiva de una variedad es la de un espacio hecho de parches.
+\figura[0.85]{hausdorff}
+La ``autoconsistencia'' significa que cuando $U_\alpha\cap U_\beta\neq\emptyset$, entonces
+\begin{align*}
+\varphi_\alpha\circ\varphi_\beta^{-1} &: \varphi_\beta(U_\alpha\cap U_\beta)\subset\R^d\to\varphi_\alpha(U_\alpha\cap U_\beta)\subset\R^d,\\
+\varphi_\beta\circ\varphi_\alpha^{-1} &: \varphi_\alpha(U_\alpha\cap U_\beta)\subset\R^d\to\varphi_\beta(U_\alpha\cap U_\beta)\subset\R^d.
+\end{align*}
+Estos mapeos pueden parecer un idioma alienígena, pero en figuras se entiende mejor:
+\figura[0.8]{transicion}
+
+La pregunta natural en este punto es: ¿para qué toda esta construcción absurdamente complicada, con tanto alboroto de múltiples cartas, en lugar de usar un solo mapeo a $\R^d$?
+
+La razón fundamental es que la mayoría de los espacios no se pueden cubrir con un solo abierto. Para verlo, pensemos en una de las variedades más simples de todas: $S^1$. En este caso, parece que sí hay un mapeo de $S^1$ a $\R$ que cubre todo $S^1$,
+\[ \theta: S^1\to\R, \]
+donde el recorrido de $\theta$ es $0\le\theta<2\pi$. Pero este NO es abierto (es cerrado por la izquierda). Otra alternativa sería $0<\theta\le2\pi$, pero es cerrado por la derecha. Si tomamos un abierto, $0<\theta<2\pi$, ¡no cubrimos toda la circunferencia! Vemos entonces que en realidad se necesitan al menos dos abiertos para cubrirla por completo,
+\figura[0.35]{circulo}
+
+Un ejemplo aún más dramático lo da la esfera. Por ejemplo, tenemos la proyección de Mercator de la Tierra.
+\figura[0.55]{mercator}
+El análogo del problema de la circunferencia es el problema de la línea de cambio de fecha. Y ahora tenemos además el problema de los polos. El problema con las coordenadas usuales de latitud y longitud es que ¡a los polos les corresponden infinitas longitudes!
+
+\newpage
+
+Una forma de intentar resolverlo es con la esfera de Riemann o proyección estereográfica,
+\figura[0.50]{esfera_riemann}
+que parece una buena solución pero deja un polo afuera,
+\figura[0.70]{estereografica}
+Por ejemplo, la Tierra se ve así:
+\figura[0.40]{tierra}
+
+Para cubrir $S^2$ necesitamos un mínimo de dos abiertos. Imagine cómo habría que ubicarlos para cubrir toda la esfera.
+
+En resumen:
+\begin{enumerate}
+\item La imagen intuitiva de una variedad es la de un montón de parches $U_\alpha$ cosidos entre sí, donde cada parche se ve como un pedacito de $\R^d$.
+\item En cada abierto $U_\alpha$, los mapeos $\varphi_\alpha: U_\alpha\to\R^d$ asocian a cada punto $p\in U_\alpha$ una $d$-tupla $(x^1,\dots,x^d)\in\R^d$, que llamaremos coordenadas de $p$.
+\end{enumerate}
+
+\section{Algunas nociones básicas de cálculo en variedades}
+Con estas nociones intuitivas de lo que es una variedad, procederemos a definir algunos elementos básicos del cálculo infinitesimal en variedades. A priori, definir operaciones como derivadas o integrales en una variedad $d$-dimensional $M^{(d)}$ parece una tarea endiablada. Un truco habitual de los físicos es pensar en ``infinitesimales'' de algo. El problema es que esta noción está asociada con la idea de distancia o tamaño, que a priori podría ni siquiera estar definida en nuestra variedad. Sin embargo, los mapeos $\varphi_\alpha: U_\alpha\to\R^d$ nos permiten resolver estos problemas aun cuando no hay métrica. El punto básico es que estas operaciones están bien definidas en $\R^d$.
+
+\subsection{La derivada}
+Sean $M^{(m)}$ y $N^{(n)}$ dos variedades, y sea $f: M^{(m)}\to N^{(n)}$ una función entre ellas. Consideremos ahora las cartas coordenadas $\varphi$ y $\psi$ de $M^{(m)}$ y $N^{(n)}$ respectivamente.
+\figura[0.75]{derivada}
+Así, un punto $p\in M^{(m)}$ y uno $q\in N^{(n)}$ quedan asociados con las coordenadas
+\begin{align*}
+\varphi(p) &= x^\mu=(x^1,\dots,x^m)\in\R^m,\\
+\psi(q) &= y^i=(y^1,\dots,y^n)\in\R^n.
+\end{align*}
+Entonces tenemos que $(\psi\circ f\circ\varphi^{-1}):\R^m\to\R^n$. Y así podemos definir cosas como la operación derivada de $f$,
+\[ \partial_\mu f=\frac{\partial f}{\partial x^\mu}, \]
+que en realidad significa
+\[ \partial_\mu f(p)\equiv\frac{\partial}{\partial x^\mu}\left(\psi\circ f\circ\varphi^{-1}\right)(x^\nu). \]
+Por supuesto, sería engorroso y pedante usar constantemente la notación del lado derecho, pero es bueno recordar que así se define la derivada en este contexto.
+
+\subsection{Campos vectoriales y sus duales}
+En los cursos básicos de física de pregrado, el concepto de vector suele enseñarse de manera bastante descuidada. El primer vector que se presenta a los estudiantes es el ``vector posición'', que no es más que una extraña confusión de los conceptos de coordenada, vector e incrustación. Funciona más o menos solo porque se abusa del hecho de que $\R^3$ es isomorfo a un espacio vectorial. No sorprende que los estudiantes de primer año de ingeniería no entiendan nada. Queremos crear un concepto de \textbf{campo vectorial} que gráficamente se parezca a la siguiente figura:
+\figura[0.4]{campo_vectorial}
+Pero el problema es que las famosas flechas que conectan dos puntos del espacio no funcionan bien en variedades curvas: ¡necesitaríamos flechas curvas! Y si insistimos en usar flechas rectas, ¡se escapan de la variedad!
+
+Lo haremos un poco mejor que eso: de manera intuitiva y sin el rigor de un matemático, pero al menos intentando no confundir las cosas.
+
+El concepto básico que queremos capturar es el de dirección, y el de cambio en cierta dirección. Consideremos el marco coordenado como guía. Tomemos cierto abierto $U_A$ de la variedad y cierto punto $p$ en él con coordenadas $x^\mu$. Consideremos un parámetro $\epsilon$ y un conjunto de $d$ parámetros $\zeta^\mu(x)$ definidos en $U_A$. Como $U_A$ es abierto, sea cual sea $\zeta^\mu$, siempre hay un valor de $\epsilon$ lo bastante pequeño tal que existe otro punto $q$ con coordenadas $x^\mu+\epsilon\zeta^\mu$. En cierto modo, los parámetros $\zeta^\mu$ apuntan, en algún sentido aproximado, de $p$ a $q$. Podemos concretar estas ideas si consideramos una función de prueba $\Phi$ en la variedad. A primer orden en la serie de Taylor en $\epsilon$ tenemos
+\begin{equation}
+\Phi(x^\lambda+\epsilon\zeta^\lambda)=\Phi(x^\lambda)+\epsilon\zeta^\mu\partial_\mu\Phi(x^\lambda)+\cdots
+\end{equation}
+y en el límite $\epsilon\to0$ tenemos el operador derivada direccional,
+\begin{equation}
+\zeta^\mu\partial_\mu\Phi(x)=\lim_{\epsilon\to0}\frac{1}{\epsilon}\left[\Phi(x^\lambda+\epsilon\zeta^\lambda)-\Phi(x^\lambda)\right].
+\end{equation}
+Aquí $\Phi$ es una función de prueba. Lo que identificaremos como un vector es \textbf{el operador derivada direccional} $\vec\zeta=\zeta^\mu\partial_\mu$.
+
+Aunque no sea obvio, esto tiene sentido. Para empezar, que me perdonen los amantes del rigor matemático, pero podemos imaginar el operador $\vec\zeta=\zeta^\mu\partial_\mu$ como una ``flecha micro-infinitesimal'' que va del punto $p$, con coordenadas $x^\mu$, al punto $q$, con coordenadas $x^\mu+\epsilon\zeta^\mu$, ¡y que está ``dilatada'' por un factor $\epsilon^{-1}$!
+
+Esta definición parece razonable:
+\begin{enumerate}
+\item El operador $\vec\zeta=\zeta^\mu\partial_\mu$ codifica la idea de dirección; su acción sobre la función de prueba $\Phi$ mide la tasa de cambio de $\Phi(x)$ en una dirección del espacio. ¡Ese concepto de dirección es precisamente el que queremos capturar!
+\item Las entidades $\vec\zeta=\zeta^\mu\partial_\mu$ satisfacen los \textbf{axiomas de un espacio vectorial}.
+\item Los $\{\partial_\mu\}$ pueden verse un poco extraños, pero generan una buena base, \textbf{linealmente independiente} y con la dimensión correcta: la \textbf{misma dimensión} que la variedad $M^{(d)}$. Estos $\{\partial_\mu\}$ se llaman \textbf{base coordenada}; el elemento $\partial_\mu$ de la base, aplicado a una función de prueba, mide su \textbf{tasa de cambio a lo largo de la coordenada} $x^\mu$.
+\item Podemos definir los $\{\partial_\mu\}$ en todos los abiertos $U_A$ y así cubrir toda la variedad. En la próxima sección veremos la condición de \textbf{pegado autoconsistente} entre abiertos con $U_A\cap U_B\neq\emptyset$.
+\item Los vectores $\vec\zeta=\zeta^\mu\partial_\mu$ coinciden con los que usamos al hacer física prerrelativista en $\R^3$, por ejemplo usando $\mathbf{e}_x=\partial_x$, $\mathbf{e}_y=\partial_y$ y $\mathbf{e}_z=\partial_z$.
+\item Debemos cumplir nuestra palabra, así que digamos a qué espacio pertenece cada criatura que definimos. Lo primero que debemos observar es que al definir un campo vectorial (como en este caso) tenemos un espacio vectorial en \textbf{cada punto del espacio}. ¡Hay infinitos! Así, en una variedad $M^{(d)}$, llamaremos \textbf{espacio tangente} $T_pM^{(d)}$ al espacio vectorial definido sobre cierto punto $p\in M^{(d)}$.
+\end{enumerate}
+
+La razón por la que $T_pM^{(d)}$ se llama espacio tangente requiere un poco de imaginación. Recordemos que un vector $\vec\zeta=\zeta^\mu\partial_\mu\in T_pM^{(d)}$ actúa sobre un campo escalar $\Phi(x^\lambda)$ como
+\[ \zeta^\mu\partial_\mu\Phi(x^\lambda)=\lim_{\epsilon\to0}\frac1\epsilon\left[\Phi(x^\lambda+\epsilon\zeta^\lambda)-\Phi(x^\lambda)\right], \]
+donde interpretamos $\vec\zeta=\zeta^\mu\partial_\mu$ como una ``flecha infinitesimal'' que va del punto $p$, con coordenadas $x^\mu$, al punto $q$, con coordenadas $x^\mu+\epsilon\zeta^\mu$, dilatada por un factor $\epsilon^{-1}$. Esto significa que este conjunto de vectores (es decir, $T_pM^{(d)}$) es isomorfo a una diminuta región infinitesimal alrededor de $p$, dilatada hasta el infinito por un factor $\epsilon^{-1}$. Como una variedad es un espacio que localmente se ve como $\R^d$, esto significa que $T_pM^{(d)}$ es isomorfo a $\R^d$, un espacio ``plano''; es decir, para cada punto de $\R^d$ hay un vector en $T_pM^{(d)}$ y viceversa. De hecho, si consideramos el espaciotiempo curvo usual, el espacio tangente en cualquier punto es isomorfo al espacio de Minkowski (¡y ahí radica la importancia del grupo de Lorentz local, como veremos en algunos capítulos!).
+
+Note que son isomorfos, pero no se debe confundir el espacio tangente $T_pM^{(d)}$ con la variedad $\R^d$, ni con el \textbf{abierto} $U_A$ donde está $p$, ni con el \textbf{espacio de Minkowski} cuando hacemos física. Son espacios dotados de significados y construcciones diferentes. El espacio tangente $T_pM^{(d)}$ es \textbf{el conjunto de vectores} definidos en el punto $p$, donde el origen de $T_pM^{(d)}$ es el vector $\vec0$ y cada otro punto de $T_pM^{(d)}$ corresponde a otro \textbf{vector}, no a puntos de $M^{(d)}$. Los elementos de $T_pM^{(d)}$ son vectores que pueden tener unidades, como la velocidad o la aceleración. En cambio, el abierto $U_A$, la variedad $\R^d$ o el espacio de Minkowski son variedades en las que puedo hacer cosas como incrustar la trayectoria de una partícula.
+
+Aclarado esto, cabe notar que un vector $\vec\zeta$ en un solo punto y un solo espacio tangente $T_pM^{(d)}$ en un punto dado sirven de muy poco. Queremos definir \textbf{campos vectoriales}, estructuras en las que hay un vector en \textbf{cada punto de la variedad} $M^{(d)}$. Para definir un campo vectorial es necesario crear una estructura muy importante, llamada fibrado. En particular, llamaremos \textbf{fibrado tangente} a la megavariedad $2d$-dimensional $TM^{(d)}$, que consiste en la variedad $M^{(d)}$ y el conjunto de \textbf{todos} sus espacios tangentes $T_pM^{(d)}$,
+\[ TM^{(d)}=\left\{(p,\vec v)\ \text{tales que}\ p\in M^{(d)}\ \text{y}\ \vec v\in T_pM^{(d)}\right\}. \]
+La imagen mental de un fibrado es la de una variedad base $M^{(d)}$ en la que a cada punto $p\in M^{(d)}$ le asociamos otra variedad $F^{(D)}$ llamada ``fibra''; un poco como un cepillo de dientes, que en cada punto tiene una cerda. En nuestro caso, la fibra es el espacio tangente $T_pM^{(d)}$ y por eso $TM^{(d)}$ se llama fibrado tangente.
+
+Un \textbf{campo vectorial} sobre $M^{(d)}$ corresponde a elegir un vector $\vec v(p)$ de cada $T_pM^{(d)}$ para cada punto $p$ de $M^{(d)}$. Para ser un poco más rigurosos, un campo vectorial corresponde a un mapeo
+\begin{align*}
+\sigma &: M^{(d)}\to TM^{(d)}\\
+&: p\in M^{(d)}\to\vec v=\sigma(p)\in T_pM^{(d)},
+\end{align*}
+donde el mapeo $\sigma$ se llama una \textbf{sección del fibrado} (es decir, una elección de un elemento en cada fibra). Otro conjunto que vale la pena definir es el de todos los campos vectoriales suaves (es decir, todas las secciones suaves) sobre una variedad. Llamamos a este conjunto $\Gamma\left(TM^{(d)}\right)$.
+
+Es importante recalcar que \emph{localmente} $TM^{(d)}$ se ve como $M^{(d)}\times T_pM^{(d)}$, pero en general, a escala global, $TM^{(d)}\neq M^{(d)}\times T_pM^{(d)}$. En los casos en que se cumple $TM^{(d)}=M^{(d)}\times T_pM^{(d)}$, decimos que el fibrado tangente es trivial. Es posible demostrar que la trivialidad del fibrado tangente equivale a afirmar que existe un conjunto de $d$ campos vectoriales suaves $\{\vec\zeta_a\}_{a=1}^d$ tal que, para cada $p$ en $M^{(d)}$, el conjunto $\{\vec\zeta_a\}_{a=1}^d$ forma una base linealmente independiente de $T_pM^{(d)}$. En ese caso, decimos que $M^{(d)}$ es \textbf{paralelizable}.
+
+Una variedad paralelizable es, por supuesto, $\R^d$. Otro ejemplo es la circunferencia $S^1$. Su fibrado tangente corresponde al cilindro infinito
+\[ TS^1=S^1\times\R, \]
+o gráficamente
+\figura[0.28]{fibrado_circulo}
+
+Para variedades bidimensionales hay ejemplos de fibrados tangentes no triviales. El problema es que son difíciles de visualizar, ya que obviamente son de dimensión~4. Sin embargo, la no trivialidad se manifiesta de formas intuitivas. Por ejemplo, la 2-esfera $S^2$ es una variedad cuyo fibrado tangente es no trivial. Esto se expresa en un teorema topológico muy famoso descubierto por Poincaré a fines del siglo~XIX: el \textbf{``teorema de la bola peluda''}. El teorema indica que $TS^2\neq S^2\times\R^2$, y eso implica que ¡es imposible peinar una 2-esfera sin producir un remolino o una singularidad en alguna parte! Por ejemplo, se puede tener un remolino en el polo norte y otro en el polo sur,
+\figura[0.35]{bola_peluda}
+o estructuras aún más extrañas en al menos un punto,
+\figura[0.35]{bola_peluda_2}
+pero nunca se podrá peinar una 2-esfera con un campo vectorial suave sin singularidades.
+
+Todo esto implica que identificar vectores con derivadas direccionales funciona. Sin embargo, hay un problema: ¿cuál es el espacio vectorial dual?
+
+¿Cómo creamos el espacio dual de covectores? No es tan simple como parece. El problema es que la definición $\vec\zeta=\zeta^\mu\partial_\mu$ da a los vectores un comportamiento inusual desde el punto de vista algebraico: ¡estos vectores mapean elementos del cuerpo $K=\R$ a elementos del cuerpo! Es decir, para todo $\vec\zeta\in V$, tenemos
+\begin{align*}
+\vec\zeta &: \R\to\R,\\
+&: \Phi\to\vec\zeta(\Phi)=\zeta^\mu\partial_\mu\Phi.
+\end{align*}
+Resulta que este es el papel que se suponía que iban a cumplir los covectores duales: mapear vectores al cuerpo. Podríamos tentarnos a considerar los escalares $\Phi$ como los duales, pero no tienen la dimensión correcta, ya que el espacio vectorial dual también debe ser $d$-dimensional. Sin embargo, el truco sería que el dual, sea lo que sea, mapee vectores a ese mismo elemento del cuerpo, es decir,
+\[ \langle ?|\zeta\rangle=\vec\zeta(\Phi). \]
+Entonces, para que esa ecuación funcione, el ``bra'' debe depender del campo escalar $\Phi$. Lo que haremos es definir un elemento del espacio dual como el ``gradiente'' de $\Phi$,
+\[ \dd\Phi=\partial_\mu\Phi\,\dd x^\mu, \]
+donde los $\{\dd x^\mu\}$ forman la cobase mutuamente ortonormal a $\{\partial_\mu\}$, mapeando al cuerpo $K=\R$ como
+\[ \dd x^\mu(\partial_\nu)=\partial_\nu(\dd x^\mu)=\delta^\mu_\nu. \]
+Note que los $\dd x^\mu$ \textbf{NO} son distancias infinitesimales, ya que todavía ni siquiera hemos definido tamaños o distancias. Los $\dd x^\mu$ son $d$ \textbf{covectores base}. Es en este sentido que $\dd\Phi$ se llama gradiente, por analogía con la definición estándar del cálculo vectorial
+\[ \vec\nabla\phi=\hat\imath\,\partial_x\phi+\hat\jmath\,\partial_y\phi+\hat k\,\partial_z\phi, \]
+donde vemos que los $\{\dd x^\mu\}$ cumplen el papel de $\{\hat\imath,\hat\jmath,\hat k\}$.
+
+Esta definición resuelve el problema porque el mapeo lineal $\dd\Phi: T_pM^{(d)}\to\R$ corresponde a
+\begin{align}
+\dd\Phi\big(\vec\zeta\big) &= \partial_\mu\Phi\,\dd x^\mu(\zeta^\nu\partial_\nu),\\
+&= \zeta^\nu\partial_\mu\Phi\,\dd x^\mu(\partial_\nu),\\
+&= \zeta^\nu\partial_\mu\Phi\,\delta^\mu_\nu,\\
+&= \zeta^\mu\partial_\mu\Phi,\\
+&= \vec\zeta(\Phi).
+\end{align}
+Aquí debemos observar que, aunque $\dd\Phi=\partial_\mu\Phi\,\dd x^\mu$ es un covector, en general, para un covector cualquiera
+\[ \tilde\alpha=\alpha_\mu\dd x^\mu \]
+no siempre existe un campo escalar $\Phi$ definido sobre todo $M^{(d)}$ tal que $\tilde\alpha=\dd\Phi$.
+
+Al final del día, el punto realmente importante es que cuando vectores y covectores se mapean al cuerpo respectivamente, tenemos que
+\[ \vec\zeta(\tilde\alpha)=\tilde\alpha\big(\vec\zeta\big)=\zeta^\mu\alpha_\mu. \]
+En cierto punto $p$, el espacio dual del espacio tangente $T_pM^{(d)}$ se llama \textbf{espacio cotangente} $T_p^*M^{(d)}$. Pero, de nuevo, lo que podemos definir en un solo punto $p$ tiene una utilidad muy limitada: lo que importa son los campos de covectores en la variedad. Estos \textbf{campos de covectores se llaman 1-formas}; el espacio de todas las 1-formas sobre $M^{(d)}$ se denota por $\Omega^1\left(M^{(d)}\right)$.
+
+\subsection{Significado geométrico de los vectores y las 1-formas}
+\textbf{¿Qué significado geométrico tienen estas 1-formas?} Para averiguarlo, consideremos un campo escalar $\Phi$ y definamos su correspondiente 1-forma ``gradiente'' $\dd\Phi=\partial_\mu\Phi\,\dd x^\mu$. De la electrostática tenemos la intuición de que el gradiente de un campo escalar $\Phi$ está asociado con la estructura de las \textbf{superficies equipotenciales} $\Phi=\text{cte.}$ y con qué tan ``apretadas'' están en el espacio, es decir, su tasa de cambio.
+
+Cuando consideramos
+\begin{equation}
+\dd\Phi\big(\vec\zeta\big)=\vec\zeta(\dd\Phi)=\zeta^\mu\partial_\mu\Phi,
+\end{equation}
+dijimos que corresponde a la tasa de aumento de $\Phi$ en la dirección codificada por $\vec\zeta$. Una forma distinta de pensar exactamente lo mismo es considerar $\dd\Phi(\vec\zeta)=\zeta^\mu\partial_\mu\Phi$ como la \textbf{tasa de penetración} de las \textbf{hipersuperficies equipotenciales} $\Phi=\text{cte.}$ por el vector $\vec\zeta$.
+\figura[0.35]{penetracion}
+De esto vemos que este nuevo campo gradiente \textbf{covectorial} es \textbf{la estructura de hipersuperficies $(d-1)$-dimensionales} $\Phi=\text{cte.}$ (y no un \textbf{vector} ortogonal a las superficies equipotenciales como el gradiente tradicional $\vec\nabla\phi=\hat\imath\,\partial_x\phi+\hat\jmath\,\partial_y\phi+\hat k\,\partial_z\phi$ que se usa en electrostática).
+
+Esto puede parecer extraño, pero todas las hipersuperficies $(d-1)$-dimensionales $f=\text{cte.}$ que pasan por un punto $p$ de $M^{(d)}$ forman un espacio vectorial $d$-dimensional en ese punto. En efecto, dadas dos hipersuperficies $\dd f_1$ y $\dd f_2$ correspondientes a $f_1=\text{cte}_1$ y $f_2=\text{cte}_2$, podemos definir la suma $\dd f_1+\dd f_2=\dd(f_1+f_2)$ como la nueva hipersuperficie
+\[ f_1+f_2=\text{cte}_1+\text{cte}_2, \]
+y satisfacen todos los axiomas de un espacio vectorial.
+
+\begin{ejemplo}{Ejemplo intuitivo}{formas-base}
+Pensemos en $\R^3$ y las 1-formas base $\dd x$, $\dd y$ y $\dd z$ en el origen. Esto significa que son las superficies bidimensionales $x=0$, $y=0$ y $z=0$ respectivamente. Así, $\dd x+\dd y$ corresponde simplemente a la superficie $x+y=0$.
+
+Por otro lado, $\dd x^\mu$ es el hiperplano $(d-1)$-dimensional tangente a la superficie $x^\mu=\text{cte.}$ en el punto $p$. Esta superficie es precisamente el dual de un eje coordenado: ¡es la superficie que se describe al dejar fija la coordenada $x^\mu$ y permitir que varíen todas las demás!
+
+Y sí, cada espacio cotangente $T_p^*M^{(d)}$ está compuesto por todos los hiperplanos $(d-1)$-dimensionales en $p$.
+\end{ejemplo}
+
+De esta forma, los campos vectoriales y las 1-formas son duales en el sentido del álgebra lineal, y también lo son en un sentido conceptual más profundo. Cada elemento de la base $\{\partial_\mu\}$ en un punto $p$ denota un operador que extrae la \textbf{tasa de cambio} a lo largo de la coordenada $x^\mu$. En cambio, cada elemento de la base $\{\dd x^\mu\}$ en el mismo punto $p$ corresponde exactamente a lo opuesto: la hipersuperficie $x^\mu=\text{cte.}$ que pasa por $p$.
+\figura[0.65]{planos}
+Cuando calculamos $\vec\zeta(\tilde\alpha)=\tilde\alpha(\vec\zeta)=\alpha_\mu\zeta^\mu$ en el punto $p$, lo que hacemos es calcular la tasa de penetración de los planos $\tilde\alpha$ por el vector $\vec\zeta$, donde hemos normalizado la tasa de penetración como
+\[ \dd x^1(\partial_1)=\dd x^2(\partial_2)=\cdots=\dd x^d(\partial_d)=1. \]
+
+Finalmente, queda claro por qué hay 1-formas $\tilde\alpha=\alpha_\mu\dd x^\mu$ para las que no existe un campo escalar tal que $\tilde\alpha$ corresponda al gradiente de $\Phi$, $\dd\Phi=\partial_\mu\Phi\,\dd x^\mu$. ¡Las hipersuperficies generadas por $\tilde\alpha=\alpha_\mu\dd x^\mu$ en cada punto pueden ser tan perversas que simplemente no exista ningún $\Phi$ tal que correspondan a $\Phi=\text{cte.}$!
+
+Las formas de tipo gradiente $\dd\Phi=\partial_\mu\Phi\,\dd x^\mu$ y las que no lo son tienen una estructura bastante diferente. Una forma del tipo $\dd\Phi$ corresponde a familias globales de superficies. En cambio, una forma arbitraria solo corresponde a familias locales de superficies,
+\figura[0.65]{familias}
+
+\subsection{Cambiando los nombres de los puntos}
+Sea $M^{(d)}$ una variedad y consideremos dos de sus abiertos, $U$ y $U'$, con intersección no vacía, $U\cap U'\neq\emptyset$. Cada uno tiene su correspondiente mapeo a $\R^d$,
+\begin{align*}
+\varphi &: U\to\R^d,\\
+\varphi' &: U'\to\R^d.
+\end{align*}
+Sea $p$ un punto $p\in U\cap U'$, al cual el mapeo $\varphi$ le asigna la $d$-tupla $\varphi(p)=(x^1,\dots,x^d)\in\R^d$ y el mapeo $\varphi'$ la $d$-tupla $\varphi'(p)=(x'^1,\dots,x'^d)\in\R^d$. Aquí debemos considerar la importancia fundamental de las cosas irrelevantes. Estos mapeos $\varphi: U\to\R^d$ son creaciones nuestras, un sistema que inventamos para nombrar sistemáticamente los puntos de $M^{(d)}$. Como tales, son solo un andamiaje que en última instancia es irrelevante: ninguna afirmación matemática o físicamente relevante debería depender de estos sistemas de nombres. Así, cuando cambiamos un andamiaje por otro, el contenido de nuestras ideas no debería cambiar.
+
+Sea ahora $\vec V\in T_pM^{(d)}$ un vector. Este puede escribirse de dos maneras distintas, usando las bases coordenadas inducidas por $\varphi$ o por $\varphi'$, y ambas formas deben coincidir,
+\[ \vec V=V^\nu\partial_\nu=V^{\mu'}\partial_{\mu'}, \]
+ya que el vector es una entidad geométrica con existencia independiente de las coordenadas. \emph{Un vector no es una $n$-tupla: un vector es una entidad geométrica representada en cierta base por una $n$-tupla.}
+
+El problema ahora es cómo relacionar las componentes $V^{\mu'}$ y $V^\mu$. Ambas representan el mismo vector, pero escrito en distintas bases, $\left\{\frac{\partial}{\partial x^\mu}\right\}$ y $\left\{\frac{\partial}{\partial x^{\mu'}}\right\}$. Pues bien, el mapeo
+\[ \varphi\circ[\varphi']^{-1}:\R^d\to\R^d \]
+mapea una $d$-tupla $x^{\mu'}$ a una $d$-tupla $x^\mu(x^{\nu'})$. Por lo tanto, puedo escribir, por la regla de la cadena,
+\[ \frac{\partial f}{\partial x^\nu}=\frac{\partial f}{\partial x^{\mu'}}\frac{\partial x^{\mu'}}{\partial x^\nu}, \]
+y por lo tanto
+\[ \partial_\nu=\frac{\partial x^{\mu'}}{\partial x^\nu}\partial_{\mu'}. \]
+Así,
+\[ \vec V=V^\nu\partial_\nu=V^\nu\frac{\partial x^{\mu'}}{\partial x^\nu}\partial_{\mu'}=V^{\mu'}\partial_{\mu'}, \]
+donde
+\[ V^{\mu'}=\frac{\partial x^{\mu'}}{\partial x^\nu}V^\nu. \]
+El mismo tipo de razonamiento puede aplicarse a las 1-formas. Para una 1-forma $\tilde\alpha$ escrita en dos bases coordenadas distintas,
+\[ \tilde\alpha=\alpha_\nu\dd x^\nu=\alpha_{\mu'}\dd x^{\mu'}, \]
+las componentes en las distintas bases se relacionan mediante
+\[ \alpha_{\mu'}=\frac{\partial x^\nu}{\partial x^{\mu'}}\alpha_\nu. \]
+Note que, como los mapeos entre ambos sistemas de coordenadas son invertibles, esto garantiza que $\det\left(\frac{\partial x^{\mu'}}{\partial x^\nu}\right)\neq0$ y por lo tanto $\frac{\partial x^{\mu'}}{\partial x^\nu}$ es invertible. De hecho, la inversa cumple
+\[ \frac{\partial x^{\mu'}}{\partial x^\lambda}\frac{\partial x^\lambda}{\partial x^{\nu'}}=\delta^{\mu'}_{\nu'}. \]
+Esto garantiza que el campo escalar dado por
+\[ \vec\zeta(\tilde\alpha)=\tilde\alpha\big(\vec\zeta\big)=\zeta^\mu\alpha_\mu \]
+es el mismo, sin importar qué base usemos,
+\[ \vec\zeta(\tilde\alpha)=\tilde\alpha\big(\vec\zeta\big)=\zeta^\mu\alpha_\mu=\zeta^{\mu'}\alpha_{\mu'}. \]
+Más adelante desarrollaremos lenguajes ``libres de coordenadas'', que no hacen referencia a las coordenadas de ningún abierto para describir la geometría. Pero por ahora las usaremos como andamiaje para expresar nuestras ideas.
+
+\section{Incrustaciones, \emph{pullbacks} y \emph{pushforwards}}
+Hay un concepto fundamental en geometría diferencial al que los físicos a menudo no le dan la debida importancia. Se trata de los conceptos de \emph{pull-back} y \emph{push-forward} (con los muy raros nombres de aplicación regresiva y progresiva en español). Estos conceptos están asociados con el concepto aún más fundamental de \textbf{incrustación} (\emph{embedding}).
+
+Sean $M^{(d)}$ y $N^{(D)}$ dos variedades, con $D\ge d$. Una incrustación es un mapeo entre ellas,
+\[ X: M^{(d)}\to N^{(D)}, \]
+tal que $X$ es
+\begin{enumerate}
+\item inyectivo, es decir, $\forall p,q\in M^{(d)}$, $p\neq q\Rightarrow X(p)\neq X(q)$,
+\item ``suave'' (la derivada se mapea inyectivamente; es decir, los espacios tangentes se mapean inyectivamente).
+\end{enumerate}
+\figura[0.55]{incrustacion}
+En términos más coloquiales, $M^{(d)}$ se mapea a una subvariedad dentro de $N^{(D)}$, de tal modo que $M^{(d)}$ y su imagen son difeomorfas. Por ejemplo, un mapeo que toma $S^1$ y lo lleva a una ``figura de ocho'' en $\R^2$ no es una incrustación.
+\figura[0.55]{figura_ocho}
+Consideremos coordenadas $\{x^\mu\}_{\mu=1}^D$ en un abierto de $N^{(D)}$ y coordenadas $\{u^i\}_{i=1}^d$ en un abierto de $M^{(d)}$. De este modo, podemos describir la incrustación mediante la subvariedad dentro de $N^{(D)}$ formada por el conjunto de puntos con coordenadas
+\[ x^\mu=X^\mu(u^1,\dots,u^d). \]
+Es claro que con esta operación estamos describiendo dentro de $N^{(D)}$ una ``superficie paramétrica''.
+
+Consideremos ahora un punto $p\in M^{(d)}$ con coordenadas $\{u^i\}$, que $X$ mapea a un punto $P\in N^{(D)}$ con coordenadas $\{x^\mu\}$,
+\begin{equation}
+X: p\in M^{(d)}\to P\in N^{(D)}.
+\end{equation}
+Consideremos ahora un vector $\vec\zeta=\zeta^i\frac{\partial}{\partial u^i}\in T_pM^{(d)}$. El mapeo $X$ induce el mapeo \emph{pushforward} $X_*: T_pM^{(d)}\to T_PN^{(D)}$, que lleva $\vec\zeta$ a
+\[ X_*\vec\zeta=\zeta^i\frac{\partial X^\mu}{\partial u^i}\frac{\partial}{\partial x^\mu}\in T_PN^{(D)}. \]
+Es similar a un cambio de coordenadas, pero el rango de los índices no es el mismo. Conceptualmente, lo que tenemos es un vector en $T_PN^{(D)}$ que además es tangente a la subvariedad incrustada $X(M^{(d)})\subset N^{(D)}$.
+
+Note que lo inverso no funciona. En general, no puedo tomar un vector definido en un punto de la incrustación e intentar llevarlo a $M^{(d)}$. ¡Tendría que proyectarlo, o ``aplastarlo'' sobre $X(M^{(d)})$!
+
+Todo eso parece razonable. Pero lo curioso es lo que pasa con las 1-formas.
+
+Dada una 1-forma $\tilde\alpha=\alpha_\mu\dd x^\mu\in T_P^*N^{(D)}$, podemos ``traerla de vuelta'' (\emph{pull back}) a $T_p^*M^{(d)}$. Asociado con el mapeo
+\begin{equation}
+X: p\in M^{(d)}\to P\in N^{(D)},
+\end{equation}
+podemos definir el mapeo \emph{pullback} $X^*: T_P^*N^{(D)}\to T_p^*M^{(d)}$. Este mapeo asocia a $\tilde\alpha=\alpha_\mu\dd x^\mu\in T_P^*N^{(D)}$ su \emph{pullback}
+\[ X^*\tilde\alpha=\alpha_\mu\frac{\partial X^\mu}{\partial u^i}\dd u^i\in T_p^*M^{(d)}. \]
+Está claro que esto funciona desde el punto de vista de cómo calzan los índices de $\frac{\partial X^\mu}{\partial u^i}$, ¿pero por qué en esas direcciones y no en otras?
+
+Se aclara cuando recordamos el significado geométrico de las 1-formas. Lo que ocurre es que los gradientes base $\dd x^\mu$ (es decir, las superficies $(D-1)$-dimensionales $x^\mu=\text{cte.}$) intersecan la superficie incrustada $X(M^{(d)})$, generando superficies $(d-1)$-dimensionales sobre ella, es decir, 1-formas en $X(M^{(d)})$. Así, inducen campos de 1-formas en $M^{(d)}$. Estas nuevas 1-formas no son todas linealmente independientes, pero pueden expresarse en términos de las 1-formas base $\dd u^i$ definidas en $M^{(d)}$. Y también por eso las 1-formas definidas en $M^{(d)}$ no pueden empujarse hacia $N^{(D)}$: las 1-formas definidas en $M^{(d)}$ son superficies $(d-1)$-dimensionales, y las definidas en $N^{(D)}$ son superficies $(D-1)$-dimensionales. ¡Nos faltarían dimensiones!
+
+Por ejemplo, consideremos una incrustación de un cuadrado bidimensional $\blacksquare$ en $\R^3$. Tenemos $X:\blacksquare\subset\R^2\to\R^3$, que podríamos graficar como en la siguiente figura:
+\figura[0.35]{cuadrado}
+Las 1-formas $\dd x$ de $\R^3$ (es decir, las superficies bidimensionales $x=\text{cte.}$) intersecan la superficie incrustada $X(\blacksquare)$ generando una familia de curvas unidimensionales sobre la superficie. Son las 1-formas $X^*\dd x$ en $\blacksquare$.
+\figura[0.35]{pullback_x}
+Lo mismo ocurre con las superficies $X^*\dd y$:
+\figura[0.35]{pullback_y}
+¿Cómo dibujaría las superficies $X^*\dd z$?
+
+\newpage
+
+\section{Tarea del capítulo 1}
+\emph{PRIMERO, estudie los apuntes de las páginas anteriores. Luego haga la siguiente tarea. Como es la primera, será muy sencilla (no siempre será así). Su objetivo es fijar conceptos y desarrollar su intuición. No tema hacer dibujos para aclarar sus ideas.}
+\begin{center}
+\facil = Fácil \qquad \medio = Intermedio \qquad \dificil = Difícil
+\end{center}
+
+\begin{enumerate}
+\item \facil Demuestre que cuando el cuerpo de un espacio vectorial son los números reales, $K=\R$:
+\begin{enumerate}
+\item Las componentes de la métrica en cualquier base son simétricas, $g_{ab}=g_{ba}$.
+\item Las componentes de la métrica inversa en cualquier base corresponden a las inversas por izquierda y por derecha en sentido matricial, $g^{ac}g_{cb}=g_{bc}g^{ca}=\delta^a_b$.
+\end{enumerate}
+
+\item \facil \emph{Sobre la Primera Confusión Fundamental del Cálculo}: Considere la variedad dada por el plano bidimensional $\R^2$. En este plano definimos los siguientes sistemas de coordenadas:
+\begin{itemize}
+\item Coordenadas cartesianas ordinarias $(x,y)$,
+\item Coordenadas polares $(r,\varphi)$,
+\item Coordenadas parabólicas $(\sigma,\tau)$.
+\end{itemize}
+Las transformaciones de coordenadas están dadas por
+\begin{align*}
+x &= r\cos\varphi, & x &= \sigma\tau,\\
+y &= r\sin\varphi, & y &= \tfrac12\left(\tau^2-\sigma^2\right),
+\end{align*}
+respectivamente.
+\begin{enumerate}
+\item ¿Cubren estos sistemas de coordenadas toda la variedad $\R^2$? Si no, ¿dónde hay problemas y qué otros abiertos habría que agregar para cubrir todo $\R^2$?
+\item Deduzca explícitamente las transformaciones inversas
+\begin{align*}
+r &= r(x,y), & \sigma &= \sigma(x,y),\\
+\varphi &= \varphi(x,y), & \tau &= \tau(x,y).
+\end{align*}
+¿Son válidas estas transformaciones inversas en todo el plano?
+\item Considere las siguientes funciones,
+\begin{align*}
+f_1 &= x^2+y^2,\\
+f_2 &= r^2,\\
+f_3 &= \tfrac14\left(\tau^2+\sigma^2\right)^2,
+\end{align*}
+donde $x,y,r,\varphi,\sigma$ y $\tau$ se refieren a las coordenadas antes mencionadas.
+\begin{itemize}
+\item ¿Son todas funciones $\R^2\to\R$ (o sea, funciones de dos variables), o algunas son solo funciones $\R\to\R$?
+\item ¿Son todas funciones distintas, o algunas son la misma función? Justifique su opinión.
+\end{itemize}
+\end{enumerate}
+
+\newpage
+
+\item \medio \emph{Sobre la Segunda Confusión Fundamental del Cálculo}: En la misma variedad $\R^2$, considere ahora las coordenadas
+\begin{align*}
+X &= x,\\
+Y &= y+x,
+\end{align*}
+donde $(x,y)$ son las coordenadas cartesianas tradicionales.
+\begin{itemize}
+\item Demuestre formalmente que, en términos de los vectores base, se tiene
+\[ \frac{\partial}{\partial X}\neq\frac{\partial}{\partial x}, \quad\text{pero}\quad \frac{\partial}{\partial Y}=\frac{\partial}{\partial y}. \]
+\item Conceptualmente, dibujando líneas coordenadas y sus campos vectoriales en $\R^2$, muestre qué está ocurriendo.
+\end{itemize}
+
+\item \facil Considere el espacio plano bidimensional $\R^2$ y las funciones $\Phi:\R^2\to\R$ y $\Psi:\R^2\to\R$, que en coordenadas cartesianas usuales están dadas por
+\begin{align*}
+\Phi(x,y) &= \sqrt{x^2+y^2},\\
+\Psi(x,y) &= \frac{1}{\sqrt{x^2+y^2}}.
+\end{align*}
+Dibuje las 1-formas $\dd\Phi\in\Omega^1(\R^2)$ y $\dd\Psi\in\Omega^1(\R^2)$.
+
+\item \dificil Considere coordenadas cartesianas ordinarias en $\R^2$ y la 1-forma $\alpha=x\,\dd y\in\Omega^1(\R^2)$. Dibújela.
+
+\item \facil Considere el espacio plano tridimensional $\R^3$ y la incrustación de una esfera $S^2$ en él,
+\[ X: S^2\to\R^3. \]
+Dadas las coordenadas esféricas usuales $(\theta,\varphi)$ de $S^2$ y las coordenadas cartesianas $(x,y,z)$ de $\R^3$, esta incrustación se describe como
+\begin{align*}
+x &= X(\theta,\varphi)=\sin\theta\cos\varphi,\\
+y &= Y(\theta,\varphi)=\sin\theta\sin\varphi,\\
+z &= Z(\theta,\varphi)=\cos\theta.
+\end{align*}
+\begin{enumerate}
+\item Considere la 1-forma $\dd z\in\Omega^1(\R^3)$. Dibújela.
+\item Calcule el \emph{pullback} $X^*\dd z\in\Omega^1(S^2)$ y dibújelo.
+\item Considere el campo vectorial $\frac{\partial}{\partial\varphi}\in\Gamma(TS^2)$. Dibújelo.
+\item Calcule el \emph{pushforward} $X_*\frac{\partial}{\partial\varphi}\in\Gamma(T\R^3)$ y dibújelo.
+\end{enumerate}
+\end{enumerate}

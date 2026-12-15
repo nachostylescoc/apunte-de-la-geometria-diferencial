@@ -1,0 +1,318 @@
+\subsection{Ejemplo}
+Consideremos un toro, y una base $\Theta$ y $\Psi$ de dos 1-formas que giran alrededor del toro. Si pusiéramos coordenadas de manera descuidada, las llamaríamos
+\begin{align}
+\Theta &= \dd\theta,\\
+\Psi &= \dd\phi,
+\end{align}
+con $\theta,\phi=0,\ldots,2\pi$. Las funciones $\theta,\phi$ serían buenas coordenadas en un cuadrado, pero ya sabemos que no son buenas coordenadas en un toro (fallan en ser uno a uno, o dejan un círculo sin coordenada, según si elegimos el intervalo cerrado o abierto en $2\pi$). Para poner buenas coordenadas necesitaríamos varios parches coordenados, pero más que discutir parches, concentrémonos en el hecho de que si ponemos un lazo $\gamma_\theta$ alrededor de la dirección $\theta$ y un lazo $\gamma_\phi$ alrededor de la dirección $\phi$\footnote{En rigor, deberíamos incluir los \emph{pullbacks} $\gamma_\theta^*$ y $\gamma_\phi^*$, pero no sobrecarguemos la notación.},
+\begin{align}
+\int_{\gamma_\theta}\Theta &= 2\pi,\\
+\int_{\gamma_\phi}\Psi &= 2\pi.
+\end{align}
+Vale la pena detenerse un poco en por qué es importante que $\theta$ y $\phi$ no estén definidas globalmente. Consideremos el lazo $\gamma_\theta$. Por supuesto, no tiene borde porque es un lazo cerrado, y por lo tanto, si tratáramos $\theta$ como una 0-forma globalmente definida sobre $\gamma_\theta$ (¡no lo es!), concluiríamos erróneamente, en virtud del teorema de Stokes, que
+\begin{equation}
+\int_{\gamma_\theta}\dd\theta=\int_{\partial\gamma_\theta}\theta=0,
+\end{equation}
+porque no hay borde. Por eso tenemos que ser tan cuidadosos; podemos escribir expresiones como $\Theta=\dd\theta$ y usar $\theta$ como una ``coordenada'' siempre que sepamos con precisión lo que estamos haciendo.
+
+Calculemos $H^0_{\mathrm{dR}}\left(T^2,\R\right)$, es decir, las 0-formas cerradas que no son la derivada exterior de una\ldots ¡$(-1)$-forma! Por supuesto, las $(-1)$-formas no existen, de modo que
+\begin{equation}
+H^0_{\mathrm{dR}}\left(T^2,\R\right)=\left\{\alpha^{(0)}\in\Omega^0(X)\ |\ \dd\alpha^{(0)}=0\right\}
+\end{equation}
+Como
+\begin{equation}
+\dd\alpha^{(0)}=\partial_\theta\alpha\,\dd\theta+\partial_\phi\alpha\,\dd\phi,
+\end{equation}
+y no hay regiones singulares en el toro, esto implica que
+\begin{align}
+\partial_\theta\alpha &= \partial_\phi\alpha=0,\\
+\alpha &= \text{cte.}
+\end{align}
+y $\alpha=$ constante. ¿Cuál constante? ¡Cualquiera! Por lo tanto, para cada posible constante $\alpha$ tenemos un elemento de $H^0$, y
+\begin{equation}
+H^0_{\mathrm{dR}}\left(T^2,\R\right)\simeq\R.
+\end{equation}
+Vayamos ahora por $H^1_{\mathrm{dR}}\left(T^2\right)$. Significa que estamos tratando con 1-formas cerradas que no son la derivada exterior de 0-formas,
+\begin{equation}
+H^1_{\mathrm{dR}}(X,\R)=\frac{\left\{\alpha^{(1)}\in\Omega^1(X)\ |\ \dd\alpha^{(1)}=0\right\}}{\left\{\alpha^{(1)}\in\Omega^1(X)\ |\ \alpha^{(1)}=\dd\beta^{(0)}\right\}}.
+\end{equation}
+Consideremos una 1-forma arbitraria
+\begin{equation}
+\alpha^{(1)}=\alpha_\theta\dd\theta+\alpha_\phi\dd\phi,
+\end{equation}
+y su derivada exterior
+\begin{align}
+\dd\alpha^{(1)} &= \dd\alpha_\theta\wedge\dd\theta+\dd\alpha_\phi\wedge\dd\phi,\\
+&= \partial_\phi\alpha_\theta\,\dd\phi\wedge\dd\theta+\partial_\theta\alpha_\phi\,\dd\theta\wedge\dd\phi,\\
+&= \left(\partial_\theta\alpha_\phi-\partial_\phi\alpha_\theta\right)\dd\theta\wedge\dd\phi,
+\end{align}
+y por lo tanto,
+\begin{equation}
+\dd\alpha^{(1)}=0\iff\partial_\theta\alpha_\phi-\partial_\phi\alpha_\theta=0
+\end{equation}
+Consideremos ahora cómo se ven las 1-formas exactas
+\begin{align}
+\alpha^{(1)} &= \dd\beta^{(0)},\\
+&= \partial_\theta\beta\,\dd\theta+\partial_\phi\beta\,\dd\phi.
+\end{align}
+Aquí es trivial que para las 1-formas exactas tenemos
+\begin{align}
+\alpha_\theta &= \partial_\theta\beta\\
+\alpha_\phi &= \partial_\phi\beta
+\end{align}
+y que $\dd^2=0$ se reduce a $\partial_\theta\partial_\phi=\partial_\phi\partial_\theta$, pero la pregunta es cómo podríamos separar las formas exactas de las que son cerradas pero no exactas. La clave es crear una versión recargada del argumento del comienzo, donde usamos que los lazos no tienen borde. Consideremos un lazo arbitrario $\gamma$ sobre el toro. Entonces, para cualquier forma exacta $\alpha^{(1)}=\dd\beta^{(0)}$ tenemos que
+\begin{equation}
+\int_\gamma\alpha^{(1)}=\int_\gamma\dd\beta^{(0)}=\int_{\partial\gamma}\beta^{(0)}=0.
+\end{equation}
+Por lo tanto, para explorar $H^1_{\mathrm{dR}}$ tenemos que buscar todas las 1-formas $\alpha^{(1)}$ tales que $\int_\gamma\alpha^{(1)}\neq0$. ¿Qué 1-formas cerradas tienen una integral no nula sobre lazos? Bueno, las 1-formas con las que comenzamos la discusión, por supuesto, $\Theta=\dd\theta$ y $\Psi=\dd\phi$,
+\begin{align}
+\int_{\gamma_\theta}\Theta &= 2\pi,\\
+\int_{\gamma_\phi}\Psi &= 2\pi.
+\end{align}
+Son la base de $H^1_{\mathrm{dR}}$ como espacio vectorial y, de hecho, todo $\alpha^{(1)}\in H^1_{\mathrm{dR}}\left(T^2,\R\right)$ puede escribirse como
+\begin{equation}
+\alpha^{(1)}=\frac x{2\pi}\dd\theta+\frac y{2\pi}\dd\phi,
+\end{equation}
+donde $x$ e $y$ son constantes, y elegimos la normalización de modo que
+\begin{align}
+\int_{\gamma_\theta}\alpha^{(1)} &= x,\\
+\int_{\gamma_\phi}\alpha^{(1)} &= y.
+\end{align}
+Como $\alpha_\theta=\frac x{2\pi}$ y $\alpha_\phi=\frac y{2\pi}$ son constantes, la condición de forma cerrada se satisface automáticamente,
+\begin{equation}
+\partial_\theta\alpha_\phi-\partial_\phi\alpha_\theta=0,
+\end{equation}
+pero es imposible satisfacer globalmente la condición de forma exacta,
+\begin{align}
+\alpha_\theta=\frac x{2\pi} &= \partial_\theta\beta,\\
+\alpha_\phi=\frac y{2\pi} &= \partial_\phi\beta,
+\end{align}
+que es exactamente lo que necesitamos. ¿Cómo podemos organizar los elementos de $H^1_{\mathrm{dR}}\left(T^2,\R\right)$? Bueno, obviamente hay un $\alpha^{(1)}\in H^1\left(T^2\right)$ distinto para cada par $(x,y)\in\R^2$, de modo que concluimos que
+\begin{equation}
+H^1_{\mathrm{dR}}\left(T^2,\R\right)\simeq\R^2.
+\end{equation}
+Finalmente, busquemos $H^2_{\mathrm{dR}}\left(T^2,\R\right)$. Consideremos entonces todas las 2-formas sobre $T^2$ que son cerradas pero no exactas. Antes que nada, observemos que el toro $T^2$ es bidimensional, de modo que toda 2-forma $\alpha^{(2)}$ sobre $T^2$ es cerrada (¡no hay 3-formas en una variedad bidimensional!),
+\begin{equation}
+\dd\alpha^{(2)}=0.
+\end{equation}
+Esa es la parte fácil. Ahora, el problema es cómo identificamos cuáles de estas 2-formas son exactas, $\alpha^{(2)}=\dd\beta^{(1)}$, para poder descartarlas. Para $H^1_{\mathrm{dR}}\left(T^2,\R\right)$, la clave era observar que los 1-lazos no tienen borde. Para $H^2_{\mathrm{dR}}\left(T^2,\R\right)$ la clave es observar que ¡los toros tampoco, $\partial T^2=\emptyset$! Parece trivial, pero implica que para las 2-formas exactas $\alpha^{(2)}=\dd\beta^{(1)}$ tenemos
+\begin{equation}
+\int_{T^2}\alpha^{(2)}=\int_{T^2}\dd\beta^{(1)}=\int_{\partial T^2}\beta^{(1)}=0.
+\end{equation}
+Por lo tanto, necesitamos explorar el espacio de 2-formas $\alpha^{(2)}$ tales que
+\begin{equation}
+\int_{T^2}\alpha^{(2)}\neq0.
+\end{equation}
+¿Qué 2-forma hace eso? Bueno, la elección obvia es $\dd\theta\wedge\dd\phi$,
+\begin{equation}
+\int_{T^2}\dd\theta\wedge\dd\phi=(2\pi)^2.
+\end{equation}
+Podemos usar esto como base para los elementos de $H^2_{\mathrm{dR}}\left(T^2,\R\right)$ y escribirlos como
+\begin{equation}
+\alpha^{(2)}=\frac z{(2\pi)^2}\dd\theta\wedge\dd\phi,
+\end{equation}
+con $z$ una constante real. Como hay un elemento de $H^2_{\mathrm{dR}}\left(T^2,\R\right)$ para cada $z\in\R$, tenemos
+\begin{equation}
+H^2\left(T^2,\R\right)\simeq\R.
+\end{equation}
+Ahora corresponden algunos comentarios. Primero, observemos que el resultado final $H^2_{\mathrm{dR}}\left(T^2,\R\right)\simeq\R$ sería válido para cualquier 2-variedad compacta, conexa y orientable\footnote{Estas tres condiciones implican que podemos usar el teorema de Stokes y que la variedad tiene una sola pieza conexa por caminos.}, con base alguna 2-forma de volumen sobre la variedad.
+
+Un segundo punto digno de observar es que aquí encontramos un hermoso ejemplo del teorema de Künneth. Este teorema dice que para una variedad suave de la forma $M\times N$, el $k$-ésimo número de Betti satisface la relación
+\begin{equation}
+\beta_k(M\times N)=\sum_{p+q=k}\beta_p(M)\beta_q(N).
+\end{equation}
+En nuestro caso, ocurre que $T^2=S^1\times S^1$, y los números de Betti del círculo son $\beta_0\left(S^1\right)=1$ y $\beta_1\left(S^1\right)=1$. Por lo tanto, podemos comprobar que
+\begin{align}
+\beta_0\left(T^2\right) &= \beta_0\left(S^1\right)\beta_0\left(S^1\right)=1,\\
+\beta_1\left(T^2\right) &= \beta_0\left(S^1\right)\beta_1\left(S^1\right)+\beta_1\left(S^1\right)\beta_0\left(S^1\right)=2,\\
+\beta_2\left(T^2\right) &= \beta_1\left(S^1\right)\beta_1\left(S^1\right)=1.
+\end{align}
+Tercero, y más importante, observemos un patrón. Recordemos que para el toro encontramos
+\begin{align}
+H^0_{\mathrm{dR}}\left(T^2,\R\right) &\simeq\R,\\
+H^1_{\mathrm{dR}}\left(T^2,\R\right) &\simeq\R^2,\\
+H^2_{\mathrm{dR}}\left(T^2,\R\right) &\simeq\R,
+\end{align}
+y sobre el mismo toro encontramos
+\begin{align}
+H_0\left(T^2,\mathbb{Z}\right) &\simeq\mathbb{Z},\\
+H_1\left(T^2,\mathbb{Z}\right) &\simeq\mathbb{Z}^2,\\
+H_2\left(T^2,\mathbb{Z}\right) &\simeq\mathbb{Z}.
+\end{align}
+La coincidencia es notable, a pesar de que en un caso usamos formas diferenciales sobre una variedad suave y en el otro usamos complejos simpliciales y $k$-cadenas. Exploremos esta notable característica.
+
+\subsection{El teorema de de Rham}
+La pregunta obvia es si hay alguna relación entre la definición anterior de $k$-agujeros y homologías en términos de símplices y $k$-cadenas, y esta que presentamos ahora en términos de formas diferenciales.
+
+¡Por supuesto, la respuesta es sí!
+
+Recordemos que los $C_k$ son espacios vectoriales, con sus elementos $c_k$ siendo $k$-cadenas: combinaciones lineales de $k$-símplices incrustados $\sigma:\Delta^k\to X$. Como es un espacio vectorial, debe tener un espacio dual de covectores $C^k$ cuyos elementos son una $k$-cocadena $c^{(k)}$, de modo que se pueda hacer un producto interno entre ambos $\langle c^{(k)}|c_k\rangle$ y obtener un número.
+
+Como en el espacio de cadenas tenemos el operador borde, $\partial:C_k\to C_{k-1}$, es natural pensar en un operador coborde
+\begin{equation}
+\bar\partial:C^k\to C^{k+1}
+\end{equation}
+que satisfaga una relación isomorfa
+\begin{equation}
+\left\langle c^{(k-1)}|\partial c_k\right\rangle=\left\langle\bar\partial c^{(k-1)}|c_k\right\rangle.
+\end{equation}
+Todo esto podría parecer ilusión: ¿cómo crear tal espacio dual y tales operadores? En realidad, ya los conocemos: ¡el espacio de $k$-cocadenas es el espacio de $k$-formas! Hasta ahora hemos pensado las $k$-formas como campos de covectores antisimétricos $\alpha^{(k)}(x)$ sobre una variedad. Pero podemos considerar el espacio vectorial de $k$-formas globalmente definidas sobre una variedad. Por ejemplo, dadas $\alpha^{(k)},\beta^{(k)}\in\Omega^k\left(X^{(d)}\right)$ podemos trabajar con ellas como vectores globales sobre $X$, con elementos como\footnote{Esta es una manera común de trabajar con campos sobre variedades: ya hemos usado este tipo de espacios vectoriales donde cada elemento era un campo globalmente definido al definir los generadores del álgebra de Lie, y en relatividad general tratamos los vectores de Killing de la misma manera.}
+\begin{equation}
+\gamma^{(k)}=3\alpha^{(k)}+2\beta^{(k)}.
+\end{equation}
+Dado un $k$-símplice incrustado $\sigma(\Delta^k)$ y $\alpha^{(k)}\in\Omega^k$, el producto interno es la integral sobre el símplice incrustado\footnote{Como el símplice está incrustado, en rigor deberíamos considerar el \emph{pullback} de la $k$-forma para realizar esta integral, pero incluirlo volvería engorrosa la notación. Será implícito en la discusión siguiente.},
+\begin{equation}
+\left\langle\alpha^{(k)}|\sigma(\Delta^k)\right\rangle=\int_{\sigma(\Delta^k)}\alpha^{(k)}.
+\end{equation}
+¿Y el operador coborde $\bar\partial$? ¡Asombrosamente, corresponde a la derivada exterior $\dd:\Omega^k\to\Omega^{k+1}$! De hecho, observemos que para $c^{(k-1)}=\alpha^{(k-1)}\in\Omega^{k-1}$, $\bar\partial=\dd$ y $c_k=\sigma(\Delta^k)$ la ecuación de relación anterior se convierte en
+\begin{equation}
+\int_{\partial\sigma(\Delta^k)}\alpha^{(k-1)}=\int_{\sigma(\Delta^k)}\dd\alpha^{(k-1)},
+\end{equation}
+que es simplemente el teorema de Stokes. Visto de esta manera, obtenemos una maravillosa intuición: la derivada exterior es la dual de un borde en todo sentido. Al igual que $\partial$, también es un operador lineal en el sentido que estamos estudiando, es decir, cuando
+\begin{equation}
+\gamma^{(k)}=3\alpha^{(k)}+2\beta^{(k)}
+\end{equation}
+entonces
+\begin{equation}
+\dd\gamma^{(k)}=3\dd\alpha^{(k)}+2\dd\beta^{(k)},
+\end{equation}
+y
+\begin{align}
+0\xleftarrow{\ \partial\ }C_0(X)\xleftarrow{\ \partial\ }C_1(X)\xleftarrow{\ \partial\ }C_2(X)\xleftarrow{\ \partial\ }\cdots\xleftarrow{\ \partial\ }C_d(X),\\
+\Omega^0(X)\xrightarrow{\ \dd\ }\Omega^1(X)\xrightarrow{\ \dd\ }\Omega^2(X)\xrightarrow{\ \dd\ }\cdots\xrightarrow{\ \dd\ }\Omega^d(X)\xrightarrow{\ \dd\ }0.
+\end{align}
+De la misma manera, los hechos $\partial^2=0$ y $\dd^2=0$ son duales. Si uno de ellos no fuera cierto, la ecuación de Stokes anterior no sería autoconsistente. Esta dualidad es tan importante que tiene nombre: el conjunto de mapeos de la primera fila se llama el \textbf{complejo de cadenas} de $X$, y el conjunto de mapeos de la segunda fila se llama el \textbf{complejo de cocadenas} de $X$.
+
+¿Y qué hay de la clase de homología $H_k(X)$? ¿Qué significa? Se relaciona con la clase de cohomología $H^k(X)$ a través del teorema de de Rham, que dice que ambas son duales
+\begin{equation}\label{eq:derham}
+H_k(X,\mathbb{Z})\longleftrightarrow H^k_{\mathrm{dR}}(X,\R),
+\end{equation}
+¡y por lo tanto, ambas son maneras equivalentes de contar agujeros!
+
+En particular, el teorema de de Rham establece que dado un grupo de $k$-homología con la estructura
+\begin{equation}
+H_k(X,\mathbb{Z})\simeq\mathbb{Z}^{\beta_k}\oplus\bigoplus\mathbb{Z}_{m_k},
+\end{equation}
+entonces la $k$-cohomología de de Rham corresponderá a
+\begin{equation}
+H^k_{\mathrm{dR}}(X,\R)\simeq\R^{\beta_k},
+\end{equation}
+con los mismos números de Betti. Sin embargo, observemos que la pieza de ``torsión homológica'' se pierde.
+
+No presentaremos una demostración rigurosa de este extraordinario resultado, pero desarrollemos una imagen intuitiva de cómo funciona. Consideremos de nuevo nuestro toro, y una 1-forma cerrada $\alpha$ que da vueltas alrededor de él,
+\figura[0.45]{c7_p154_1}
+Ya discutimos un poco por qué $\alpha$ no es exacta: es localmente exacta en parches abiertos sobre el toro. Podemos escribirla como $\alpha=\dd\phi$ en un parche, y como $\alpha=\dd\phi'$ en algún otro parche, y $\alpha$ tiene una clara dirección de ``avance''. Pero no es posible encontrar una única función univaluada $\phi$ tal que pueda crecer constantemente alrededor del toro: en algún punto habrá una franja con el valor $\phi=0$ y $\phi=2\pi$ simultáneamente. Observe que esto se debe únicamente a la topología de la situación: si fuera un cuadrado en lugar de un toro (y recordemos que un toro es solo un cuadrado con identificaciones), no habría problema en crear una 1-forma globalmente exacta $\alpha=\dd\phi$.
+\figura[0.45]{c7_p154_2}
+Es exactamente como en el dibujo paradójico \emph{Ascendiendo y descendiendo} del comienzo de este capítulo. Los monjes son como la 1-forma $\alpha$; y no hay paradoja en que giren alrededor del agujero central, pero no hay escaleras que puedan ascender (o descender) y llegar al mismo punto original después de una vuelta. Observe que si no hubiera un agujero en el medio, la 1-forma $\alpha$ sería imposible de definir porque las 1-superficies se encontrarían en algún punto del medio: funciona solo porque hay un lazo que no es el borde de nada. Una buena imagen mental es que la homología y la cohomología son duales porque las $k$-formas cohomológicas y las $k$-cadenas homológicas son geométricamente duales: las $k$-formas cohomológicas son análogas a ``superficies equipotenciales'' alrededor de agujeros, y las $k$-cadenas son análogas a las correspondientes ``líneas integrales'' alrededor de agujeros. La pieza de ``torsión homológica'' que nos informa sobre agujeros que se trivializan después de dar $m$ vueltas a su alrededor se pierde: las formas tienen un sentido de avance, pero no son capaces de dar un número finito de vueltas alrededor de un agujero: simplemente siguen y giran y giran alrededor de los agujeros, sin principio ni fin (un poco al estilo del \emph{Libro de arena} borgiano) y desenredarán cualquier agujero retorcido sin siquiera darse cuenta.
+
+Veamos ahora cómo la delta de Dirac formaliza un poco estas ideas, proveyendo un hermoso puente entre la homología y la cohomología.
+
+\section{Corrientes de de Rham, o las deltas de Dirac como formas}
+Un físico no le teme a la delta de Dirac. La usa para ubicar una carga puntual, una masa, una corriente en un alambre, y rara vez se detiene a preguntar qué tipo de objeto es. Es una cosa que no vale nada en ningún punto y vale todo en el momento en que se integra: ``vive'' cómodamente solo bajo el signo integral, exactamente como las formas diferenciales. De hecho, como veremos aquí, la delta de Dirac es una forma diferencial, o el dual de un objeto que los matemáticos llaman una corriente de de Rham\footnote{Georges de Rham introdujo las corrientes hacia la década de 1940, como la extensión natural a variedades de las distribuciones que Laurent Schwartz acababa de poner de moda en el análisis. La palabra ``corriente'' es del propio de Rham, y no es casualidad que suene a física: la idea nace de pensar una subvariedad como algo a través de lo cual se integra un flujo. Cuando se escribe la densidad de corriente de Maxwell $*J$, se está escribiendo, sin saberlo, una corriente en el sentido de de Rham.}.
+
+\subsection{La delta de Dirac como forma}
+Consideremos, como en los capítulos anteriores, la incrustación de una subvariedad $p$-dimensional,
+\begin{equation}
+X:\Sigma^{(p)}\longrightarrow M^{(d)}.
+\end{equation}
+Definiremos la corriente asociada $\tau_\Sigma^{(d-p)}\in\Omega^{d-p}\left(M^{(d)}\right)$ a esta incrustación como la $(d-p)$-forma con soporte solo sobre $\Sigma^{(p)}$ que satisface
+\begin{equation}\label{eq:corriente}
+\int_{M^{(d)}}\alpha^{(p)}\wedge\tau_\Sigma^{(d-p)}=\int_{\Sigma^{(p)}}X^*\alpha^{(p)},
+\end{equation}
+con $X^*$ el \emph{pullback} $X^*:\Omega^p\left(M^{(d)}\right)\to\Omega^p\left(\Sigma^{(p)}\right)$. Lo que un físico llamaría la ``delta de Dirac'' en este contexto es la $p$-forma $\delta_\Sigma^{(p)}$ asociada a esta incrustación dada por
+\begin{equation}\label{eq:delta}
+\tau_\Sigma^{(d-p)}=*\delta_\Sigma^{(p)},
+\end{equation}
+así que
+\begin{equation}
+\int_{M^{(d)}}\alpha^{(p)}\wedge*\delta_\Sigma^{(p)}=\int_{M^{(d)}}\delta_\Sigma^{(p)}\wedge*\alpha^{(p)}=\int_{\Sigma^{(p)}}X^*\alpha^{(p)}.
+\end{equation}
+Por supuesto, como la delta y la corriente están relacionadas a través del dual de Hodge, llevan la misma información. Ambas son funcionales ($\tau_\Sigma^{(d-p)}=\tau_\Sigma^{(d-p)}[X]$ y $\delta_\Sigma^{(p)}=\delta_\Sigma^{(p)}[X]$, es decir, funciones de funciones), pero la corriente se adapta mejor a la manipulación matemática abstracta: no requiere que exista una métrica ni un vielbein. Sin embargo, no es muy intuitiva: es una $(d-p)$-forma con componentes ``ortogonales'' a la subvariedad incrustada $X\left(\Sigma^{(p)}\right)$. La delta de Dirac requiere una métrica (o vielbein) sobre $M^{(d)}$ para definir el dual de Hodge, pero es más intuitiva desde la perspectiva de un físico: es una $p$-forma asociada a la subvariedad incrustada $p$-dimensional $X\left(\Sigma^{(p)}\right)$, y sus componentes son puramente paralelas a ella.
+
+\subsection{Derivando corrientes}
+Consideremos la variedad $\Sigma^{(p)}$ y su incrustación en $M^{(d)}$,
+\begin{equation}
+X:\Sigma^{(p)}\to M^{(d)},
+\end{equation}
+junto con su correspondiente $(d-p)$-forma corriente $\tau[X]$. De la misma manera, tenemos la incrustación de la frontera de $M^{(d)}$,
+\begin{equation}
+B:\partial M^{(d)}\to M^{(d)},
+\end{equation}
+y la incrustación de la frontera de $\Sigma^{(p)}$,
+\begin{equation}
+\bar B:\partial\Sigma^{(p)}\to\Sigma^{(p)}.
+\end{equation}
+Exigiremos una condición importante: la subvariedad incrustada no debe tocar la frontera de $M^{(d)}$,
+\begin{equation}
+X\left(\Sigma^{(p)}\right)\cap B\left(\partial M^{(d)}\right)=\emptyset,
+\end{equation}
+y por lo tanto $B^*\tau_\Sigma^{(d-p)}=0$ (la corriente $\tau[X]$ no tiene soporte en la frontera de $M^{(d)}$).
+
+Entonces, usando integración por partes tenemos que la derivada de la corriente se comporta como
+\begin{align}
+\int_{M^{(d)}}\alpha^{(p-1)}\wedge\dd\tau_\Sigma^{(d-p)} &= (-1)^{p-1}\left(\int_{M^{(d)}}\dd\left(\alpha^{(p-1)}\wedge\tau_\Sigma^{(d-p)}\right)-\int_{M^{(d)}}\dd\alpha^{(p-1)}\wedge\tau_\Sigma^{(d-p)}\right)\\
+&= (-1)^{p-1}\left(\int_{\partial M^{(d)}}B^*\left(\alpha^{(p-1)}\wedge\tau_\Sigma^{(d-p)}\right)-\int_{\Sigma^{(p)}}X^*\dd\alpha^{(p-1)}\right),\\
+&= (-1)^{p-1}\left(\int_{\partial M^{(d)}}B^*\alpha^{(p-1)}\wedge B^*\tau_\Sigma^{(d-p)}-\int_{\Sigma^{(p)}}\dd_\Sigma X^*\alpha^{(p-1)}\right).
+\end{align}
+Como la corriente no toca la frontera, $B^*\tau_\Sigma^{(d-p)}=0$ y en virtud del teorema de Cartan--Stokes
+\begin{align}
+\int_{M^{(d)}}\alpha^{(p-1)}\wedge\dd\tau_\Sigma^{(d-p)} &= (-1)^p\int_{\partial\Sigma^{(p)}}\bar B^*X^*\alpha^{(p-1)},\\
+&= (-1)^p\int_{\partial\Sigma^{(p)}}\left(X\circ\bar B\right)^*\alpha^{(p-1)},\\
+&= (-1)^p\int_{\partial\Sigma^{(p)}}\alpha^{(p-1)}\wedge\tau_{\partial\Sigma}^{(d-(p-1))}\left[X\circ\bar B\right],
+\end{align}
+donde $\tau_{\partial\Sigma}^{(d-(p-1))}=\tau_{\partial\Sigma}^{(d-p+1)}\left[X\circ\bar B\right]$ es el funcional asociado a la incrustación de la frontera de $\Sigma^{(p)}$ en $M^{(d)}$. Así, tenemos el notable resultado
+\begin{equation}\label{eq:dtau}
+\dd\tau_\Sigma^{(d-p)}=(-1)^p\tau_{\partial\Sigma}^{(d-p+1)},
+\end{equation}
+condensando en un solo objeto la dualidad entre homología y cohomología y entre $\dd$ y $\partial$. La corriente es al mismo tiempo una $(d-p)$-forma y una representación de una variedad $p$-dimensional incrustada $\Sigma^{(p)}$, y tomar su derivada exterior $\dd$ es realmente equivalente a tomar el borde. Más aún, una $\Sigma^{(p)}$ sin frontera (es decir, un $p$-ciclo, $\partial\Sigma^{(p)}=\emptyset$) es equivalente a la forma cerrada $\dd\tau_\Sigma^{(d-p)}=0$, y la corriente de un borde $\partial\Sigma^{(p)}$ es una forma exacta: todo encaja maravillosamente. Después de un poco de álgebra es posible escribir la misma relación en términos de la delta de Dirac como
+\begin{equation}\label{eq:dagger-delta}
+\dd^\dagger\delta_\Sigma^{(p)}=\delta_{\partial\Sigma}^{(p-1)},
+\end{equation}
+mostrando explícitamente que el conteo de agujeros con deltas es lo mismo que el conteo con formas: una subvariedad cerrada define una clase de cohomología, la clase del agujero que rodea, y el cálculo con formas diferenciales que aprendimos antes no es más que la otra cara de este conteo geométrico. Por ejemplo, observe que dos deltas representan el mismo agujero cuando difieren en un borde, $\delta_\Sigma^{(p)}-\delta_{\Sigma'}^{(p)}=\dd^\dagger\delta_\Theta^{(p+1)}$. Y por supuesto, $\partial^2=\emptyset$ es dual de $\left(\dd^\dagger\right)^2=0$.
+
+Quiero subrayar una cosa, porque la necesitaremos en el próximo capítulo y porque es el patrón que se repite a lo largo del libro. La cohomología del lado derecho de la ec.~\eqref{eq:derham} no sabe nada sobre la métrica. El complejo $\left(\Omega^\bullet,\dd\right)$ está definido sin estrella, sin $\dd^\dagger$, sin signatura. Toda la métrica que pusimos, la estrella de la definición~\eqref{eq:delta}, el $\eta_-$ de la coderivada, es andamiaje: indispensable para construir la delta de un físico, invisible en el agujero que cuenta.
+
+Corresponden algunos comentarios. Uno práctico para un físico es observar que este punto de vista engloba en un solo marco el escalón de Heaviside y la delta de Dirac; basta considerar $p=d$, es decir, incrustar una subvariedad $d$-dimensional dentro de $M^{(d)}$. En ese caso, la corriente es simplemente la 0-forma que para cualquier punto de $M^{(d)}$ toma los valores
+\begin{equation}
+\tau_\Sigma^{(0)}(x)=\begin{cases}1 & \text{cuando }x\in X\left(\Sigma^{(d)}\right),\\ 0 & \text{cuando }x\notin X\left(\Sigma^{(d)}\right),\end{cases}
+\end{equation}
+y $\delta_\Sigma^{(d)}=(-1)^{\eta_-}\tau_\Sigma^{(0)}v^{(d)}$, y la corriente/delta del borde está inmediatamente disponible mediante $\dd/\dd^\dagger$.
+
+Un punto clave era que la subvariedad no tocara la frontera; si eso no es cierto, la dualidad se rompe. Observemos que en rigor la frontera también es una subvariedad incrustada, y por lo tanto podríamos en principio asociarle también una corriente o una delta de Dirac. El problema con esto es que en general el producto de corrientes $\tau_\Sigma\wedge\tau_\Xi$ es extremadamente complejo. Solo a veces corresponde a la corriente de intersección $\tau_{\Sigma\cap\Xi}$, y para que eso ocurra tienen que satisfacer las llamadas ``condiciones de Hörmander''. En particular, es importante que las incrustaciones de $\Sigma$ y $\Xi$ se corten transversalmente. Si se tocan tangencialmente, el producto está mal definido. Es la versión geométrica general del hecho de que $\delta(x,y)=\delta(x)\delta(y)$ es una delta de Dirac bien definida en $\R^2$, pero $\delta^2(x)$ es una divergencia mal definida en $\R$.
+
+Para tomar la coderivada $\dd^\dagger=-(-1)^{d(p+1)+\eta_-}*\dd*$, necesitaremos considerar el siguiente par de identidades
+\begin{align}
+\dd^\dagger* &= (-1)^{p+1-\eta_-}*\dd,\\
+*\dd &= (-1)^p\dd^\dagger*.
+\end{align}
+Así, tenemos
+\begin{align}
+\int_{M^{(d)}}\alpha^{(p+1)}\wedge\dd^\dagger\tau_\Sigma^{(d-p)} &= \int_{M^{(d)}}\alpha^{(p+1)}\wedge\dd^\dagger*\delta_\Sigma^{(p)},\\
+&= (-1)^{p+1-\eta_-}\int_{M^{(d)}}\alpha^{(p+1)}\wedge*\dd\delta_\Sigma^{(p)},\\
+&= (-1)^{p+1-\eta_-}\int_{M^{(d)}}\dd\delta_\Sigma^{(p)}\wedge*\alpha^{(p+1)}.
+\end{align}
+Integrando por partes, tenemos
+\begin{align}
+\dd\left(\delta_\Sigma^{(p)}\wedge*\alpha^{(p+1)}\right) &= \dd\delta_\Sigma^{(p)}\wedge*\alpha^{(p+1)}+(-1)^p\delta_\Sigma^{(p)}\wedge\dd*\alpha^{(p+1)},\\
+&= \dd\delta_\Sigma^{(p)}\wedge*\alpha^{(p+1)}+(-1)^{p+1}(-1)^p\delta_\Sigma^{(p)}\wedge*\dd^\dagger\alpha^{(p+1)},\\
+&= \dd\delta_\Sigma^{(p)}\wedge*\alpha^{(p+1)}-\dd^\dagger\alpha^{(p+1)}\wedge*\delta_\Sigma^{(p)},\\
+&= \dd\delta_\Sigma^{(p)}\wedge*\alpha^{(p+1)}-\dd^\dagger\alpha^{(p+1)}\wedge\tau_\Sigma^{(d-p)},
+\end{align}
+así que
+\begin{align}
+\int_{M^{(d)}}\alpha^{(p+1)}\wedge\dd^\dagger\tau_\Sigma^{(d-p)} &= (-1)^{p+1-\eta_-}\left[\int_{M^{(d)}}\dd\left(\delta_\Sigma^{(p)}\wedge*\alpha^{(p+1)}\right)+\int_{M^{(d)}}\dd^\dagger\alpha^{(p+1)}\wedge\tau_\Sigma^{(d-p)}\right],\\
+&= (-1)^{p+1-\eta_-}\int_{\partial M^{(d)}}B^*\delta_\Sigma^{(p)}\wedge B^**\alpha^{(p+1)}+(-1)^{p+1-\eta_-}\int_{M^{(d)}}\dd^\dagger\alpha^{(p+1)}\wedge\tau_\Sigma^{(d-p)}.
+\end{align}
+Como $B^*\delta_\Sigma^{(p)}=0$,
+\begin{equation}
+\int_{M^{(d)}}\alpha^{(p+1)}\wedge\dd^\dagger\tau_\Sigma^{(d-p)}=(-1)^{p+1-\eta_-}\int_{M^{(d)}}\dd^\dagger\alpha^{(p+1)}\wedge\tau_\Sigma^{(d-p)}.
+\end{equation}
+En términos de la delta de Dirac,
+\begin{equation}
+\int_{M^{(d)}}\alpha^{(p+1)}\wedge*\dd\delta_\Sigma^{(p)}=\int_{M^{(d)}}\dd^\dagger\alpha^{(p+1)}\wedge*\delta_\Sigma^{(p)},
+\end{equation}
+de modo que
+\begin{equation}
+\dd\delta_\Sigma^{(p)}\wedge*=\delta_\Sigma^{(p)}\wedge*\dd^\dagger.
+\end{equation}
+Estas relaciones serán útiles en la próxima sección para crear una pieza notable de matemática: el teorema de Hodge. El punto es que tenemos clases de cohomología de formas. Entre todas las formas de cada clase, ¿cuál sería la más hermosa?

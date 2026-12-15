@@ -1,0 +1,246 @@
+Esta conjetura es cierta, y hay dos maneras de demostrarla. La primera es integrar por partes de manera muy cuidadosa y paciente. La segunda es tomar en serio esta analogía con los símplices y estudiar una técnica llamada ``homotopía extendida de Cartan''. Cualquiera sea el camino que se tome, es posible verificar que en efecto
+\begin{equation}
+Q^{(2n-2)}\left(A,\tilde A,\bar A\right)=k_nn(n-1)\int_0^1\dd\tau\int_0^\tau\dd\sigma\left\langle\left(A-\tilde A\right)\wedge\left(\tilde A-\bar A\right)\wedge F_{\sigma\tau}^{\wedge n-2}\right\rangle,
+\end{equation}
+con $F_{\sigma\tau}$ la curvatura de la conexión
+\begin{equation}
+A_{\sigma\tau}=\bar A+\tau\left(\tilde A-\bar A\right)+\sigma\left(A-\tilde A\right).
+\end{equation}
+De nuevo, $Q^{(2n-2)}$ corresponde a una integral sobre el espacio del 2-símplice,
+\begin{equation}
+Q^{(2n-2)}(A_2,A_1,A_0)=k_nn(n-1)\int_{\Delta^2}\left\langle(\dd\tau A_\tau)^{\wedge2}\wedge F_\tau^{\wedge n-2}\right\rangle,
+\end{equation}
+donde
+\begin{equation}
+\Delta^2=\left\{\left(\tau^0,\tau^1,\tau^2\right)\in\R^3\ \Big|\ \tau^0,\tau^1,\tau^2\ge0,\ \tau^0+\tau^1+\tau^2=1\right\},
+\end{equation}
+$F_\tau$ es la curvatura de la conexión valuada en el 2-símplice $A_\tau=\tau^0A_0+\tau^1A_1+\tau^2A_2$, y $\dd\tau A_\tau=\dd\tau^0\otimes A_0+\dd\tau^1\otimes A_1+\dd\tau^2\otimes A_2$.
+
+Estas relaciones tienen muchas consecuencias interesantes. La primera es que, como $T^{(2n-1)}\left(A,\bar A\right)=-T^{(2n-1)}\left(\bar A,A\right)$, la ec.~\eqref{eq:Q-conj} puede escribirse como
+\begin{equation}
+T^{(2n-1)}\left(A,\bar A\right)=T^{(2n-1)}\left(A,\tilde A\right)-T^{(2n-1)}\left(\bar A,\tilde A\right)+\dd Q^{(2n-2)}\left(A,\tilde A,\bar A\right).
+\end{equation}
+Notemos que el lado izquierdo no depende de la conexión intermedia $\tilde A$. Podemos cambiar $\tilde A$ en el lado derecho de cualquier manera que queramos, y el lado izquierdo permanece intacto. Incluso podemos hacer algo audaz: elegir $\tilde A=0$ y escribir
+\begin{equation}
+T^{(2n-1)}\left(A,\bar A\right)=T^{(2n-1)}(A,0)-T^{(2n-1)}\left(\bar A,0\right)+\dd Q^{(2n-2)}\left(A,0,\bar A\right).
+\end{equation}
+Algebraicamente el lado izquierdo permanece intacto en este caso, y además es invariante bajo transformaciones de gauge simultáneas de $A$ y $\bar A$. Por supuesto, el lado derecho comparte estas propiedades como un todo, pero los términos individuales se comportan de una manera más compleja. En general, es inconsistente con la topología anular una conexión sobre toda la variedad: podemos elegir $\tilde A=0$ localmente, solo en algunos abiertos, pero no globalmente. Esto significa que en general $T^{(2n-1)}(A,0)$ está bien definido solo localmente y no globalmente, y en general puede no ser invariante de gauge. Para visualizar la situación, la diferencia $\Theta=A-\bar A$ está bien definida globalmente, es decir, es un tensor valuado en el álgebra decente sobre toda la variedad, que se transforma en la representación adjunta bajo transformaciones de gauge. Ahora bien, podemos imponer algebraicamente $\bar A=0$ y obtener $\Theta=A$, pero el precio es que ahora $\Theta$ ya no es un tensor valuado en el álgebra decente sobre toda la variedad: debe definirse localmente en cada entorno abierto, y cambia como una conexión en las intersecciones. Con $T^{(2n-1)}(A,0)$ la situación es similar, pero el hecho de estar definido solo localmente es un precio que vale la pena pagar. La razón es que, reemplazando esta elección en el teorema de Chern--Weil, obtenemos
+\begin{equation}
+k_n\left\langle F^{\wedge n}\right\rangle-k_n\left\langle\bar F^{\wedge n}\right\rangle=\dd\left[T^{(2n-1)}(A,0)-T^{(2n-1)}\left(\bar A,0\right)+\dd Q^{(2n-2)}\left(A,0,\bar A\right)\right],
+\end{equation}
+y por lo tanto
+\begin{equation}
+k_n\left\langle F^{\wedge n}\right\rangle-\dd T^{(2n-1)}(A,0)=k_n\left\langle\bar F^{\wedge n}\right\rangle-\dd T^{(2n-1)}\left(\bar A,0\right).
+\end{equation}
+Esto es realmente notable: el lado izquierdo depende solo de la conexión $A$, el lado derecho solo de la conexión completamente independiente $\bar A$, y a pesar de ello ambos lados son iguales. Significa que $T^{(2n-1)}(A,0)$ puede no ser invariante de gauge, pero su derivada $\dd T^{(2n-1)}(A,0)$ sí debe serlo; por lo tanto, el cambio de $T^{(2n-1)}(A,0)$ bajo transformaciones de gauge debe ser alguna forma cerrada. Más aún, ahora podemos definir la cantidad
+\begin{align}
+\chi^{(2n)} &= \int_{M^{(2n)}}\left[k_n\left\langle F^{\wedge n}\right\rangle-\dd T^{(2n-1)}(A,0)\right]\\
+&= k_n\int_{M^{(2n)}}\left\langle F^{\wedge n}\right\rangle-\int_{\partial M^{(2n)}}T^{(2n-1)}(A,0)
+\end{align}
+sobre variedades con frontera, y $\chi^{(2n)}$ será siempre constante: este nuevo término de borde es exactamente la contribución que debemos agregar para extender la definición de cantidades invariantes topológicas a variedades de dimensión par con frontera. Esta entidad notable es la llamada $(2n-1)$-forma de Chern--Simons
+\begin{equation}
+Q^{(2n-1)}_{\mathrm{CS}}(A)=T^{(2n-1)}(A,0)=nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle A\wedge\left(\tau\,\dd A+\frac12\tau^2[A,A]\right)^{\wedge n-1}\right\rangle.
+\end{equation}
+Para fijar ideas, volvamos a la expresión de Chern para el invariante de Euler en variedades de dimensión $2n$ sin borde. En ese caso, el término de Chern--Simons es
+\begin{multline}
+Q^{(2n-1)}_{\mathrm{CS}}(\omega)=\frac1{(2\pi)^n2^n(n-1)!}\int_{\tau=0}^{\tau=1}\dd\tau\,\epsilon_{a_1b_1\cdots a_nb_n}\omega^{a_1b_1}\wedge\left(\tau\,\dd\omega^{a_2b_2}+\tau^2\omega^{a_2}{}_{c_2}\wedge\omega^{c_2b_2}\right)\wedge\cdots\\
+\cdots\wedge\left(\tau\,\dd\omega^{a_nb_n}+\tau^2\omega^{a_n}{}_{c_n}\wedge\omega^{c_nb_n}\right).
+\end{multline}
+Por lo tanto, en el caso general con borde, la expresión completa de la característica de Euler debe extenderse como
+\begin{align}
+\chi\left(M^{(2n)}\right) &= \frac1{(2\pi)^n2^nn!}\bigg[\int_{M^{(2n)}}\epsilon_{a_1b_1\cdots a_nb_n}R^{a_1b_1}\wedge\cdots\wedge R^{a_nb_n}\\
+&\quad-n\int_{\partial M^{(2n)}}\int_{\tau=0}^{\tau=1}\dd\tau\,\epsilon_{a_1b_1\cdots a_nb_n}\omega^{a_1b_1}\wedge\left(\tau\,\dd\omega^{a_2b_2}+\tau^2\omega^{a_2}{}_{c_2}\wedge\omega^{c_2b_2}\right)\wedge\cdots\nonumber\\
+&\qquad\cdots\wedge\left(\tau\,\dd\omega^{a_nb_n}+\tau^2\omega^{a_n}{}_{c_n}\wedge\omega^{c_nb_n}\right)\bigg].
+\end{align}
+
+\subsection{Comportamiento bajo transformaciones de gauge}
+La forma de Chern--Simons ya estaba implícita en los trabajos de Chern y Weil de la década de 1940, pero la usaron solo como el término de borde necesario para corregir el invariante topológico en el caso de variedades de dimensión par con frontera.
+
+Sin embargo, estas formas son mucho más interesantes que un mero ``término de borde corrector''. En 1974, Chern y Simons volvieron a ellas como objetos interesantes por derecho propio, mientras trabajaban en obstrucciones a la inmersión conforme de variedades tridimensionales en $\R^4$. Sin embargo, ya se habían usado en física de plasmas: el teorema de Woltjer de 1958 muestra que un plasma confinado se relaja hacia estados de energía mínima mediante evoluciones que preservan el número de helicidad,
+\begin{equation}
+H=\int_{M^{(3)}}A\wedge\dd A,
+\end{equation}
+que mide el número de veces que los tubos de flujo magnético se enredan y anudan entre sí. Por supuesto, $H$ es la integral de la 3-forma de Chern--Simons para el caso electromagnético abeliano $U(1)$.
+
+En la década de 1980 las formas de Chern--Simons comenzaron a usarse en el contexto de la gravedad. Fueron usadas por primera vez en 1981 por Schonfeld (\emph{A mass term for three-dimensional gauge fields}, Nucl.\ Phys.\ B185, 157, 1981) para agregar un término de masa a campos de gauge en $d=3$, y en 1982 por Deser, Jackiw y Templeton (\emph{Three-Dimensional Massive Gauge Theories}, Phys.\ Rev.\ Lett.\ 48, 975, y \emph{Topologically Massive Gauge Theories}, Ann.\ Phys.\ 140, 372) para agregar términos de masa tanto a campos de gauge como a la gravedad estándar en $d=3$. En 1986 Achúcarro y Townsend usaron una 3-forma de Chern--Simons para describir toda la teoría de (super)gravedad en $d=3$ (\emph{A Chern--Simons Action for Three-Dimensional anti-De Sitter Supergravity Theories}, Phys.\ Lett.\ B180, 89). En 1987, Teitelboim y Zanelli exploraron, en \emph{Dimensionally Continued Topological Gravitation Theory in Hamiltonian Form} (Class.\ Quantum Grav.\ 4 (1987) L125), los lagrangianos de Lovelock, llegando al caso de Chern--Simons en dimensiones impares, pero sin llamarlo con ese nombre. En 1988 Witten sorprendió a todos cuantizando la teoría de gravedad de Chern--Simons en $d=3$, en el conocido \emph{2+1 Dimensional Gravity as an Exactly Soluble System}. Luego vino una explosión de ideas y artículos. En 1989 Chamseddine extendió la gravedad de Chern--Simons a toda dimensión impar en \emph{Topological Gauge Theory of Gravity in Five and All Odd Dimensions} (Phys.\ Lett.\ B233 (1989) 291), y en 1990 Bañados, Teitelboim y Zanelli describieron, en \emph{Lovelock--Born--Infeld Theory of Gravity} (Giambiagi Festschrift), la gravedad de dimensión impar como un caso de Chern--Simons. Luego Bañados, Teitelboim y Zanelli estudiaron agujeros negros en teorías de Chern--Simons de dimensión superior en \emph{Dimensionally Continued Black Holes} (Phys.\ Rev.\ D49 (1994) 975), abriendo una serie de artículos sobre gravedad y supergravedad de Chern--Simons hechos en Chile.
+
+La clave de todos estos desarrollos es entender cómo cambia la forma de Chern--Simons bajo una transformación de gauge.
+
+Como $Q^{(2n-1)}_{\mathrm{CS}}(A)=T^{(2n-1)}(A,0)$, bajo una transformación de gauge tenemos
+\begin{align}
+Q^{(2n-1)}_{\mathrm{CS}}(A)\to Q^{(2n-1)}_{\mathrm{CS}}\left(A'\right) &= T^{(2n-1)}\left(gAg^{-1}+g\,\dd g^{-1},0\right)\\
+&= T^{(2n-1)}\left(gAg^{-1}+g\,\dd g^{-1},g\,\dd g^{-1}\right)+T^{(2n-1)}\left(g\,\dd g^{-1},0\right)+\dd Q^{(2n-2)}\left(gAg^{-1}+g\,\dd g^{-1},g\,\dd g^{-1},0\right).
+\end{align}
+Observemos que $T^{(2n-1)}\left(gAg^{-1}+g\,\dd g^{-1},g\,\dd g^{-1}\right)$ es una transformación de gauge de la forma de transgresión $T^{(2n-1)}(A,0)$ para ambas conexiones simultáneamente, $A$ y $0$,
+\begin{align}
+A &\to gAg^{-1}+g\,\dd g^{-1},\\
+0 &\to g\,\dd g^{-1},
+\end{align}
+y por lo tanto
+\begin{equation}
+T^{(2n-1)}\left(gAg^{-1}+g\,\dd g^{-1},g\,\dd g^{-1}\right)=T^{(2n-1)}(A,0).
+\end{equation}
+De esta manera,
+\begin{equation}
+Q^{(2n-1)}_{\mathrm{CS}}(A)\to Q^{(2n-1)}_{\mathrm{CS}}\left(A'\right)=Q^{(2n-1)}_{\mathrm{CS}}(A)+Q^{(2n-1)}_{\mathrm{CS}}(\theta)+\dd Q^{(2n-2)}\left(gAg^{-1}+\theta,\theta,0\right),
+\end{equation}
+con $\theta=g\,\dd g^{-1}$. Aquí
+\begin{equation}
+Q^{(2n-1)}_{\mathrm{CS}}(\theta)=nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle\theta\wedge\left(\tau\,\dd\theta+\frac12\tau^2[\theta,\theta]\right)^{\wedge n-1}\right\rangle,
+\end{equation}
+pero de la ecuación de Maurer--Cartan tenemos $\dd\theta+\frac12[\theta,\theta]=0$, y por lo tanto
+\begin{align}
+Q^{(2n-1)}_{\mathrm{CS}}(\theta) &= nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle\theta\wedge\left(\frac12\left(\tau^2-\tau\right)[\theta,\theta]\right)^{\wedge n-1}\right\rangle,\\
+&= nk_n\frac1{2^{n-1}}\left\langle\theta\wedge[\theta,\theta]^{\wedge n-1}\right\rangle\int_{\tau=0}^{\tau=1}\dd\tau\left(\tau^2-\tau\right)^{n-1}.
+\end{align}
+La integral es
+\begin{equation}
+\int_{\tau=0}^{\tau=1}\dd\tau\left(\tau^2-\tau\right)^{n-1}=(-1)^{n-1}\frac{\Gamma(n)^2}{\Gamma(2n)}=(-1)^{n-1}\frac{[(n-1)!]^2}{(2n-1)!},
+\end{equation}
+y por lo tanto tenemos
+\begin{align}
+Q^{(2n-1)}_{\mathrm{CS}}(\theta) &= (-1)^{n-1}\frac{[(n-1)!]^2}{(2n-1)!}nk_n\frac1{2^{n-1}}\left\langle\theta\wedge[\theta,\theta]^{\wedge n-1}\right\rangle,\\
+&= (-1)^{n-1}\binom{2n-1}{n-1}^{-1}k_n\frac1{2^{n-1}}\left\langle\theta\wedge[\theta,\theta]^{\wedge n-1}\right\rangle.
+\end{align}
+Este término se llama el cociclo de Chevalley--Eilenberg. Tiene muchas propiedades. La primera es que siempre es cerrado, $\dd Q^{(2n-1)}_{\mathrm{CS}}(\theta)=0$, y no exacto, por lo que $Q^{(2n-1)}_{\mathrm{CS}}(\theta)\in H^{2n-1}_{\mathrm{dR}}$ (esto se sigue directamente de la ecuación de Maurer--Cartan $\dd\theta+\frac12[\theta,\theta]=0$). Otra propiedad importante es que $Q^{(2n-1)}_{\mathrm{CS}}(\theta)$ es extremadamente sensible al tensor invariante $\langle\cdots\rangle$: si $\langle\cdots\rangle$ es el producto de otros tensores invariantes, $\langle\cdots\rangle=\langle\cdots\rangle\langle\cdots\rangle$ (un tensor invariante no primitivo), es posible demostrar que el cociclo se anula idénticamente (¡intente demostrarlo usted mismo!). Más aún, este cociclo puede usarse para encontrar tensores primitivos.
+
+\subsection{Aplicaciones físicas}
+También hay muchas aplicaciones físicas aquí. Primero, como
+\begin{equation}
+Q^{(2n-1)}_{\mathrm{CS}}(A)\to Q^{(2n-1)}_{\mathrm{CS}}\left(A'\right)=Q^{(2n-1)}_{\mathrm{CS}}(A)+Q^{(2n-1)}_{\mathrm{CS}}(\theta)+\dd Q^{(2n-2)}\left(gAg^{-1}+\theta,\theta,0\right),
+\end{equation}
+esto significa algo relevante si queremos usar $Q^{(2n-1)}_{\mathrm{CS}}(A)$ como un lagrangiano $(2n-1)$-forma: las formas de Chern--Simons no son invariantes de gauge, sino cuasi-invariantes de gauge. Cambian por una forma cerrada, que localmente corresponde a un término de borde en cada parche coordenado.
+
+No solo eso. Estas piezas se usan para construir lo que se llama un modelo sigma no lineal. Consideremos una variedad frontera de dimensión par $\Sigma^{(2n-2)}=\partial B^{(2n-1)}$ y una forma de Maurer--Cartan $\theta=g\,\dd g^{-1}$. Entonces la acción para $g$ es
+\begin{align}
+S[g] &= \kappa\int_{\Sigma^{(2n-2)}}\langle\theta\wedge*\theta\rangle+\int_{B^{(2n-1)}}\left[Q^{(2n-1)}_{\mathrm{CS}}(\theta)+\dd Q^{(2n-2)}\left(gAg^{-1}+\theta,\theta,0\right)\right]\\
+&= \kappa\int_{\Sigma^{(2n-2)}}\langle\theta\wedge*\theta\rangle+\int_{B^{(2n-1)}}Q^{(2n-1)}_{\mathrm{CS}}(\theta)+\int_{\Sigma^{(2n-2)}}Q^{(2n-2)}\left(gAg^{-1}+\theta,\theta,0\right).
+\end{align}
+Aquí $\int_{B^{(2n-1)}}Q^{(2n-1)}_{\mathrm{CS}}(\theta)$ se llama el ``término WZW'' y $\int_{\Sigma^{(2n-2)}}Q^{(2n-2)}\left(gAg^{-1}+\theta,\theta,0\right)$ el ``término WZW gaugeado''. Modelos de este tipo han sido usados por Maldacena y Ooguri para estudiar la teoría de cuerdas bosónica en el espacio AdS$_3$ tridimensional, así como el efecto Hall cuántico entero y el modelo de Potts en mecánica estadística.
+
+Exploremos un poco la relación entre la gravedad y las formas de Chern--Simons que ya mencionamos. La idea general es observar que podemos elegir una conexión (A)dS
+\begin{equation}
+A=\frac12\omega^{ab}J_{ab}+\frac1\ell e^aP_a.
+\end{equation}
+Esto es autoconsistente: bajo una transformación de Lorentz $e^a$ se transforma como un vector de Lorentz, pero necesitamos introducir un parámetro de longitud $\ell$ por consistencia dimensional ($A$ debe ser adimensional, y $e^a$ tiene dimensiones de longitud). Esta conexión lleva a la 2-forma de curvatura de gauge
+\begin{equation}
+F=\frac12\left(R^{ab}+\frac\sigma{\ell^2}e^a\wedge e^b\right)J_{ab}+\frac1\ell T^aP_a,
+\end{equation}
+con $\sigma=1$ para AdS y $\sigma=-1$ para dS. Es una construcción hermosa: obtenemos la curvatura de Lorentz y la torsión unificadas como piezas de la misma curvatura de gauge.
+
+Es posible escribir un lagrangiano de Chern--Simons para esta conexión usando la expresión
+\begin{equation}
+Q^{(2n-1)}_{\mathrm{CS}}(A)=nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle A\wedge\left(\tau\,\dd A+\frac12\tau^2[A,A]\right)^{\wedge n-1}\right\rangle,
+\end{equation}
+pero a primera vista el resultado se ve extraño: la integral sobre $\tau$ produce coeficientes incómodos, y no es trivial expresar todo limpiamente en términos de la curvatura de Lorentz. Este problema estético puede resolverse laboriosamente, integrando por partes, o con astucia: podemos usar la identidad~\eqref{eq:Q-conj} y reordenarla como
+\begin{equation}
+T^{(2n-1)}\left(A,\bar A\right)=T^{(2n-1)}\left(A,\tilde A\right)+T^{(2n-1)}\left(\tilde A,\bar A\right)+\dd Q^{(2n-2)}\left(A,\tilde A,\bar A\right).
+\end{equation}
+Ahora elijamos $A=\omega+\frac1\ell e$, $\tilde A=\omega$ y $\bar A=0$. Entonces tenemos
+\begin{equation}
+Q^{(2n-1)}_{\mathrm{CS}}\left(\omega+\frac1\ell e\right)=T^{(2n-1)}\left(\omega+\frac1\ell e,\omega\right)+Q^{(2n-1)}_{\mathrm{CS}}(\omega)+\dd Q^{(2n-2)}\left(\omega+\frac1\ell e,\omega,0\right).
+\end{equation}
+Aquí
+\begin{align}
+T^{(2n-1)}\left(\omega+\frac1\ell e,\omega\right) &= nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle\frac1\ell e\wedge\left(R+\frac1{2\ell^2}\tau^2[e,e]+\frac\tau\ell T\right)^{\wedge n-1}\right\rangle,\\
+Q^{(2n-1)}_{\mathrm{CS}}(\omega) &= nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle\omega\wedge\left(\tau\,\dd\omega+\frac12\tau^2[\omega,\omega]\right)^{\wedge n-1}\right\rangle.
+\end{align}
+Un buen tensor invariante para las álgebras (A)dS está dado por
+\begin{equation}
+\left\langle P_{a_0}J_{a_1b_1}\cdots J_{a_{n-1}b_{n-1}}\right\rangle=\epsilon_{a_0a_1b_1\cdots a_{n-1}b_{n-1}},
+\end{equation}
+que produce $Q^{(2n-1)}_{\mathrm{CS}}(\omega)=0$ y
+\begin{multline}
+T^{(2n-1)}\left(\omega+\frac1\ell e,\omega\right)=\frac{nk_n}{2^{n-1}}\int_{\tau=0}^{\tau=1}\dd\tau\,\epsilon_{a_0a_1b_1\cdots a_{n-1}b_{n-1}}\frac1\ell e^{a_0}\wedge\left(R^{a_1b_1}+\frac{\sigma\tau^2}{\ell^2}e^{a_1}\wedge e^{b_1}\right)\wedge\cdots\\
+\cdots\wedge\left(R^{a_{n-1}b_{n-1}}+\frac{\sigma\tau^2}{\ell^2}e^{a_{n-1}}\wedge e^{b_{n-1}}\right),
+\end{multline}
+lo cual es una elección muy precisa dentro de la serie de Lovelock, una que ensancha la simetría local de Lorentz a (A)dS.
+
+\subsection{¿Qué hay más allá?}
+El teorema de Gauss--Bonnet--Chern es el caso más simple y antiguo de un resultado vastísimo, el teorema del índice de Atiyah--Singer, que establece que para una gran familia de ecuaciones diferenciales el número de soluciones, contadas con signo (un número entero topológico), es igual a una integral de curvatura, una de nuestras $P^{(2n)}(F)$ (con $k_n$ sabiamente elegido). Léalo una vez más: una pregunta analítica, ``cuántas soluciones tiene esta ecuación'', queda resuelta por una geométrica, ``cómo está curvado este espacio''. El teorema de Riemann--Roch, el teorema de la signatura de Hirzebruch, el conteo de soluciones de la ecuación de Dirac, todos son el mismo teorema con distintos disfraces.
+
+Y la frontera está mucho más cerca de lo que los libros de texto hacen parecer. La curvatura y la torsión que usted ha aprendido a calcular a mano son la misma curvatura que los físicos usan, ahora mismo, para preguntarse de qué están hechos el espacio y el tiempo; las formas de Chern--Simons de las últimas secciones son el lenguaje cotidiano de la teoría de campos topológica y de más de un intento serio de gravedad cuántica. Muchas de las preguntas más naturales de este tema simplemente no tienen respuesta todavía. Ni siquiera entendemos las cuatro dimensiones, el mismo número en que nos toca vivir: hay copias ``exóticas'' del espacio plano ordinario, suaves de una manera que no ocurre en ninguna otra dimensión, y la conjetura de Poincaré suave en dimensión cuatro sigue abierta. La conjetura de Hodge, que pregunta cuáles de las clases de cohomología que usted conoció en este capítulo provienen de subespacios geométricos genuinos, lleva un premio de un millón de dólares que nadie ha podido reclamar. La geometría y la física siguen resultando ser una única disciplina hablada en dos lenguas, y nadie sabe del todo por qué.
+
+\newpage
+
+\section{Tarea del capítulo 7}
+
+\noindent \dificil Lee el siguiente poema y sueña con toda la geometría que podrías descubrir más allá de lo que acabamos de aprender en las páginas anteriores.
+
+\begin{center}
+    $\dots\dots\dots\dots\dots$
+\end{center}
+
+\begin{flushleft}
+    \small
+    \hspace*{0.8cm} Soy el único hombre en la tierra y acaso no haya tierra ni hombre.\\
+    \hspace*{0.8cm} Acaso un dios me engaña.\\
+    \hspace*{0.8cm} Acaso un dios me ha condenado al tiempo, esa larga ilusión.\\
+    \hspace*{0.8cm} Sueño la luna y sueño mis ojos que perciben la luna.\\
+    \hspace*{0.8cm} He soñado la tarde y la mañana del primer día.\\
+    \hspace*{0.8cm} He soñado a Cartago y a las legiones que desolaron Cartago.\\
+    \hspace*{0.8cm} He soñado a Lucano.\\
+    \hspace*{0.8cm} He soñado la colina del Gólgota y las cruces de Roma.\\
+    \hspace*{0.8cm} He soñado la geometría.\\
+    \hspace*{0.8cm} He soñado el punto, la línea, el plano y el volumen.\\
+    \hspace*{0.8cm} He soñado el amarillo, el azul y el rojo.\\
+    \hspace*{0.8cm} He soñado mi enfermiza niñez.\\
+    \hspace*{0.8cm} He soñado los mapas y los reinos y aquel duelo en el alba.\\
+    \hspace*{0.8cm} He soñado el inconcebible dolor.\\
+    \hspace*{0.8cm} He soñado mi espada.\\
+    \hspace*{0.8cm} He soñado a Elizabeth de Bohemia.\\
+    \hspace*{0.8cm} He soñado la duda y la certidumbre.\\
+    \hspace*{0.8cm} He soñado el día de ayer.\\
+    \hspace*{0.8cm} Quizá no tuve ayer, quizá no he nacido.\\
+    \hspace*{0.8cm} Acaso sueño haber soñado.\\
+    \hspace*{0.8cm} Siento un poco de frío, un poco de miedo.\\
+    \hspace*{0.8cm} Sobre el Danubio está la noche\\
+    \hspace*{0.8cm} Seguiré soñando a Descartes y la fe de sus padres.
+\end{flushleft}
+
+\begin{center}
+    $\dots\dots\dots\dots\dots$
+\end{center}
+
+\begin{flushleft}
+    \small
+    \hspace*{0.8cm} I am the only man on earth, and perhaps there is neither earth nor man.\\
+    \hspace*{0.8cm} Perhaps a god deceives me.\\
+    \hspace*{0.8cm} Perhaps a god has condemned me to time, that long illusion.\\
+    \hspace*{0.8cm} I dream the moon, and I dream my eyes that behold the moon.\\
+    \hspace*{0.8cm} I have dreamed the evening and the morning of the first day.\\
+    \hspace*{0.8cm} I have dreamed Carthage and the legions that laid Carthage waste.\\
+    \hspace*{0.8cm} I have dreamed of Lucan.\\
+    \hspace*{0.8cm} I have dreamed the hill of Golgotha and Rome's crosses.\\
+    \hspace*{0.8cm} I have dreamed geometry.\\
+    \hspace*{0.8cm} I have dreamed the point, the line, the plane, and the solid.\\
+    \hspace*{0.8cm} I have dreamed yellow, blue, and red.\\
+    \hspace*{0.8cm} I have dreamed my sickly childhood.\\
+    \hspace*{0.8cm} I have dreamed the maps and the kingdoms and that duel at dawn.\\
+    \hspace*{0.8cm} I have dreamed inconceivable pain.\\
+    \hspace*{0.8cm} I have dreamed my sword.\\
+    \hspace*{0.8cm} I have dreamed Elisabeth of Bohemia.\\
+    \hspace*{0.8cm} I have dreamed doubt and certainty.\\
+    \hspace*{0.8cm} I have dreamed yesterday.\\
+    \hspace*{0.8cm} Perhaps I had no yesterday. Perhaps I have not been born.\\
+    \hspace*{0.8cm} Perhaps I dream that I have dreamed.\\
+    \hspace*{0.8cm} I feel a little cold, a little fear.\\
+    \hspace*{0.8cm} Night lies upon the Danube.\\
+    \hspace*{0.8cm} I shall go on dreaming Descartes and the faith of his parents.
+\end{flushleft}
+
+\begin{center}
+\includegraphics[width=0.4\linewidth]{c7_p196_1}\hspace{1em}\includegraphics[width=0.4\linewidth]{c7_p196_2}\\
+\itshape Tumba de Jorge Luis Borges, Ginebra.
+\end{center}
+\vspace{0.8cm}
+\begin{center}
+    {\Huge Despedida}
+\end{center}
+Quiero agradecerles su grata compañía y su curiosidad durante esta caminata semestral, ligera de equipaje, por algunas de las colinas y valles de la geometría. Ha sido una travesía agradable, observando los rasgos intrigantes de este paisaje donde la matemática se entrelaza con su historia, con la física, e incluso con un toque de Jorge Luis Borges. En el camino, montañas topológicas se han alzado en el horizonte, con cumbres tan altas que desaparecen entre las nubes. Hay tanto por explorar y tanto por descubrir todavía. En nuestro tiempo, ambiciosas expediciones, como el programa de Langlands, se aventuran en lo desconocido. Estos desafíos son los Everest de la geometría de hoy: prometedores, misteriosos y potencialmente centrales para la física del futuro.
+
+Debemos detenernos en alguna parte, pero esto no es un final. Más bien, puede ser el comienzo de sus propias exploraciones. La clave no es apuntar a un destino final; en esta Biblioteca de Babel geométrica e infinita no existe tal cosa. En cambio, disfruten cada paso y presten atención a los detalles intrigantes y hermosos que encontrarán en este sorprendente jardín matemático de senderos que se bifurcan.
+
+\begin{flushleft}
+\textit{Fernando Izaurieta, julio de 2026.}
+\end{flushleft}

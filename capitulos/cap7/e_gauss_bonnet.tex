@@ -1,0 +1,629 @@
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.47\linewidth]{c7_p177_1}\end{center}
+De todas las personas de estos apuntes, James Simons (1938--2024) tuvo la vida más extraña, y aquella sobre la que un físico probablemente tenga una opinión, porque la mitad de ella no fue matemática en absoluto.
+
+Se doctoró en Berkeley a los veintitrés años, habiendo ido allí específicamente para estudiar con Chern, quien estaba inconvenientemente de sabático el año en que llegó. Hizo geometría de primera de todos modos. Su trabajo de 1968 sobre variedades mínimas, las formas de dimensión superior que minimizan localmente el área, fue un verdadero avance; resolvió una pregunta de larga data y produjo el objeto que hoy se llama el cono de Simons, y la gente del área describe el artículo como un cambio de clima. En el camino también había trabajado como criptoanalista para un instituto de defensa estadounidense, trabajo que perdió por oponerse públicamente a la guerra de Vietnam, lo que dice algo sobre su temperamento.
+
+Luego él y Chern, el maestro que se había perdido en Berkeley, finalmente trabajaron juntos. En 1974 escribieron las formas de Chern--Simons, los invariantes más sutiles hacia los que había apuntado el trabajo anterior de Chern. Y aquí ocurrió algo que deleitó a Simons y que nunca terminó de superar: los físicos tomaron la idea y no la devolvieron. La teoría de Chern--Simons se convirtió en uno de los objetos centrales de la física teórica moderna. Describe el efecto Hall cuántico fraccionario, subyace a la teoría cuántica de campos topológica de Witten y a los invariantes de nudos que vinieron con ella, aparece en toda la teoría de cuerdas. Una pieza de geometría diferencial pura, nacida de la pregunta de cómo la curvatura construye invariantes topológicos, resultó ser un lenguaje que la naturaleza ya hablaba. Es el ejemplo individual más profundo de este libro del puente entre geometría y topología llevando tráfico hasta la física.
+
+Y entonces Simons hizo algo que casi ningún gran matemático ha hecho. Se fue. A fines de la década de 1970 abandonó la dirección de un departamento para fundar una pequeña firma de trading, apostando a que los patrones escondidos en datos financieros podían encontrarse con el mismo tipo de matemática que había usado en variedades. Tuvo razón en un grado que se volvió casi absurdo. La firma, Renaissance Technologies, y su fondo Medallion se convirtieron en la operación de inversión más exitosa de la historia, y Simons en una de las personas más ricas del mundo.
+
+Lo que hizo con el dinero es la parte que pertenece a un libro de ciencia. A través de la Fundación Simons, Math for America y el Instituto Flatiron, él y su esposa Marilyn entregaron miles de millones a la investigación básica, a la enseñanza de la matemática, al tipo de ciencia guiada por la curiosidad que no tiene uso inmediato y lo cambia todo. Financió, en suma, el tipo de mundo que produce libros como este.
+
+Murió en 2024. Lo incluyo en parte por las formas de Chern--Simons, que le ganan su lugar sin discusión, y en parte por la forma de su vida: un recordatorio de que la distancia entre el rincón más abstracto de la geometría y la maquinaria más práctica del mundo es mucho más corta de lo que nadie cómodo querría creer.
+\end{recuadro}
+
+\subsection{El teorema de Gauss--Bonnet}
+Este puede muy bien ser uno de los teoremas más hermosos de la geometría, pues unifica ideas que van desde la antigüedad hasta la física matemática moderna, y está profundamente conectado con muchos conceptos fundamentales, incluida la cuantización de la gravedad.
+
+Gira en torno a una idea aparentemente imposible: un puente entre la geometría global y la local. Del lado global tenemos la noción de invariante topológico, un número que caracteriza la topología, la estructura global de un espacio, sin importar cómo se lo doble o se lo estire. Ya hemos encontrado tales cantidades: los números de Betti, el número de enrollamiento y la idea general de contar $k$-agujeros mediante la homología. Del lado local tenemos campos vectoriales, formas diferenciales, métricas y conexiones.
+
+También hemos visto que la cohomología, la clasificación de las formas diferenciales cerradas pero no exactas, es en cierto sentido dual a la homología. Esta dualidad está mediada por la integración: un procedimiento local de conteo que produce un número asignado a toda la variedad. Estamos acostumbrados a integrales que dependen de rasgos locales de los campos, pero surge una pregunta irresistible:
+
+¿Es posible definir integrales cuyos valores dependan solo de propiedades globales, topológicas?
+
+La respuesta es sí, y de hecho ya hemos encontrado un primer ejemplo en el monopolo de Dirac: la integral de la curvatura de gauge entrega el número de enrollamiento.
+
+Sin embargo, el ejemplo más temprano de este fenómeno antecede a Dirac por varios siglos. Aparece en la característica de Euler. Su historia comienza en 1537 con un manuscrito oscuro e inédito de Francesco Maurolico, un matemático y astrónomo italiano del Reino de Sicilia. Maurolico era bien conocido en su tiempo, gozaba del patronazgo de figuras ricas e influyentes, y hoy se lo recuerda por sus observaciones de la supernova SN 1572 (hoy llamada supernova de Tycho).
+\figura[0.35]{c7_p178_1}
+En su manuscrito de 1537, Maurolico hizo una curiosa observación sobre los cinco sólidos platónicos. Si se define
+\begin{equation}
+\chi=V-E+F,
+\end{equation}
+con $V$ el número de vértices, $E$ el número de aristas y $F$ el número de caras, entonces todos los sólidos platónicos satisfacen $\chi=2$:
+\begin{equation}
+\begin{array}{lcccc}
+\text{Poliedro} & V & E & F & \chi=V-E+F\\\hline
+\text{Tetraedro} & 4 & 6 & 4 & 2\\
+\text{Cubo} & 8 & 12 & 6 & 2\\
+\text{Octaedro} & 6 & 12 & 8 & 2\\
+\text{Dodecaedro} & 20 & 30 & 12 & 2\\
+\text{Icosaedro} & 12 & 30 & 20 & 2
+\end{array}
+\end{equation}
+Maurolico no ofreció ninguna demostración; era meramente una coincidencia numérica intrigante.
+
+En 1752, Euler presentó su artículo \emph{Elementa doctrinae solidorum}. Tampoco dio una demostración rigurosa, pero extendió el resultado a todos los poliedros convexos y entregó varios argumentos ingeniosos que sugerían su corrección. Durante los siglos siguientes muchos matemáticos refinaron y generalizaron la idea, pero no fue hasta 1895 que Poincaré la reinterpretó como el primer ejemplo no trivial de un invariante topológico. Poco después la remodeló en el lenguaje de la homología.
+
+\subsubsection*{La característica de Euler y la homología}
+Antes de comenzar, debemos hacer una observación importante. Hemos estado estudiando homología simplicial, donde la malla sobre una variedad se construye usando ``triángulos'' (símplices) $k$-dimensionales incrustados. Sin embargo, se puede trabajar en términos mucho más generales usando homología celular, que permite una clase mucho más amplia de bloques fundamentales. A pesar de esto, nos restringiremos a la homología simplicial por su simplicidad. El precio que pagamos es que nuestra demostración se aplica directamente solo a poliedros cuyas caras pueden triangularse sin más subdivisión, como el tetraedro, el octaedro y el icosaedro, y no inmediatamente al cubo o al dodecaedro (que se tratan mejor usando homología celular o subdividiendo las caras en símplices más pequeños). Para nuestros propósitos esta limitación es irrelevante: nuestro objetivo es entender las variedades suaves y su topología, así que la malla específica con que comenzamos no importa.
+
+Dicho esto, consideremos un complejo simplicial $K$ sobre una variedad $M^{(d)}$, y sea $n_k$ el número de $k$-símplices de $K$. La característica de Euler de $M^{(d)}$ se define como
+\begin{equation}
+\chi\left(M^{(d)}\right)=\sum_{k=0}^d(-1)^kn_k.
+\end{equation}
+Una $k$-cadena $a_k\in C_k$ tiene la forma
+\begin{equation}
+a_k=\sum_{I=1}^{n_k}a_I[\sigma_k]_I,
+\end{equation}
+donde $a_I\in\mathbb{Z}$ y $[\sigma_k]_I$ es el $I$-ésimo $k$-símplice. Así, $C_k$ es a la vez un espacio vectorial y un grupo abeliano, con la estructura $\mathbb{Z}^{n_k}$. En tales grupos abelianos discretos no podemos hablar de dimensión en el sentido usual; el análogo más cercano es el rango, el número de direcciones infinitas independientes del grupo. Por lo tanto,
+\begin{equation}
+\mathrm{rango}\,C_k=n_k.
+\end{equation}
+Recordemos el operador borde
+\begin{equation}
+\partial:C_k\longrightarrow C_{k-1},
+\end{equation}
+que nos permitió definir tres espacios clave. Primero, el espacio $Z_k$ de $k$-ciclos, es decir, todas las $k$-cadenas sin borde,
+\begin{equation}
+Z_k=\{z_k\in C_k\,|\,\partial z_k=0\}.
+\end{equation}
+Segundo, los $k$-bordes, es decir, todas las $k$-cadenas que son el borde de una $(k+1)$-cadena,
+\begin{equation}
+B_k=\{b_k\in C_k\,|\,b_k=\partial c_{k+1},\ c_{k+1}\in C_{k+1}\}.
+\end{equation}
+Como $\partial^2=0$, tenemos $B_k\subset Z_k\subset C_k$. Esto motiva el tercer y más importante espacio, el $k$-ésimo grupo de homología:
+\begin{equation}
+H_k(M,\mathbb{Z})=\frac{Z_k}{B_k},
+\end{equation}
+el espacio de $k$-ciclos que no son $k$-bordes. Su forma general es
+\begin{equation}
+H_k(M,\mathbb{Z})\simeq\mathbb{Z}^{\beta_k}\oplus\bigoplus\mathbb{Z}_m,
+\end{equation}
+donde $\beta_k$ es el $k$-ésimo número de Betti (el número de $k$-agujeros), y $\mathbb{Z}_m$ denota un grupo cíclico finito módulo $m$. Por lo tanto,
+\begin{equation}
+\mathrm{rango}\,H_k(M,\mathbb{Z})=\beta_k.
+\end{equation}
+Volviendo a la característica de Euler,
+\begin{equation}
+\chi\left(M^{(d)}\right)=\sum_{k=0}^d(-1)^kn_k,
+\end{equation}
+podría parecer fuertemente dependiente de nuestra elección de complejo simplicial. Lo que la hace notable es que no lo es: la característica de Euler es un invariante topológico que depende solo de los números de Betti. Demostrémoslo.
+
+La observación clave es que el espacio de $(k-1)$-bordes surge de aplicar el operador borde a las $k$-cadenas:
+\begin{equation}
+B_{k-1}=\partial C_k.
+\end{equation}
+Pero no toda $k$-cadena $c_k\in C_k$ produce un $(k-1)$-borde; las que no lo hacen son precisamente los $k$-ciclos $z_k$, pues $\partial z_k=0$. Por lo tanto,
+\begin{equation}
+\mathrm{rango}\,C_k=\mathrm{rango}\,B_{k-1}+\mathrm{rango}\,Z_k,
+\end{equation}
+porque $C_k$ está compuesto por las $k$-cadenas con borde y las que no lo tienen.
+
+De manera similar, cada $k$-ciclo en $Z_k$ es o bien un borde (y pertenece a $B_k$) o bien una clase de homología no trivial (y pertenece a $H_k$). Por lo tanto,
+\begin{equation}
+\mathrm{rango}\,Z_k=\mathrm{rango}\,B_k+\mathrm{rango}\,H_k.
+\end{equation}
+Usando $n_k=\mathrm{rango}\,C_k$ y $\beta_k=\mathrm{rango}\,H_k$, sustituimos la última ecuación en la penúltima para obtener
+\begin{equation}
+n_k=\mathrm{rango}\,B_{k-1}+\mathrm{rango}\,B_k+\beta_k.
+\end{equation}
+Así, la característica de Euler es
+\begin{align}
+\chi\left(M^{(d)}\right) &= \sum_{k=0}^d(-1)^kn_k,\\
+&= \sum_{k=0}^d(-1)^k\mathrm{rango}\,B_{k-1}+\sum_{k=0}^d(-1)^k\mathrm{rango}\,B_k+\sum_{k=0}^d(-1)^k\beta_k,\\
+&= \sum_{j=-1}^{d-1}(-1)^{j+1}\mathrm{rango}\,B_j+\sum_{k=0}^d(-1)^k\mathrm{rango}\,B_k+\sum_{k=0}^d(-1)^k\beta_k.
+\end{align}
+Como no hay $(-1)$-cadenas, $\mathrm{rango}\,B_{-1}=0$. Del mismo modo, no hay $d$-bordes y $\mathrm{rango}\,B_d=0$, porque no hay $(d+1)$-cadenas. Por lo tanto,
+\begin{equation}
+\chi\left(M^{(d)}\right)=\sum_{j=0}^d(-1)^{j+1}\mathrm{rango}\,B_j+\sum_{k=0}^d(-1)^k\mathrm{rango}\,B_k+\sum_{k=0}^d(-1)^k\beta_k.
+\end{equation}
+Los términos de borde se cancelan, dejando
+\begin{equation}\label{eq:euler-betti}
+\chi\left(M^{(d)}\right)=\sum_{k=0}^d(-1)^k\beta_k.
+\end{equation}
+Este resultado es notable. A primera vista, la característica de Euler parece depender fuertemente del complejo simplicial que elijamos. Pero esto es una ilusión: es un invariante topológico que depende solo de los números de $k$-agujeros de $M^{(d)}$.
+
+Una consecuencia inmediata es que todas las variedades cerradas de dimensión impar tienen característica de Euler nula. Por la dualidad de Poincaré,
+\begin{equation}
+\beta_k=\beta_{d-k},
+\end{equation}
+y por lo tanto todos los términos se cancelan de a pares en la ec.~\eqref{eq:euler-betti} para $d$ impar.
+
+Otro caso importante es el de las superficies bidimensionales:
+\begin{equation}
+\chi\left(M^{(2)}\right)=\beta_0-\beta_1+\beta_2.
+\end{equation}
+Si la superficie es conexa por caminos, entonces $\beta_0=\beta_2=1$, así que
+\begin{equation}
+\chi\left(M^{(2)}\right)=2-\beta_1.
+\end{equation}
+Para una superficie cerrada ($\partial M^{(2)}=\emptyset$) tenemos $\beta_1=2g$, donde $g$ es el género (el número de ``asas''), lo que da la conocida fórmula
+\begin{equation}\label{eq:euler-genero}
+\chi\left(M^{(2)}\right)=2-2g.
+\end{equation}
+Esto explica la curiosa coincidencia numérica que fascinó a Maurolico y a Euler: todo poliedro convexo puede mapearse a un complejo simplicial sobre la esfera ($g=0$), para el cual $\chi=2$.
+
+Los resultados~\eqref{eq:euler-betti} y~\eqref{eq:euler-genero} ya son profundamente interesantes, pero son solo el comienzo. Pasamos ahora al mundo opuesto, el de la geometría suave y continua, e integramos la curvatura para construir un puente entre estos dos mundos: el teorema de Gauss--Bonnet.
+
+\subsubsection*{Para un triángulo, $\alpha+\beta+\gamma\neq180^\circ$}
+El teorema puede formularse en cualquier dimensión par, pero nos concentraremos en el caso más simple: una superficie bidimensional curva. En $d=2$ la curvatura $SO(2)$ tiene una expresión particularmente simple. En general tenemos
+\begin{align}
+R^a{}_b &= \dd\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b,\\
+T^a &= \dd e^a+\omega^a{}_b\wedge e^b,
+\end{align}
+pero en $d=2$ la única componente independiente de la curvatura es
+\begin{align}
+R^1{}_2 &= \dd\omega^1{}_2+\omega^1{}_c\wedge\omega^c{}_2,\\
+&= \dd\omega^1{}_2+\omega^1{}_1\wedge\omega^1{}_2+\omega^1{}_2\wedge\omega^2{}_2,\\
+&= \dd\omega^1{}_2,
+\end{align}
+donde en el último paso usamos que, para $SO(2)$, $\omega^1{}_1=\omega^2{}_2=0$.
+
+Como
+\begin{equation}
+\eta_{ab}=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+\end{equation}
+subir y bajar índices no cambia los signos. Por simplicidad, escribiremos
+\begin{align}
+\omega &= \omega^1{}_2,\\
+R &= R^1{}_2=\dd\omega.
+\end{align}
+Estas componentes de la curvatura pueden escribirse de una forma explícitamente $SO(2)$-invariante como
+\begin{equation}
+R=\frac12\epsilon_{ab}R^{ab}.
+\end{equation}
+La similitud con el electromagnetismo, $F=\dd A$, no es accidental: $U(1)\simeq SO(2)$ y ambos grupos representan rotaciones en un plano bidimensional.
+
+Cuando estudiamos el dual de Hodge aprendimos que toda $d$-forma es proporcional a la forma de volumen $v^{(d)}$. En nuestro caso, como $R$ es una 2-forma, debe ser proporcional a la 2-forma de área $v^{(2)}=e^1\wedge e^2$:
+\begin{equation}
+R=K(x)\,v^{(2)},
+\end{equation}
+donde $K(x)$ es la curvatura gaussiana de la superficie. En este sentido las ideas de Gauss estaban asombrosamente adelantadas: pensó la curvatura como algo que podía integrarse sobre una superficie, lo que hoy llamaríamos una 2-forma, una idea que solo sería formalizada un siglo después por Cartan.
+
+Consideremos ahora un complejo simplicial que cubra toda $M^{(2)}$, construido con triángulos cuyos lados son curvas autoparalelas\footnote{Si imponemos la condición de torsión nula, estas son simplemente geodésicas estándar. Sin embargo, la condición de torsión nula no es necesaria para nuestra demostración, así que no la usaremos.}. Esto significa que el vector tangente a un lado, $x^\mu=X^\mu(s)$, de un triángulo incrustado,
+\begin{equation}
+\vec T(s)=T^\mu(s)\partial_\mu=\frac{\dd X^\mu}{\dd s}\partial_\mu,
+\end{equation}
+satisface la ecuación de transporte paralelo. En una base coordenada esto se lee
+\begin{equation}
+\nabla_{\vec T}\vec T=T^\mu\nabla_\mu T^\lambda\partial_\lambda=\left(T^\mu\partial_\mu T^\lambda+\Gamma^\lambda{}_{\mu\nu}T^\nu\right)\partial_\lambda=0.
+\end{equation}
+Es directo demostrar que, suponiendo compatibilidad métrica $\nabla_\lambda g_{\mu\nu}=0$, la norma $|T|^2=g_{\mu\nu}T^\mu T^\nu$ es constante a lo largo de una curva autoparalela:
+\begin{align}
+\frac{\dd}{\dd s}|T|^2 &= \frac{\dd X^\lambda}{\dd s}\partial_\lambda|T|^2,\\
+&= T^\lambda\nabla_\lambda\left(g_{\mu\nu}T^\mu T^\nu\right),\\
+&= 2g_{\mu\nu}T^\mu T^\lambda\nabla_\lambda T^\nu,\\
+&= 0.
+\end{align}
+\figura[0.4]{c7_p181_1}
+Así podemos usar, sin pérdida de generalidad, un vector tangente unitario, pero es más transparente expresarlos en una base ortonormal:
+\begin{align}
+\vec T &= T^a\vec e_a,\\
+&= \cos\theta(s)\,\vec e_1+\sin\theta(s)\,\vec e_2.
+\end{align}
+Aquí $\theta(s)$ es el ángulo entre el vector tangente $\vec T$ y el marco ortonormal $\{\vec e_1,\vec e_2\}$, elegido con la orientación estándar.
+
+Podemos reescribir la condición de transporte paralelo en esta base ortonormal como
+\begin{equation}
+\dd s\,\nabla_{\vec T}\vec T=\dd s\,T^\mu D_\mu T^a\vec e_a=0,
+\end{equation}
+lo que implica
+\begin{align}
+\dd s\,\frac{\dd X^\mu}{\dd s}\left(\partial_\mu T^a+\omega^a{}_{b\mu}T^b\right)\vec e_a &= 0,\\
+\left(\dd s\,\frac{\dd X^\mu}{\dd s}\partial_\mu T^a+\dd s\,\frac{\dd X^\mu}{\dd s}\omega^a{}_{b\mu}T^b\right)\vec e_a &= 0,\\
+\left(\dd s\,\frac{\dd T^a}{\dd s}+X^*\omega^a{}_bT^b\right)\vec e_a &= 0,
+\end{align}
+es decir,
+\begin{equation}
+\left(\dd s\frac{\dd T^1}{\dd s}+X^*\omega^1{}_2T^2\right)\vec e_1+\left(\dd s\frac{\dd T^2}{\dd s}+X^*\omega^2{}_1T^1\right)\vec e_2=0.
+\end{equation}
+Usando $T^1=\cos\theta$, $T^2=\sin\theta$ y $\omega^2{}_1=-\omega^1{}_2=-\omega$, obtenemos
+\begin{equation}
+\left(-\dd s\sin\theta\frac{\dd\theta}{\dd s}+X^*\omega\sin\theta\right)\vec e_1+\left(\dd s\cos\theta\frac{\dd\theta}{\dd s}-X^*\omega\cos\theta\right)\vec e_2=0,
+\end{equation}
+que puede escribirse como
+\begin{equation}
+-\left(\dd s\frac{\dd\theta}{\dd s}-X^*\omega\right)\sin\theta\,\vec e_1+\left(\dd s\frac{\dd\theta}{\dd s}-X^*\omega\right)\cos\theta\,\vec e_2=0.
+\end{equation}
+Definiendo el vector unitario $\vec N$, ortogonal a $\vec T$,
+\begin{equation}
+\vec N=-\sin\theta\,\vec e_1+\cos\theta\,\vec e_2,
+\end{equation}
+finalmente obtenemos
+\begin{equation}
+\left(\dd s\frac{\dd\theta}{\dd s}-X^*\omega\right)\vec N=0.
+\end{equation}
+Del resultado anterior se sigue que a lo largo de un lado autoparalelo
+\begin{align}
+\int_{\mathrm{lado}}\dd s\frac{\dd\theta}{\dd s} &= \int_{\mathrm{autop}}X^*\omega,\\
+\theta(s_f)-\theta(s_0) &= \int_{\mathrm{autop}}X^*\omega.
+\end{align}
+Esto vale hasta que llegamos a una de las esquinas del triángulo. En la $i$-ésima esquina saltamos de un segmento autoparalelo al siguiente, y el ángulo sufre una discontinuidad de la forma
+\begin{equation}
+\Delta\theta_i=\theta\left(s_i^+\right)-\theta\left(s_i^-\right).
+\end{equation}
+Por lo tanto, para un polígono cerrado incrustado con lados autoparalelos, el cambio total de ángulo respecto del marco ortonormal después de un lazo completo es
+\begin{equation}
+\Delta\theta=\sum_{\mathrm{lados}}\int_{\mathrm{autop}}X^*\omega+\sum_{\mathrm{esquinas}}\Delta\theta_i.
+\end{equation}
+Sin embargo, el giro total después de completar un lazo alrededor del polígono (un triángulo en nuestro caso) es
+\begin{equation}
+\Delta\theta=2\pi,
+\end{equation}
+y por lo tanto
+\begin{equation}
+\sum_{\mathrm{lados}}\int_{\mathrm{autop}}X^*\omega=2\pi-\sum_{\mathrm{esquinas}}\Delta\theta_i.
+\end{equation}
+Supongamos ahora que el triángulo $\Delta$ es lo suficientemente pequeño como para yacer enteramente dentro de un único parche coordenado de $M^{(2)}$. Entonces, por el teorema de Stokes, tenemos
+\begin{equation}
+\int_\Delta R=\sum_{\mathrm{lados}}\int_{\mathrm{autop}}X^*\omega.
+\end{equation}
+Si los ángulos interiores del triángulo son $\alpha$, $\beta$ y $\gamma$, entonces los ángulos de giro exteriores son
+\[ \Delta\theta_1=\pi-\alpha,\qquad\Delta\theta_2=\pi-\beta,\qquad\Delta\theta_3=\pi-\gamma. \]
+\figura[0.4]{c7_p183_1}
+Juntando todo,
+\begin{equation}
+\int_\Delta R=2\pi-\left[(\pi-\alpha)+(\pi-\beta)+(\pi-\gamma)\right],
+\end{equation}
+y por lo tanto
+\begin{equation}\label{eq:gauss-triangulo}
+\int_\Delta R=\alpha+\beta+\gamma-\pi.
+\end{equation}
+Este resultado extraordinario, que muestra que los ángulos interiores de un triángulo con lados autoparalelos no suman $\pi$ sobre una superficie curva, fue publicado por Gauss en 1827 en sus \emph{Disquisitiones generales circa superficies curvas}. (Gauss usó geodésicas, y su notación era distinta, pero la idea es la misma.)
+
+El origen del descubrimiento fue enteramente práctico. Gauss había estado haciendo levantamientos topográficos en Hannover. Subía colinas, medía grandes triángulos a través de valles y ríos, y se preguntaba cómo se comportaban los triángulos sobre una superficie curva. Cuando encontró que la suma de los ángulos se desvía de $\pi$ en una cantidad proporcional a la curvatura encerrada por el triángulo, fue conceptualmente revolucionario.
+
+Hasta ese momento se pensaba que la curvatura era algo que solo ocurría en superficies incrustadas en el espacio tridimensional ordinario, que a su vez se suponía obviamente euclidiano, $\R^3$. Pero el resultado~\eqref{eq:gauss-triangulo} es completamente intrínseco: no depende de ninguna incrustación en $\R^3$, ni de propiedades del espacio circundante. El espacio tridimensional no aparece en ninguna parte. La geometría se había vuelto independiente, autónoma, autocontenida.
+
+\subsubsection*{El teorema de Gauss--Bonnet--von Dyck}
+En 1848 el matemático francés Pierre Ossian Bonnet generalizó el resultado de Gauss a polígonos arbitrarios cuyos lados no son necesariamente autoparalelos. En este caso hay que incluir un término de borde adicional en la ec.~\eqref{eq:gauss-triangulo}; esta generalización se llama a veces el teorema de Gauss--Bonnet. Sin embargo, la persona que usó la ec.~\eqref{eq:gauss-triangulo} para extenderlo plenamente a un resultado maravilloso y revolucionario que unifica la geometría local y global fue el matemático alemán Walther von Dyck, quien publicó en 1888 el teorema que estamos a punto de estudiar. En realidad debería llamarse el teorema de Gauss--Bonnet--von Dyck (o simplemente el teorema de von Dyck), pero por alguna razón la comunidad recuerda solo a Gauss y a Bonnet, y von Dyck suele ser olvidado, a pesar de que es quien en realidad descubrió la forma moderna del teorema.
+
+Consideremos una variedad suave bidimensional $M^{(2)}$ sin frontera, cubierta por un complejo simplicial cuyos triángulos tienen lados autoparalelos. De este modo, hay $n_2$ triángulos incrustados que cubren $M^{(2)}$, con un total de $n_1$ aristas y $n_0$ vértices. Por lo tanto,
+\begin{equation}
+M^{(2)}=\bigcup_{i=1}^{n_2}\Delta_i,
+\end{equation}
+donde $\Delta_i$ es el $i$-ésimo triángulo. Por lo tanto,
+\begin{align}
+\int_{M^{(2)}}R &= \sum_{i=1}^{n_2}\int_{\Delta_i}R,\\
+&= \sum_{i=1}^{n_2}\left(\alpha_i+\beta_i+\gamma_i-\pi\right),\\
+&= \sum_{i=1}^{n_2}\left(\alpha_i+\beta_i+\gamma_i\right)-n_2\pi.
+\end{align}
+Consideremos ahora un vértice $v$. Alrededor de él se encuentran varios ángulos de triángulos. Cada ángulo interior de cada triángulo aparece en exactamente un vértice. Como la variedad es suave, la geometría local cerca de un vértice debe coincidir con la geometría plana, y la suma de los ángulos alrededor de $v$ es $2\pi$. Como hay $n_0$ vértices,
+\begin{align}
+\sum_{i=1}^{n_2}\left(\alpha_i+\beta_i+\gamma_i\right) &= \sum_{i=1}^{n_0}2\pi,\\
+&= 2\pi n_0.
+\end{align}
+Por lo tanto,
+\begin{align}
+\int_MR &= 2\pi n_0-n_2\pi,\\
+\frac1{2\pi}\int_MR &= n_0-\frac12n_2.
+\end{align}
+Cada triángulo tiene tres aristas, y como $M^{(2)}$ no tiene frontera, cada arista es compartida por exactamente dos triángulos. Por lo tanto,
+\begin{equation}
+n_1=\frac32n_2.
+\end{equation}
+Así,
+\begin{align}
+\frac1{2\pi}\int_{M^{(2)}}R &= n_0-\frac12n_2\\
+&= n_0-n_2+\frac32n_2\\
+&= n_0-n_1+n_2.
+\end{align}
+Escribiendo esto en una forma explícitamente $SO(2)$-invariante usando $R=\frac12\epsilon_{ab}R^{ab}$, y recordando la definición de la característica de Euler,
+\begin{equation}\label{eq:vandyck}
+\frac1{4\pi}\int_{M^{(2)}}\epsilon_{ab}R^{ab}=\chi\left(M^{(2)}\right).
+\end{equation}
+Este resultado de von Dyck es asombroso. En el lado izquierdo tenemos la curvatura de la superficie, algo que puede variar localmente, de punto a punto, de una manera arbitrariamente salvaje. En el lado derecho tenemos la característica de Euler: un entero con información topológica global sobre el número de agujeros de la variedad. Según nuestra intuición ingenua, tal relación no debería ser cierta, ¡pero lo es!
+
+Como $M^{(2)}$ no tiene frontera, una característica de Euler no nula señala una clase de cohomología de segundo orden entera no trivial, llamada la clase de Euler: una 2-forma
+\begin{equation*}
+e^{(2)}(R)=\frac1{4\pi}\epsilon_{ab}R^{ab}
+\end{equation*}
+que es cerrada pero no exacta, y cuya integral es siempre un entero. Estas formas se comportan de manera opuesta a un lagrangiano: se puede cambiar la métrica, la curvatura, incluso la forma de la variedad tan salvajemente como se quiera, pero mientras no se cambie la topología, el valor de la integral permanece igual.
+
+En efecto, observemos que
+\begin{align}
+\epsilon_{ab}R^{ab} &= \frac12\epsilon_{ab}R^{ab}{}_{cd}\,e^c\wedge e^d,\\
+&= \delta^{cd}_{ab}\frac12R^{ab}{}_{cd}\,v^{(2)},\\
+&= R^{ab}{}_{ab}\,v^{(2)},\\
+&= \dd x^2\sqrt{|g|}\,R,
+\end{align}
+donde $R$ es el escalar de Ricci. Así, la misma expresión que en $d=4$ da el lagrangiano de Einstein--Hilbert se convierte en $d=2$ en un invariante topológico. Muchas expresiones se comportan así: cuidado al cambiar de dimensión, ¡pues su lagrangiano favorito puede convertirse de pronto en un invariante topológico!
+
+\subsubsection*{El teorema de la bola peluda}
+Para cerrar este ciclo de ideas bidimensionales, volvamos a una afirmación que hicimos al comienzo de este curso y que prometí demostrar en algún momento: el teorema de la bola peluda. Establece que es imposible ``peinar'' una esfera; en otras palabras, no existe un campo vectorial que sea regular y no nulo en todas partes sobre $S^2$.
+
+Es notablemente simple demostrar esto por contradicción usando la ec.~\eqref{eq:vandyck} para una esfera (para la cual $\chi(S^2)=2$):
+\begin{equation}
+\frac1{2\pi}\int_{S^2}R=2,
+\end{equation}
+con $R=\dd\omega$ y $\omega=\omega^1{}_2$.
+
+Supongamos, por contradicción, que existe un campo vectorial $\vec V$ que ``peina la esfera'': es decir, $\vec V$ está definido en todas partes de $S^2$ y nunca se anula. Entonces podemos normalizarlo y definir un campo vectorial unitario suave
+\begin{equation}
+\vec e_1=\frac{\vec V}{|\vec V|},
+\end{equation}
+que también está globalmente definido sobre $S^2$ sin singularidades. En cada punto de $S^2$ podemos rotar $\vec e_1$ en $\pi/2$ para obtener un vector unitario ortogonal, globalmente definido, $\vec e_2$. Así hemos construido un marco ortonormal global $\{\vec e_1,\vec e_2\}$ sobre $S^2$.
+
+En este punto debemos recordar que exigir que el transporte paralelo sea compatible tanto con la conexión $\Gamma$ como con la conexión de espín $\omega$ lleva al llamado ``postulado de la tétrada'' para las 1-formas ortonormales $e^a=e^a{}_\mu\dd x^\mu$:
+\begin{equation}
+\partial_\mu e^a{}_\nu-\Gamma^\lambda{}_{\mu\nu}e^a{}_\lambda+\omega^a{}_{b\mu}e^b{}_\nu=0.
+\end{equation}
+Una relación análoga vale para los vectores de la base ortonormal $\vec e_a=e_a{}^\mu\partial_\mu$:
+\begin{equation}
+\partial_\mu e_a{}^\lambda+\Gamma^\lambda{}_{\mu\nu}e_a{}^\nu-\omega^b{}_{a\mu}e_b{}^\lambda=0.
+\end{equation}
+Los dos primeros términos constituyen la derivada covariante $\nabla=\partial+\Gamma$ actuando sobre el índice $\lambda$, así que esto suele escribirse como
+\begin{equation}
+\nabla_\mu e_a{}^\lambda=\omega^b{}_{a\mu}e_b{}^\lambda.
+\end{equation}
+Introduciendo la 1-forma $\nabla=\dd x^\mu\nabla_\mu$, podemos escribir
+\begin{equation}
+\nabla\vec e_a=\omega^b{}_a\otimes\vec e_b,
+\end{equation}
+que a veces se describe como la ecuación de transporte paralelo para el marco ortonormal.
+
+En dimensión $d=2$, como definimos $\omega=\omega^1{}_2=-\omega^2{}_1$, esto se convierte en
+\begin{align}
+\nabla\vec e_1 &= -\omega\otimes\vec e_2,\\
+\nabla\vec e_2 &= \omega\otimes\vec e_1.
+\end{align}
+Si $\vec e_1$ y $\vec e_2$ están globalmente definidos, entonces también lo están $\nabla\vec e_1$ y $\nabla\vec e_2$. Esto implica que $\omega$ también debe estar globalmente definida sobre $S^2$.
+
+Pero si $\omega$ estuviera globalmente definida, entonces $R=\dd\omega$ sería exacta, y por lo tanto, como $\partial S^2=\emptyset$,
+\begin{equation}
+\int_{S^2}R=\int_{S^2}\dd\omega=\int_{\partial S^2}\omega=0.
+\end{equation}
+Sin embargo, el teorema de Gauss--Bonnet nos dice que
+\begin{equation}
+\int_{S^2}R=4\pi.
+\end{equation}
+Esta contradicción muestra que $\omega$ no puede estar globalmente definida sobre $S^2$. A través de las ecs.~(7.428) y~(7.429), esto implica que $\vec e_1$ y $\vec e_2$ tampoco pueden estar globalmente definidos. Por lo tanto, un campo vectorial $\vec V$ globalmente regular y sin ceros sobre la esfera no existe, lo que demuestra el teorema de la bola peluda. Todo intento de peinarla debe producir un remolino (un punto donde el campo vectorial gira demasiado rápido) o un mechón (un punto donde el campo se anula).
+
+Notemos que la obstrucción para ``peinar'' la esfera está medida por la característica de Euler $\chi=2$. En variedades con $\chi=0$ (como el toro), esta obstrucción desaparece, y sí existen campos vectoriales globales, suaves y sin ceros.
+
+\subsection{El teorema de Chern--Gauss--Bonnet en dimensiones superiores}
+El teorema de la ec.~\eqref{eq:vandyck} puede extenderse a cualquier dimensión par (en dimensiones impares la característica de Euler se anula por la dualidad de Poincaré). El teorema general de Chern--Gauss--Bonnet--von Dyck para una variedad de dimensión $2n$ sin frontera es
+\begin{equation}\label{eq:CGB}
+\chi\left(M^{(2n)}\right)=\int_{M^{(2n)}}e^{(2n)}(R),
+\end{equation}
+con la clase de Euler $2n$-forma dada por
+\begin{equation}\label{eq:euler-class}
+e^{(2n)}(R)=\frac1{(2\pi)^n2^nn!}\epsilon_{a_1\cdots a_{2n}}R^{a_1a_2}\wedge\cdots\wedge R^{a_{2n-1}a_{2n}}.
+\end{equation}
+La primera demostración general (¡y de solo seis páginas!) de este profundo resultado se debió al genio de Shiing-Shen Chern en 1944.
+
+Corresponden varios comentarios. Primero, como $R^{ab}$ es una 2-forma, es posible escribir este resultado solo en $d=2n$. Esto tiene sentido, porque como hemos visto la característica de Euler se anula idénticamente en dimensiones impares debido a la dualidad de Poincaré.
+
+Segundo, los coeficientes no salen de un sombrero. Corresponden al pfaffiano. Esto se refiere al hecho de que en $d=2n$ es posible escribir el determinante de una matriz antisimétrica como $\det(A)=\mathrm{pf}(A)^2$, con
+\begin{equation}
+\mathrm{pf}(A)=\frac1{2^nn!}\epsilon_{a_1b_1\cdots a_nb_n}A^{a_1b_1}\cdots A^{a_nb_n}.
+\end{equation}
+Por esta razón, a veces en la literatura matemática este resultado se escribe de manera compacta como
+\begin{equation}
+e^{(2n)}(R)=\mathrm{pf}\left(\frac1{2\pi}R\right),
+\end{equation}
+donde se entiende que debe usarse el producto cuña y tomar el pfaffiano solo sobre los índices libres de $SO$ en lugar de sobre los índices de forma.
+
+Tercero, la $2n$-forma $e^{(2n)}\in H^{2n}_{\mathrm{dR}}\left(M^{(2n)}\right)$. Es cerrada, lo que puede parecer trivial porque $M^{(2n)}$ es $2n$-dimensional, pero es más interesante que eso. Supongamos que nuestra variedad está incrustada en una variedad de dimensión mayor: incluso en ese caso $\dd e^{(2n)}(R)=0$, debido a la identidad de Bianchi $DR^{ab}=0$ y a que $\epsilon_{a_1\cdots a_{2n}}$ es un tensor invariante de $SO$, $D\epsilon_{a_1\cdots a_{2n}}=0$. Y por supuesto, en general no es exacta, $e^{(2n)}(R)\neq\dd\alpha^{(2n-1)}$.
+
+La demostración general de la ec.~\eqref{eq:CGB} es difícil, pero su estructura global es similar al caso $d=2$. Primero, debemos triangular la variedad $M^{(2n)}$ con un complejo simplicial $2n$-dimensional. Allí encontramos nuestra primera dificultad: en el espacio plano bidimensional los ángulos internos de un triángulo suman $\pi$, pero no es tan simple en dimensiones superiores. En cambio, esto se generaliza al teorema de Gram--Euler para símplices planos, que relaciona ángulos de distinta dimensionalidad entre las caras del símplice. El corazón de la demostración de Chern de 1944 fue mostrar que para un $2n$-símplice incrustado
+\begin{equation}
+\text{defecto angular de }\sigma\left(\Delta^{2n}\right)=\int_{\sigma(\Delta^{2n})}e^{(2n)}(R).
+\end{equation}
+Después de eso, es posible seguir un razonamiento similar al del caso bidimensional y llegar a la ec.~\eqref{eq:CGB}.
+
+Demostrar la ec.~\eqref{eq:euler-class} con su coeficiente preciso es difícil, pero es trivial demostrar que la ec.~\eqref{eq:CGB} es invariante bajo transformaciones suaves, como se espera de un invariante topológico. En efecto, el cambio de $\chi$ bajo $\omega\to\omega+\delta\omega^{ab}$ es
+\begin{align}
+\delta\chi\left(M^{(2n)}\right) &= \int_{M^{(2n)}}\frac1{(2\pi)^n2^nn!}n\,\epsilon_{a_1\cdots a_{2n}}D\delta\omega^{a_1a_2}\wedge R^{a_3a_4}\wedge\cdots\wedge R^{a_{2n-1}a_{2n}},\\
+&= \int_{M^{(2n)}}\dd\left(\frac1{(2\pi)^n2^n(n-1)!}\epsilon_{a_1\cdots a_{2n}}\delta\omega^{a_1a_2}\wedge R^{a_3a_4}\wedge\cdots\wedge R^{a_{2n-1}a_{2n}}\right),\\
+&= 0,
+\end{align}
+porque $DR^{ab}=0$ y $M^{(2n)}$ no tiene borde.
+
+Esto significa que en toda dimensión par debemos ser cuidadosos con lo que usamos como lagrangiano para la gravedad. Recordemos que en $d=2$ el término de Einstein--Hilbert era un invariante (y por lo tanto inadecuado como lagrangiano). De la misma manera, en $d=4$ la clase de Euler es
+\begin{align}\label{eq:e4}
+e^{(4)}(R) &= \frac1{32\pi^2}\epsilon_{abcd}R^{ab}\wedge R^{cd},\\
+&= \frac1{32\pi^2}\epsilon_{abcd}\frac12R^{ab}{}_{mn}e^m\wedge e^n\wedge\frac12R^{cd}{}_{pq}e^p\wedge e^q,\\
+&= \frac1{32\pi^2}\frac14\delta^{mnpq}_{abcd}R^{ab}{}_{mn}R^{cd}{}_{pq}\,v^{(4)}.
+\end{align}
+En $d=4$ la expresión~\eqref{eq:delta-gen-rec} se convierte en
+\begin{equation}
+\delta^{mnpq}_{abcd}=\delta^{mn}_{ab}\delta^{pq}_{cd}-\delta^{mn}_{ac}\delta^{pq}_{bd}+\delta^{mn}_{ad}\delta^{pq}_{bc}+\delta^{mn}_{bc}\delta^{pq}_{ad}-\delta^{mn}_{bd}\delta^{pq}_{ac}+\delta^{mn}_{cd}\delta^{pq}_{ab},
+\end{equation}
+y por lo tanto, después de algo de álgebra, podemos escribir la clase de Euler 4-forma en la base coordenada como\footnote{En la literatura de gravedad este invariante suele llamarse el término de gravedad de ``Gauss--Bonnet'',
+\begin{equation}
+e^{(4)}(R)=\frac1{32\pi^2}\dd x^4\sqrt{|g|}\left(R^2-4R_{\mu\nu}R^{\mu\nu}+R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\right).
+\end{equation}
+¡Cuidado! Escribirlo así es un poco descuidado; esta expresión es válida solo en el caso de torsión nula. El orden de índices correcto en el caso general (torsión sin restricciones) es el de la ecuación siguiente.}
+\begin{equation}\label{eq:e4coord}
+e^{(4)}(R)=\frac1{32\pi^2}\dd x^4\sqrt{|g|}\left(R^2-4R_{\mu\nu}R^{\nu\mu}+R_{\mu\nu\rho\sigma}R^{\rho\sigma\mu\nu}\right),
+\end{equation}
+con $R_{\mu\nu}$ el tensor de Ricci generalizado. Significa que podemos usar la ec.~\eqref{eq:e4coord} como lagrangiano solo en $d>4$; en $d=4$ su variación es solo una derivada total. Observemos el poder del lenguaje de Cartan: escribir el carácter de Euler en términos de formas diferenciales como en la ec.~\eqref{eq:e4} hace evidente que esta expresión es un invariante, mientras que la expresión tensorial~\eqref{eq:e4coord} se ve básicamente igual en toda dimensión.
+
+\section{Forma característica de Chern--Weil}
+En la discusión anterior hubo un enorme contraste entre cosas difíciles de demostrar y otras triviales. En particular, es altamente no trivial encontrar la normalización correcta del lado derecho de la ec.~\eqref{eq:e4} de modo que su lado izquierdo sea la característica de Euler $\chi^{(2n)}$. Sin embargo, demostrar que integrar esta expresión sobre una $M^{(2n)}$ sin borde produce algún invariante (y por lo tanto algo inútil como principio de acción) fue directo. Más aún, observemos que esta invariancia fue consecuencia de la identidad de Bianchi para $R^{ab}$ y de que $\epsilon_{a_1\cdots a_{2n}}$ es un tensor invariante de $SO$, y no de ningún otro detalle.
+
+Esto motiva una enorme generalización de estos conceptos a cualquier (super)grupo de gauge más allá de $SO$. Para estudiarla, consideremos una 2-forma de curvatura de gauge general valuada en un álgebra, $F=F^A\otimes\boldsymbol{T}_A$,
+\begin{equation}
+F=\dd A+\frac12[A,A],
+\end{equation}
+y recordemos algunas de sus propiedades básicas. Primero, satisface la identidad de Bianchi $DF=\dd F+[A,F]=0$, donde debemos observar el uso de la derivada covariante en la representación adjunta. Además, bajo una transformación de gauge
+\begin{equation}
+A\to A'=gAg^{-1}+g\,\dd g^{-1}
+\end{equation}
+cambia en la representación adjunta como
+\begin{equation}
+F\to F'=gFg^{-1}.
+\end{equation}
+Al considerar una transformación de gauge infinitesimal $g=\mathbf{1}+\lambda$, tenemos
+\begin{equation}
+A\to A'=A-D\lambda,
+\end{equation}
+con
+\begin{equation}
+D\lambda=\dd\lambda+[A,\lambda],
+\end{equation}
+y
+\begin{equation}
+F\to F'=F+[\lambda,F].
+\end{equation}
+Consideremos una 1-forma de gauge valuada en el álgebra $X=X^A\otimes\boldsymbol{T}_A$, que se transforma bajo una transformación de gauge en la representación adjunta,
+\begin{equation}
+X\to X'=gXg^{-1}.
+\end{equation}
+Entonces es directo mostrar que
+\begin{equation}
+A=\bar A+X
+\end{equation}
+también es una conexión bien definida, y que su curvatura está dada por
+\begin{equation}\label{eq:F-barF}
+F=\bar F+\bar DX+\frac12[X,X],
+\end{equation}
+donde $\bar D=\dd+[\bar A,\cdot]$ es la derivada covariante de la conexión base $\bar A$.
+
+Asociados a un álgebra de Lie teníamos tensores simétricos, $n$-multilineales, invariantes $\langle\cdots\rangle:\mathfrak{g}^n\to\R$. Nos permitieron crear polinomios invariantes que satisfacen
+\begin{equation}
+\left\langle gZ_1g^{-1}\wedge gZ_2g^{-1}\wedge\cdots\wedge gZ_ng^{-1}\right\rangle=\langle Z_1\wedge Z_2\wedge\cdots\wedge Z_n\rangle.
+\end{equation}
+La versión infinitesimal de esto corresponde a
+\begin{equation}
+\langle(Z_1+[\lambda,Z_1])\wedge\cdots\wedge(Z_n+[\lambda,Z_n])\rangle=\langle Z_1\wedge Z_2\wedge\cdots\wedge Z_n\rangle,
+\end{equation}
+y por lo tanto a
+\begin{equation}
+\langle[\lambda,Z_1]\wedge Z_2\wedge\cdots\wedge Z_n\rangle+\cdots+\langle Z_1\wedge Z_2\wedge\cdots\wedge[\lambda,Z_n]\rangle=0,
+\end{equation}
+o, en breve,
+\begin{equation}
+\langle[\lambda,Z_1\wedge Z_2\wedge\cdots\wedge Z_n]\rangle=0.
+\end{equation}
+Esta es una propiedad general, válida para $\lambda$ y $Z_i$ arbitrarios. Por lo tanto, también implica
+\begin{equation}
+\langle[A,Z_1\wedge Z_2\wedge\cdots\wedge Z_n]\rangle=0,
+\end{equation}
+con $A$ una 1-forma, y de aquí podemos concluir que en general
+\begin{align}
+\dd\langle Z_1\wedge\cdots\wedge Z_n\rangle &= \langle\dd(Z_1\wedge\cdots\wedge Z_n)+[A,Z_1\wedge\cdots\wedge Z_n]\rangle,\\
+&= \langle D(Z_1\wedge\cdots\wedge Z_n)\rangle,\\
+&= \langle DZ_1\wedge Z_2\wedge\cdots\wedge Z_n\rangle+(-1)^{z_1}\langle Z_1\wedge D(Z_2\wedge\cdots\wedge Z_n)\rangle.
+\end{align}
+Inspirándonos en la expresión de Chern para la clase de Euler $e^{(2n)}(R)$, podemos definir la $2n$-forma característica de Chern--Weil $P^{(2n)}(F)$ como
+\begin{equation}
+P^{(2n)}(F)=k_n\left\langle F^{\wedge n}\right\rangle=k_n\Big\langle\underbrace{F\wedge\cdots\wedge F}_{n\ \text{veces}}\Big\rangle,
+\end{equation}
+con $k_n$ alguna constante que depende de $n$, y donde $\langle\bullet,\cdots,\bullet\rangle$ debe ser un tensor simétrico. Es directo demostrar que $P^{(2n)}$ es cerrada,
+\begin{equation}
+\dd P^{(2n)}=k_n\dd\langle F\wedge\cdots\wedge F\rangle=k_n\langle D(F\wedge\cdots\wedge F)\rangle=0.
+\end{equation}
+La integral de $P^{(2n)}$ sobre una variedad $2n$-dimensional sin borde $M^{(2n)}$ (en general, la integral de su \emph{pullback}, pero no quiero sobrecargar la notación),
+\begin{equation}
+\chi^{(2n)}=\int_{M^{(2n)}}P^{(2n)}(F),
+\end{equation}
+lleva información sugerente. Primero, observemos que si $P^{(2n)}$ es exacta, $P^{(2n)}=\dd\beta^{(2n-1)}$, entonces
+\begin{equation}
+\chi^{(2n)}=\int_{M^{(2n)}}\dd\beta^{(2n-1)}=\int_{\partial M^{(2n)}}\beta^{(2n-1)}=0.
+\end{equation}
+De modo que cualquier valor $\chi^{(2n)}\neq0$ nos dice que $P^{(2n)}$ representa una clase no trivial en $H^{2n}_{\mathrm{dR}}$, es decir, que no es exacta. Más aún, no cambia bajo perturbaciones ``infinitesimales'' arbitrarias $A\to\bar A=A+\delta A$. De hecho, de la ec.~\eqref{eq:F-barF}, en este caso tenemos $F\to\bar F=F+\delta F$ con $\delta F=D\delta A$, y por lo tanto
+\begin{align}
+\bar\chi^{(2n)} &= k_n\int_{M^{(2n)}}\left\langle\bar F^{\wedge n}\right\rangle=\chi^{(2n)}+k_nn\int_{M^{(2n)}}\left\langle D\delta A\wedge F^{\wedge n-1}\right\rangle,\\
+&= \chi^{(2n)}+k_nn\int_{M^{(2n)}}\dd\left\langle\delta A\wedge F^{\wedge n-1}\right\rangle=\chi^{(2n)}.
+\end{align}
+Este es un notable comportamiento general, la generalización de lo que ya observamos en el caso de Gauss--Bonnet: una integral que permanece invariante bajo cualquier variación infinitesimal, y que sería inútil como principio de acción. Motiva la siguiente pregunta: ¿qué pasa si vamos más allá de variaciones infinitesimales? ¿Qué pasa si calculamos $\chi^{(2n)}$ para alguna curvatura $F$, y luego para alguna curvatura completamente distinta $\bar F$ sobre la misma variedad? ¿Permanecerá constante $\chi^{(2n)}$, o cambiará? ¿Y qué significaría eso?
+
+En la década de 1940, Chern y Weil trabajaban juntos precisamente en estas preguntas, y su respuesta fue brillante.
+
+\subsection{El teorema de Chern--Weil}
+Consideremos dos conexiones 1-forma independientes $A$ y $\bar A$ tales que en general sus 2-formas de curvatura son distintas, $F\neq\bar F$, y consideremos la diferencia de sus $2n$-formas características de Chern--Weil,
+\begin{equation}
+\Delta P^{(2n)}=P^{(2n)}(F)-P^{(2n)}\left(\bar F\right)=k_n\left(\left\langle F^{\wedge n}\right\rangle-\left\langle\bar F^{\wedge n}\right\rangle\right),
+\end{equation}
+y lo que podría significar. Para estudiarlo, comencemos notando que la diferencia de conexiones $\Theta=A-\bar A$ se comporta, bajo una transformación de gauge, como un tensor de álgebra en la representación adjunta,
+\begin{equation}
+\Theta\to\Theta'=g\Theta g^{-1}.
+\end{equation}
+Entonces podemos definir una conexión interpolante\footnote{Observemos que este es en realidad el caso del 1-símplice del siguiente procedimiento: tomemos un punto de coordenadas $(\tau^0,\cdots,\tau^n)$ dentro de un $n$-símplice $\Delta^n$ según la definición~\eqref{eq:simplex},
+\begin{equation}
+\Delta^n=\left\{\left(\tau^0,\ldots,\tau^n\right)\in\R^{n+1}\ \Big|\ \tau^i\ge0,\ i=0,\ldots,n,\ \sum_{i=0}^n\tau^i=1\right\}
+\end{equation}
+y observemos que, dadas $n$ conexiones 1-forma distintas $A_i$, la combinación ``valuada en el símplice'' $A_{\vec\tau}=\sum_{i=0}^n\tau^iA_i$ también es una conexión bien definida (se comporta como una conexión bajo transformaciones de gauge).}
+\begin{equation}
+A_\tau=\bar A+\tau\Theta,
+\end{equation}
+tal que $A_0=\bar A$ y $A_1=A$.
+
+Entonces, de acuerdo con la ec.~\eqref{eq:F-barF} (ahora con conexión base $\bar A$), tenemos
+\begin{equation}
+F_\tau=\dd A_\tau+\frac12[A_\tau,A_\tau]=\bar F+\tau\bar D\Theta+\frac12\tau^2[\Theta,\Theta],
+\end{equation}
+con $\bar D\Theta=\dd\Theta+[\bar A,\Theta]$.
+
+Esta curvatura tiene una linda característica, a saber que
+\begin{equation}
+\frac{\dd F_\tau}{\dd\tau}=\bar D\Theta+\tau[\Theta,\Theta]=\dd\Theta+[\bar A+\tau\Theta,\Theta]=D_\tau\Theta.
+\end{equation}
+Esto es importante, porque la diferencia de las $2n$-formas características de Chern--Weil puede escribirse como
+\begin{equation}
+\Delta P^{(2n)}=k_n\left(\left\langle F^{\wedge n}\right\rangle-\left\langle\bar F^{\wedge n}\right\rangle\right)=k_n\int_{\tau=0}^{\tau=1}\frac{\dd}{\dd\tau}\left\langle F_\tau^{\wedge n}\right\rangle\dd\tau.
+\end{equation}
+Entonces es directo demostrar que
+\begin{align}
+\Delta P^{(2n)} &= k_n\int_{\tau=0}^{\tau=1}\dd\tau\,n\left\langle\frac{\dd F_\tau}{\dd\tau}\wedge F_\tau^{\wedge n-1}\right\rangle=k_n\int_{\tau=0}^{\tau=1}\dd\tau\,n\left\langle D_\tau\Theta\wedge F_\tau^{\wedge n-1}\right\rangle,\\
+&= k_n\int_{\tau=0}^{\tau=1}\dd\tau\,n\,\dd\left\langle\Theta\wedge F_\tau^{\wedge n-1}\right\rangle=\dd\left[nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle\Theta\wedge F_\tau^{\wedge n-1}\right\rangle\right].
+\end{align}
+Así, la diferencia $k_n\langle F^{\wedge n}\rangle-k_n\langle\bar F^{\wedge n}\rangle$ es siempre una forma exacta,
+\begin{equation}\label{eq:CW}
+k_n\left\langle F^{\wedge n}\right\rangle-k_n\left\langle\bar F^{\wedge n}\right\rangle=\dd T^{(2n-1)}\left(A,\bar A\right),
+\end{equation}
+donde el potencial $(2n-1)$-forma
+\begin{equation}
+T^{(2n-1)}\left(A,\bar A\right)=nk_n\int_{\tau=0}^{\tau=1}\dd\tau\left\langle\Theta\wedge F_\tau^{\wedge n-1}\right\rangle
+\end{equation}
+se llama la $(2n-1)$-forma de transgresión. Por lo tanto, tenemos el notable resultado de que cuando integramos la $2n$-forma característica de Chern--Weil sobre una variedad $2n$-dimensional sin borde,
+\begin{align}
+\chi^{(2n)} &= \int_{M^{(2n)}}k_n\left\langle F^{\wedge n}\right\rangle=\int_{M^{(2n)}}k_n\left\langle\bar F^{\wedge n}\right\rangle+\int_{M^{(2n)}}\dd T^{(2n-1)}\left(A,\bar A\right),\\
+&= \int_{M^{(2n)}}k_n\left\langle\bar F^{\wedge n}\right\rangle+\int_{\partial M^{(2n)}}T^{(2n-1)}\left(A,\bar A\right)=\int_{M^{(2n)}}k_n\left\langle\bar F^{\wedge n}\right\rangle,
+\end{align}
+esta cantidad es completamente independiente de la elección de conexión: es siempre el mismo número. Por lo tanto, el caso de Gauss--Bonnet era solo el ejemplo más simple de una estructura general. El punto es el siguiente: como la integral $\chi^{(2n)}=\int_{M^{(2n)}}P^{(2n)}$ siempre da el mismo número, no puede depender de ningún detalle local de los campos sobre la variedad. Lo único de lo que puede depender es de la topología de la variedad. Más aún, el factor de normalización $k_n$ siempre puede elegirse de modo que $\chi^{(2n)}$ sea algún entero que cuente alguna característica topológica de $M^{(2n)}$; por supuesto, a qué característica topológica particular se refiere $\chi^{(2n)}$ dependerá fuertemente de la elección del álgebra de Lie y del tensor invariante.
+
+El extraordinario resultado de la ec.~\eqref{eq:CW} se llama el teorema de Chern--Weil, y dada su importancia vale la pena explorar un poco de su historia. En 1943, Allendoerfer y Weil publicaron \emph{The Gauss--Bonnet theorem for Riemannian polyhedra} (Trans.~AMS 53, 101--129). Demostraron el teorema general de Gauss--Bonnet $2n$-dimensional (incluso para variedades con frontera), pero lo hicieron incrustando los poliedros en el espacio euclidiano. El resultado final era independiente de la incrustación, pero la demostración era larga y engorrosa, con un pesado andamiaje de incrustación. Ese mismo año Chern visitó el Instituto de Estudios Avanzados de Princeton, y Weil discutió este problema con él: el resultado final era hermoso, pero el camino era feo. La intuición de Weil era que debía existir una demostración totalmente intrínseca, sin recurrir a incrustaciones de poliedros en el espacio euclidiano. Tenía razón: Chern encontró una hermosa demostración intrínseca en menos de dos semanas, usando los marcos móviles de Cartan y muchas ideas originales propias. Las publicó en dos artículos, en 1944 y 1945: \emph{A Simple Intrinsic Proof of the Gauss--Bonnet Formula for Closed Riemannian Manifolds} (Ann.~Math.~45, 1944), donde da una demostración corta y elegante para variedades cerradas de dimensión par, y \emph{On the Curvatura Integra in a Riemannian Manifold} (Ann.~Math.~46, 1945), donde extendió estos resultados a variedades con frontera.
+
+El trabajo de Chern fue brillante; Weil y Chern siguieron trabajando juntos durante la década de 1940 y obtuvieron varios resultados extraordinarios, y el teorema de Chern--Weil que acabamos de ver es uno de ellos.
+
+Es importante remarcar que cuando la característica de Chern--Weil $P^{(2n)}(F)$ no es exacta, entrega un buen miembro de $H^{2n}_{\mathrm{dR}}$. Toda otra forma $\alpha^{(2n)}$ relacionada con ella a través de
+\begin{equation}
+\alpha^{(2n)}=P^{(2n)}(F)+\dd\beta^{(2n-1)}
+\end{equation}
+se dice que pertenece a la misma ``clase característica'' dentro de $H^{2n}_{\mathrm{dR}}$. Así, la característica de Chern--Weil y la clase característica son dos conceptos relacionados pero distintos. De acuerdo con el teorema de Chern--Weil, en general $P^{(2n)}(F)\neq P^{(2n)}\left(\bar F\right)$, pero ambas yacen en la misma clase característica dentro de $H^{2n}_{\mathrm{dR}}$.
+
+Ahora, la pregunta obvia es si es posible extender estos resultados a variedades con frontera. Chern y Weil encontraron la respuesta: ¡sí!
+
+El primer paso en esta dirección es notar que la ec.~\eqref{eq:CW},
+\begin{equation}
+\dd T^{(2n-1)}\left(A,\bar A\right)=P^{(2n)}(A)-P^{(2n)}\left(\bar A\right),
+\end{equation}
+puede leerse de una manera creativa, con $T^{(2n-1)}\left(A,\bar A\right)$ comportándose como un 1-símplice de $\bar A$ a $A$, y $\dd$ como su operador borde, donde los extremos corresponden a las características de Chern--Weil $P^{(2n)}(A)$ y $P^{(2n)}\left(\bar A\right)$. Realmente funciona: observemos que
+\begin{equation}
+\dd\left[T^{(2n-1)}\left(A,\bar A\right)+T^{(2n-1)}\left(\bar A,A\right)\right]=k_n\left\langle F^{\wedge n}\right\rangle-k_n\left\langle\bar F^{\wedge n}\right\rangle+k_n\left\langle\bar F^{\wedge n}\right\rangle-k_n\left\langle F^{\wedge n}\right\rangle=0,
+\end{equation}
+y
+\begin{multline}
+\dd\left[T^{(2n-1)}\left(A,\bar A\right)+T^{(2n-1)}\left(\bar A,\tilde A\right)+T^{(2n-1)}\left(\tilde A,A\right)\right]=k_n\left(\left\langle F^{\wedge n}\right\rangle-\left\langle\bar F^{\wedge n}\right\rangle+\left\langle\bar F^{\wedge n}\right\rangle\right.\\
+\left.-\left\langle\tilde F^{\wedge n}\right\rangle+\left\langle\tilde F^{\wedge n}\right\rangle-\left\langle F^{\wedge n}\right\rangle\right)=0,
+\end{multline}
+corresponden a 1-ciclos sin borde. Esto tiene sentido; observemos que la integral en la definición de transgresión puede entenderse como una integral sobre un 1-símplice abstracto
+\begin{equation}
+\Delta^1=\left\{\left(\tau^0,\tau^1\right)\in\R^2\ \Big|\ \tau^0,\tau^1\ge0,\ \tau^0+\tau^1=1\right\}
+\end{equation}
+como
+\begin{equation}
+T^{(2n-1)}(A_1,A_0)=nk_n\int_{\Delta^1}\dd\tau\,A_\tau\wedge F_\tau^{\wedge n-1},
+\end{equation}
+donde $F_\tau$ es la curvatura asociada a la conexión valuada en el 1-símplice $A_\tau=\tau^0A_0+\tau^1A_1$, y $\dd\tau A_\tau\in\Omega^1(\Delta^1)\otimes\Omega^1\left(M^{(d)}\right)\otimes\mathfrak{g}$ es la entidad
+\begin{equation}
+\dd\tau A_\tau=\dd\tau^0\otimes A_0+\dd\tau^1\otimes A_1.
+\end{equation}
+Esta interpretación mediante símplices es realmente útil; observemos que la expresión $T^{(2n-1)}\left(A,\bar A\right)+T^{(2n-1)}\left(\bar A,\tilde A\right)+T^{(2n-1)}\left(\tilde A,A\right)$ tiene la estructura del borde de un 2-símplice con vértices $\tilde A$, $\bar A$ y $A$. Como $\dd$ también funciona como operador borde en el espacio de símplices, la ecuación anterior corresponde a $\partial^2=0$. A partir de esto, podemos conjeturar que existe una $(2n-2)$-forma $Q^{(2n-2)}\left(A,\tilde A,\bar A\right)$, correspondiente a un 2-símplice con vértices $\tilde A$, $\bar A$ y $A$, tal que
+\begin{equation}\label{eq:Q-conj}
+T^{(2n-1)}\left(A,\bar A\right)+T^{(2n-1)}\left(\bar A,\tilde A\right)+T^{(2n-1)}\left(\tilde A,A\right)=\dd Q^{(2n-2)}\left(A,\tilde A,\bar A\right).
+\end{equation}

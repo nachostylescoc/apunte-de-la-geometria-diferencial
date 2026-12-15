@@ -1,0 +1,437 @@
+\chapter{Tamaños}
+
+\figura[0.5]{escuela_atenas}
+\begin{center}\itshape En este fragmento del mural \emph{La escuela de Atenas} (¿1510?) de Rafael, vemos a Euclides usando un compás para medir tamaños en un antiguo cajón de arena.\end{center}
+
+Volvamos al concepto original y muy concreto de geometría de la antigua Grecia. En tiempos clásicos, la geometría se refería a la estructura lógica que trataba de las marcas que podían dibujarse en un cajón de arena llamado ``\emph{ábax}'' ($\alpha\beta\alpha\xi$), usando un compás para medir distancias y un estilete con una regla para trazar líneas. De ahí deriva la palabra ábaco, en el sentido de tablero matemático.
+
+Estos dos instrumentos revelan los dos pilares fundamentales de la geometría: el concepto de tamaño y el concepto de afinidad, es decir, lo que entendemos por una ``línea recta''. En el lenguaje tensorial estándar, estos conceptos se codifican mediante el tensor métrico $g_{\mu\nu}$ y la conexión $\Gamma^\lambda{}_{\mu\nu}$. Aquí aprenderemos a codificar estos mismos conceptos de una manera independiente de las coordenadas, creada por Élie Cartan.
+
+\section{Métrica}
+Dado que el espacio tangente en un punto $T_pM^{(d)}$ y el espacio cotangente $T_p^*M^{(d)}$ son duales y de la misma dimensión, es posible crear un mapeo lineal invertible de un espacio al otro
+\[ g_p:T_pM^{(d)}\to T_p^*M^{(d)}, \]
+al que llamaremos la métrica. Este mapeo lineal asocia un vector $\vec\zeta(x)=\zeta^\mu(x)\partial_\mu\in T_xM^{(d)}$ con un covector $\tilde\zeta(x)=g_{\mu\nu}(x)\zeta^\nu(x)\dd x^\mu\in T_x^*M^{(d)}$; lo denotamos como
+\begin{equation}
+\zeta_\mu(x)=g_{\mu\nu}(x)\zeta^\nu(x)
+\end{equation}
+y obviamente se llama bajar el índice (o el mapeo bemol ``$\flat$'' en algunos textos de matemáticas). Las componentes de $g_p$ corresponden a un tensor de tipo $T({}_2)$,
+\begin{equation}
+g=g_{\mu\nu}\dd x^\mu\otimes\dd x^\nu\in T_p^*M^{(d)}\otimes T_p^*M^{(d)}.
+\end{equation}
+En física, a veces la métrica se denota con el símbolo $\dd s^2=g_{\mu\nu}\dd x^\mu\otimes\dd x^\nu$. Note que es solo un símbolo y que en general no existe un campo escalar $s$ tal que $g=\dd s\otimes\dd s$. Algunos matemáticos odian esta notación y puede provocar su ira. Úsela bajo su propio riesgo cuando haya matemáticos cerca.
+
+Este mapeo es invertible, y denotamos su inversa por
+\begin{equation}
+g_p^{-1}:T_p^*M^{(d)}\to T_pM^{(d)},
+\end{equation}
+y la llamamos la métrica inversa. Este mapeo lineal asocia el covector $\tilde\zeta(x)=\zeta_\mu(x)\dd x^\mu\in T_x^*M^{(d)}$ con el vector de componentes
+\begin{equation}
+\vec\zeta=\zeta_\mu(x)\,g^{\mu\nu}(x)\,\partial_\nu,
+\end{equation}
+que generalmente se denota como
+\begin{equation}
+\zeta^\nu(x)=\zeta_\mu(x)\,g^{\mu\nu}(x),
+\end{equation}
+y obviamente se llama ``subir el índice'' (o el mapeo sostenido ``$\sharp$'' en algunos textos de matemáticas). Las componentes de $g_p^{-1}$ corresponden a un tensor de tipo $T({}^2)$,
+\begin{equation}
+g^{-1}=g^{\mu\nu}\partial_\mu\otimes\partial_\nu\in T_pM^{(d)}\otimes T_pM^{(d)}
+\end{equation}
+y afortunadamente los físicos no han creado notaciones extrañas para él como ``$\dd s^{-2}$'' o algo peor.
+
+El hecho de que ambos mapeos sean inversos entre sí, y de que el cuerpo sea real, implica las siguientes propiedades:
+\begin{enumerate}
+\item $g^{\mu\lambda}g_{\lambda\nu}=g_{\nu\lambda}g^{\lambda\mu}=\delta^\mu_\nu$ (las componentes son inversas en sentido matricial)
+\item $g_{\mu\nu}=g_{\nu\mu}$ (la métrica es un tensor simétrico)
+\item $g^{\mu\nu}=g^{\nu\mu}$ (la métrica inversa es un tensor simétrico)
+\end{enumerate}
+Por supuesto, la métrica nos permite codificar el concepto de tamaño en una variedad, mapeando vectores a covectores y luego usando ese covector para mapear el vector original a los reales,
+\begin{equation}
+g_p:T_pM^{(d)}\to T_p^*M^{(d)}:T_pM^{(d)}\to\R.
+\end{equation}
+En términos muy simples, esto significa que el tamaño de un vector $\vec u=u^\mu\partial_\mu\in T_pM^{(d)}$ está dado por
+\begin{equation}
+u^2(x)=u^\mu(x)\,g_{\mu\nu}(x)\,u^\nu(x),
+\end{equation}
+donde en general ese $u^2(x)$ también podría no ser positivo. Esto es obviamente una generalización de la operación de producto punto ``$\cdot$'',
+\begin{equation}
+\cdot:T_pM^{(d)}\times T_pM^{(d)}\to\R,
+\end{equation}
+\begin{align}
+\vec A\cdot\vec B &= A^\mu(x)\,g_{\mu\nu}(x)\,B^\nu(x)\\
+&= A_\mu(x)B^\mu(x)=A^\mu(x)B_\mu(x)\\
+&= g\left(\vec A\right)\left(\vec B\right)=\vec A\left(g\left(\vec B\right)\right).
+\end{align}
+De manera similar, es posible tomar dos covectores $\tilde A=A_\mu\dd x^\mu$ y $\tilde B=B_\mu\dd x^\mu$ y definir su producto punto como
+\begin{equation}
+\cdot:T_p^*M^{(d)}\times T_p^*M^{(d)}\to\R,
+\end{equation}
+\begin{equation}
+\tilde A\cdot\tilde B=A_\mu(x)\,g^{\mu\nu}(x)\,B_\nu(x).
+\end{equation}
+Esto significa que es posible interpretar las componentes de la métrica y de la métrica inversa como los productos punto de las bases. En efecto, como $\partial_\mu=\delta_\mu^\rho\partial_\rho$ tenemos que
+\begin{align}
+\partial_\mu\cdot\partial_\nu &= \delta_\mu^\rho g_{\rho\sigma}\delta_\nu^\sigma\\
+&= g_{\mu\nu}.
+\end{align}
+De manera similar, tenemos que
+\begin{equation}
+\dd x^\mu\cdot\dd x^\nu=g^{\mu\nu}.
+\end{equation}
+Así, las bases $\partial_\mu$ y $\dd x^\mu$ son mutuamente ortonormales,
+\[ \partial_\nu(\dd x^\mu)=\dd x^\mu(\partial_\nu)=\delta^\mu_\nu, \]
+pero no son ortonormales bajo el producto punto a menos que la métrica sea diagonal y con valores $\pm1$.
+
+Por supuesto, por nuestra experiencia previa, sabemos que en casos como este puede ser práctico realizar un cambio de base a una ortonormal.
+
+¿Qué entendemos por una base ortonormal? Dado que nuestro cuerpo son los reales y que para todos los puntos de la variedad $g_{\mu\nu}(x)$ es invertible, esto significa que sus valores propios son siempre distintos de cero, aunque pueden ser positivos o negativos. Esto significa que mediante un cambio de base es posible llevar la métrica a una forma en la que solo permanecen los signos de sus valores propios,
+\[
+\eta_{ab}=\begin{pmatrix}
+-1 & & & & &\\
+ & \ddots & & & 0 &\\
+ & & -1 & & &\\
+ & & & +1 & &\\
+ & 0 & & & \ddots &\\
+ & & & & & +1
+\end{pmatrix},
+\]
+donde llamaremos $\eta_-$ al número de valores propios negativos y por lo tanto hay $d-\eta_-$ valores propios positivos. El caso $\eta_-=1$ y $d=4$ corresponde a la métrica de Minkowski con signatura $(-,+,+,+)$ en la convención del geómetra (en oposición a la convención del físico de partículas).
+
+Por lo tanto, definiremos una nueva base no coordenada $\{\vec e_a\}$ para $T_pM$ llamada la base de \emph{vielbein}\footnote{El nombre está en alemán porque el creador de esta idea fue el matemático alemán Hermann Weyl a principios del siglo~XX.} (``muchas patas'' en alemán),
+\begin{equation}
+\vec e_a=e_a{}^\mu(x)\,\partial_\mu,
+\end{equation}
+donde los $e_a{}^\mu(x)$ son las ``matrices de transformación de base''.
+
+La nueva base $\{\vec e_a\}$ es ortonormal en el sentido de que exigiremos
+\begin{equation}
+\vec e_a\cdot\vec e_b=\eta_{ab},
+\end{equation}
+lo que implica que
+\begin{align}
+e_a{}^\mu e_b{}^\nu\,\partial_\mu\cdot\partial_\nu &= \eta_{ab},\\
+e_a{}^\mu e_b{}^\nu g_{\mu\nu} &= \eta_{ab}.
+\end{align}
+De manera similar, podemos proceder con la métrica inversa $g^{\mu\nu}$. Definiremos una base no coordenada $\{e^a\}$ para el espacio dual $T_p^*M$,
+\begin{equation}
+e^a=e^a{}_\mu(x)\,\dd x^\mu,
+\end{equation}
+donde los $e^a{}_\mu(x)$ son las ``matrices de transformación de base''. Podemos definir una matriz con los signos de los valores propios de $g^{\mu\nu}$ que tiene las mismas componentes
+\[
+\eta^{ab}=\begin{pmatrix}
+-1 & & & & &\\
+ & \ddots & & & 0 &\\
+ & & -1 & & &\\
+ & & & +1 & &\\
+ & 0 & & & \ddots &\\
+ & & & & & +1
+\end{pmatrix}
+\]
+y exigiremos que $\{e^a\}$ sea ortonormal en el sentido de que
+\begin{align}
+e^a{}_\mu e^b{}_\nu\,\dd x^\mu\cdot\dd x^\nu &= \eta^{ab},\\
+e^a{}_\mu e^b{}_\nu g^{\mu\nu} &= \eta^{ab}.
+\end{align}
+De esto podemos descubrir muchas propiedades para estas bases no coordenadas:
+\begin{enumerate}
+\item $e_a{}^\lambda e^b{}_\lambda=\delta^b_a$,
+\item $e^c{}_\nu e_c{}^\mu=\delta^\mu_\nu$,
+\item $\vec\zeta=\zeta^\mu\partial_\mu=\zeta^a\vec e_a$ con $\zeta^a=e^a{}_\mu\zeta^\mu$ y $\zeta^\mu=\zeta^ae_a{}^\mu$,
+\item $\tilde\alpha=\alpha_\mu\dd x^\mu=\alpha_ae^a$ con $\alpha_a=e_a{}^\mu\alpha_\mu$ y $\alpha_\mu=\alpha_ae^a{}_\mu$,
+\item Permiten reconstruir la métrica
+\begin{equation}
+g_{\mu\nu}=\eta_{ab}\,e^a{}_\mu e^b{}_\nu,
+\end{equation}
+y su inversa
+\begin{equation}
+g^{\mu\nu}=\eta^{ab}\,e_a{}^\mu e_b{}^\nu,
+\end{equation}
+\item Dada una $p$-forma $\alpha=\frac1{p!}\alpha_{\mu_1\cdots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}$, podemos expresarla en la base ortonormal de formas como
+\[ \alpha=\frac1{p!}\alpha_{a_1\cdots a_p}e^{a_1}\wedge\cdots\wedge e^{a_p}, \]
+donde $\alpha_{a_1\cdots a_p}=e_{a_1}{}^{\mu_1}\cdots e_{a_p}{}^{\mu_p}\alpha_{\mu_1\cdots\mu_p}$.
+\item La métrica puede expresarse como
+\[ g=g_{\mu\nu}(x)\dd x^\mu\otimes\dd x^\nu=\eta_{ab}\,e^a(x)\otimes e^b(x); \]
+es decir, la base ortonormal de 1-formas $e^a=e^a{}_\mu\dd x^\mu$ codifica la misma información que la métrica.
+\item Los índices griegos (coordenados) se suben y bajan con $g^{\mu\nu}$ y $g_{\mu\nu}$, pero los índices latinos se suben y bajan con $\eta^{ab}$ y $\eta_{ab}$. Esto implica, por ejemplo, que
+\begin{equation}
+e_a{}^\mu=\eta_{ab}\,g^{\mu\nu}e^b{}_\nu.
+\end{equation}
+\end{enumerate}
+
+\section{La importancia fundamental de lo que no es importante}
+Cuando expresamos la misma $p$-forma en dos sistemas de coordenadas distintos,
+\[ \tilde\alpha=\frac1{p!}\alpha_{\mu_1'\cdots\mu_p'}\dd x^{\mu_1'}\wedge\cdots\wedge\dd x^{\mu_p'}=\frac1{p!}\alpha_{\mu_1\cdots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p} \]
+y decimos que las componentes solo pueden cambiar de la forma
+\[ \alpha_{\mu_1'\cdots\mu_p'}(x')=\frac{\partial x^{\nu_1}}{\partial x^{\mu_1'}}\cdots\frac{\partial x^{\nu_p}}{\partial x^{\mu_p'}}\alpha_{\nu_1\cdots\nu_p}(x), \]
+lo que realmente estamos diciendo es que la entidad geométrica $\tilde\alpha$ es la misma, sin importar qué nombres usemos para los puntos del espacio.
+
+En otras palabras, en el lenguaje tensorial usual, las coordenadas actúan como un andamiaje engorroso sin realidad física ni matemática.
+
+En efecto, observemos que al escribir la misma forma del ejemplo anterior como
+\begin{equation}\label{eq:alfa-ortonormal}
+\tilde\alpha=\frac1{p!}\alpha_{a_1\cdots a_p}e^{a_1}\wedge\cdots\wedge e^{a_p},
+\end{equation}
+tenemos que bajo transformaciones de coordenadas ¡la forma de la ec.~\eqref{eq:alfa-ortonormal} no cambia! ¡Ni siquiera cambian las componentes $\alpha_{a_1\cdots a_p}$!
+
+Al usar la base ortonormal, la simetría de invarianza bajo transformaciones de coordenadas deja de jugar algún papel. Se convierte en una simetría trivial, de una manera muy similar a cómo la invarianza bajo transformaciones de unidades de las ecuaciones de la física es trivial.
+
+Desde el punto de vista de la teoría de grupos, una manera de ver esto es que las matrices $\frac{\partial x^\mu}{\partial x^{\nu'}}$ de cambios de coordenadas forman el grupo lineal general $GL(d)$, que es el grupo de matrices invertibles de $d\times d$. Este grupo es simplemente demasiado grande: todos los grupos representables con una representación matricial de $d\times d$ constituyen un subgrupo de $GL(d)$. El problema con esto es que si hay una simetría físicamente relevante en nuestro problema, queda escondida en un mar de simetría irrelevante dentro de $GL(d)$.
+
+Para darnos cuenta de esto, definamos una nueva cobase en términos de la antigua en cada punto del espaciotiempo, es decir,
+\[ \bar e^a(x)=\Lambda^a{}_b(x)\,e^b(x). \]
+Exigiremos que la nueva base sea tan ortonormal como la anterior, es decir, que también satisfaga
+\[ g_{\mu\nu}=\eta_{ab}\,\bar e^a{}_\mu\bar e^b{}_\nu=\eta_{cd}\,e^c{}_\mu e^d{}_\nu. \]
+Bueno, esto significa que
+\[ g_{\mu\nu}=\eta_{ab}\Lambda^a{}_c\Lambda^b{}_d\,e^c{}_\mu e^d{}_\nu=\eta_{cd}\,e^c{}_\mu e^d{}_\nu \]
+y por lo tanto, el resultado inesperado es que
+\begin{equation}\label{eq:lambda-eta}
+\eta_{ab}\Lambda^a{}_c(x)\Lambda^b{}_d(x)=\eta_{cd}.
+\end{equation}
+Como $\eta_{ab}$ tiene $\eta_-$ signos negativos y $d-\eta_-$ signos positivos, esto significa que las cobases ortonormales $e^a(x)$ están relacionadas entre sí, en cada punto del espacio, por transformaciones locales de $O(d-\eta_-,\eta_-)$. Esto es asombroso, pues es una simetría oculta en la idea de métrica. Pero podemos ir aún más lejos: para definir integración (y por lo tanto principios de acción), trabajaremos con variedades orientables. Pero de la ec.~\eqref{eq:lambda-eta}, en general tenemos que $\det(\Lambda)=\pm1$. Y aquellas transformaciones con $\det(\Lambda)=-1$ son precisamente las que corresponden a reflexiones, que cambian la orientación del espacio. Por lo tanto, nos restringiremos a transformaciones locales $\Lambda^a{}_b(x)$ que satisfacen la ec.~\eqref{eq:lambda-eta} y que además tienen $\det(\Lambda)=+1$.
+
+Esto significa que las transformaciones que admitiremos van de una base ortonormal a otra, preservando la orientación del espacio, y son las rotaciones locales $\Lambda^a{}_b(x)$ del grupo $SO(d-\eta_-,\eta_-)$.
+
+¡Esta es una sorpresa increíble! En el caso de la relatividad general, tenemos una variedad orientable y curva $M^{(4)}$, que en general NO corresponde al espacio de Minkowski. Sin embargo, ¡en cada punto del espaciotiempo, todas las bases ortonormales posibles en ese punto están relacionadas entre sí por transformaciones de Lorentz!\footnote{Estrictamente hablando, una transformación de Lorentz es una transformación de $SO(3,1)$ que además satisface no invertir la dirección del tiempo, denotada por $SO^+(3,1)$. El grupo $SO(3,1)$ consta de cuatro partes que NO son simplemente conexas, generadas por $SO^+(3,1)$ actuando sobre el grupo discreto $\{\mathbf{1},\mathbb{P},\mathbb{T},\mathbb{PT}\}$, donde $\mathbb{P}=\mathrm{diag}(1,-1,-1,-1)$ y $\mathbb{T}=\mathrm{diag}(-1,1,1,1)$.} Este es un ejemplo de una simetría físicamente relevante que estaba escondida entre todas las simetrías de $GL(d)$. Note que no hemos impuesto la simetría $SO(d-\eta_-,\eta_-)$; la hemos descubierto como la simetría que mapea bases ortonormales en bases ortonormales al considerar una variedad con una métrica y un cuerpo real.
+
+\subsection{Fibrado principal}
+Tenemos en nuestras manos un concepto simple pero fundamental. El concepto es que, dada cierta geometría, es posible cambiar los vielbeins $e^a(x)$ por otros
+\begin{align*}
+e^a(x)\to e^{a\prime}(x) &= \Lambda^a{}_b(x)\,e^b(x),\\
+\vec e_a\to\vec e_a'(x) &= \vec e_b(x)\,\Lambda_a{}^b(x)
+\end{align*}
+donde estas nuevas bases $\{e^{a\prime}(x)\}$ y $\{\vec e_a'(x)\}$ son tan ortonormales como las anteriores siempre que $\boldsymbol\Lambda(x)=\Lambda^a{}_b(x)$ pertenezca al \textbf{grupo de Lorentz} (junto con su inversa $\boldsymbol\Lambda^{-1}(x)=\Lambda_a{}^b(x)$). Esto significa que en cada punto de la variedad podemos elegir un elemento distinto del grupo de Lorentz, y todo sigue igual.
+
+Esto es muy similar a cuando definimos campos vectoriales a través del fibrado tangente $TM^{(d)}$. Sobre cada punto $p$ de $M^{(d)}$ hay un espacio tangente $T_pM^{(d)}$, y un campo vectorial corresponde a una sección $\sigma:M^{(d)}\to TM^{(d)}$ sobre el fibrado, es decir, a elegir un elemento de cada espacio tangente.
+
+Para describir esta simetría, debemos recurrir a una estructura similar, llamada \textbf{fibrado principal} $P$. Ahora tenemos un grupo de simetría $G$ (en nuestro caso, $G=SO(\eta_-,d-\eta_-)$) en cada punto de la variedad, \textbf{el grupo es nuestra fibra}. Nuestra elección particular de $\Lambda^a{}_b(x)$ sobre cierto abierto $U_A$ corresponde a una sección $\sigma_A:U_A\to P$ del fibrado principal. Así como hay variedades que no admiten campos vectoriales globales sin singularidades, dependiendo de la topología de $M^{(d)}$, también hay variedades que no admiten una sección global $\sigma$ para su fibrado principal. En general, solo es posible hacer secciones sobre abiertos, y en las intersecciones $U_A\cap U_B\neq\emptyset$ puede haber dos secciones distintas $\sigma_A$ y $\sigma_B$,
+\begin{align}
+\sigma_A &: U_A\to P,\\
+\sigma_B &: U_B\to P.
+\end{align}
+Como la fibra es un grupo en cada punto $p\in U_A\cap U_B$, siempre existe un elemento del grupo $\tau_{BA}(p)\in G$ que me lleva de la sección $\sigma_A(p)\in G$ a la sección $\sigma_B(p)$,
+\begin{equation}
+\sigma_B(p)=\tau_{AB}(p)\circ\sigma_A(p)
+\end{equation}
+que corresponde a
+\begin{equation}
+\tau_{AB}(p)=\sigma_A^{-1}(p)\circ\sigma_B(p).
+\end{equation}
+En matemática, ir de una sección a otra usando $\tau_{BA}(p)$ se llama hacer una transición de la sección $\sigma_A$ a la sección $\sigma_B$. En física llamamos a la misma operación una \textbf{transformación de gauge}, y es la idea protagonista en nuestra comprensión de las cuatro interacciones fundamentales. Cada interacción corresponde básicamente a distintas elecciones de grupo de simetría para la fibra.
+
+\figura[0.5]{fibrado_principal}
+
+\section{Volumen}
+Como ya hemos visto, en el formalismo de Cartan es posible definir la integración sin recurrir a ninguna noción de tamaño ni de infinitesimales. Sin embargo, una vez que definimos una métrica, es posible usar la integración para definir el volumen o tamaño de la variedad.
+
+La razón es la siguiente. Uno podría intentar, erróneamente, definir el volumen de una variedad $M^{(d)}$ sin recurrir a la métrica como
+\[ \mathrm{vol}\left(M^{(d)}\right)=\int_{M^{(d)}}\dd x^1\wedge\cdots\wedge\dd x^d. \]
+El problema es que el objeto que estamos integrando se comporta de esta manera bajo transformaciones de coordenadas
+\[ \dd x^{1\prime}\wedge\cdots\wedge\dd x^{d\prime}=\left|\frac{\partial x'}{\partial x}\right|\dd x^1\wedge\cdots\wedge\dd x^d, \]
+y por lo tanto la definición de volumen cambia con nuestra elección de nombres: eso implica que no tiene sentido matemático ni físico.
+
+Veamos en cambio qué ocurre cuando definimos la misma estructura pero usando la base ortonormal de 1-formas:
+\[ v^{(d)}=e^1\wedge\cdots\wedge e^d. \]
+De la misma manera que antes,
+\[ e^{a_1}\wedge\cdots\wedge e^{a_d}=\frac1{d!}\delta^{a_1\cdots a_d}_{b_1\cdots b_d}\,e^{b_1}\wedge\cdots\wedge e^{b_d}, \]
+y por lo tanto,
+\[ e^1\wedge\cdots\wedge e^d=\frac1{d!}\epsilon_{b_1\cdots b_d}\,e^{b_1}\wedge\cdots\wedge e^{b_d}. \]
+En este punto ocurre algo singular que seguramente le sacaría una sonrisa a Levi-Civita. A diferencia de antes, esta nueva versión de la forma de volumen NO cambia bajo transformaciones de coordenadas. Sin embargo, si tenemos la libertad de realizar transformaciones locales $\Lambda^a{}_b(x)\in SO(d-\eta_-,\eta_-)$, bajo estas transformaciones,
+\[ e^a\to\bar e^a=\Lambda^a{}_b\,e^b, \]
+y por lo tanto la forma de volumen cambia como $v^{(d)}\to\bar v^{(d)}$,
+\begin{align*}
+\bar v^{(d)} &= \bar e^1\wedge\cdots\wedge\bar e^d\\
+&= \frac1{d!}\epsilon_{a_1\cdots a_d}\bar e^{a_1}\wedge\cdots\wedge\bar e^{a_d},\\
+&= \frac1{d!}\epsilon_{a_1\cdots a_d}\Lambda^{a_1}{}_{b_1}\cdots\Lambda^{a_d}{}_{b_d}\,e^{b_1}\wedge\cdots\wedge e^{b_d},\\
+&= \det(\Lambda)\,\frac1{d!}\epsilon_{a_1\cdots a_d}\,e^{a_1}\wedge\cdots\wedge e^{a_d},\\
+&= \det(\Lambda)\,v^{(d)}.
+\end{align*}
+Pero como $\Lambda^a{}_b(x)\in SO(d-\eta_-,\eta_-)$, tenemos que $\det(\Lambda)=+1$ y por lo tanto
+\[ \bar v^{(d)}=v^{(d)}. \]
+Por lo tanto, definimos
+\begin{equation}
+\mathrm{vol}\left(M^{(d)}\right)\equiv\int_{M^{(d)}}v^{(d)},
+\end{equation}
+donde
+\[ v^{(d)}=e^1\wedge\cdots\wedge e^d=\frac1{d!}\epsilon_{a_1\cdots a_d}\,e^{a_1}\wedge\cdots\wedge e^{a_d} \]
+se llama la $d$-forma de volumen.
+
+Todo esto parece razonable y bastante intuitivo. Sin embargo, sería bueno ver qué significa esto en el viejo lenguaje tensorial. Bueno, tenemos que
+\begin{align*}
+\mathrm{vol}\left(M^{(d)}\right) &\equiv\int_{M^{(d)}}\frac1{d!}\epsilon_{a_1\cdots a_d}\,e^{a_1}{}_{\mu_1}\cdots e^{a_d}{}_{\mu_d}\,\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_d},\\
+&= \int_{M^{(d)}}\det\left(e^a{}_\mu\right)\frac1{d!}\epsilon_{\mu_1\cdots\mu_d}\,\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_d},\\
+&= \int_{M^{(d)}}\det\left(e^a{}_\mu\right)\dd x^1\wedge\cdots\wedge\dd x^d.
+\end{align*}
+Como
+\[ g_{\mu\nu}=\eta_{ab}\,e^a{}_\mu e^b{}_\nu, \]
+tenemos que
+\[ \det(g_{\mu\nu})=\det(\eta_{ab})\left[\det\left(e^a{}_\mu\right)\right]^2. \]
+Aquí conviene darse cuenta de que, como $\eta_{ab}$ contiene los signos de los valores propios de $g_{\mu\nu}$,
+\[ \mathrm{sgn}\left[\det(g_{\mu\nu})\right]=\det(\eta_{ab}), \]
+y por lo tanto
+\[ |\det(g_{\mu\nu})|=\left[\det\left(e^a{}_\mu\right)\right]^2. \]
+Así, tenemos que
+\[ \det\left(e^a{}_\mu\right)=\pm\sqrt{|g|}, \]
+donde usamos la abreviatura usual en relatividad general $g=\det(g_{\mu\nu})$.
+
+El signo $\pm$ puede parecer intrigante, pero no tiene significado físico intrínseco. Lo que ocurre es que como
+\[ e^1\wedge\cdots\wedge e^d=\det\left(e^a{}_\mu\right)\dd x^1\wedge\cdots\wedge\dd x^d, \]
+lo que ese signo mide realmente es si estamos eligiendo $e^1\wedge\cdots\wedge e^d$ con la misma orientación que $\dd x^1\wedge\cdots\wedge\dd x^d$ o con la orientación opuesta. El determinante $\det\left(e^a{}_\mu\right)$ no tiene significado geométrico ni físico intrínseco; solo lo tiene la combinación $\det\left(e^a{}_\mu\right)\dd x^1\wedge\cdots\wedge\dd x^d$. Supondremos que hacemos una elección razonable de coordenadas y que $\det\left(e^a{}_\mu\right)$ es positivo. En ese caso, tenemos que el volumen de nuestra variedad puede expresarse en la base coordenada como
+\begin{equation}
+\mathrm{vol}\left(M^{(d)}\right)=\int_{M^{(d)}}\sqrt{|g|}\,\dd x^1\wedge\cdots\wedge\dd x^d.
+\end{equation}
+Muchas veces se usa la notación $\dd^dx=\dd x^1\wedge\cdots\wedge\dd x^d$ para expresar esta relación.
+
+En toda esta demostración, la clave está en que $\epsilon_{a_1\cdots a_d}$ se comporta como un \textbf{tensor invariante} de $SO(d-\eta_-,\eta_-)$, a diferencia de $\epsilon_{\mu_1\cdots\mu_d}$ que no es un tensor de $GL(d)$. Lo único de lo que hay que tener cuidado es de subir y bajar índices con la métrica $\eta_{ab}$. En efecto,
+\begin{align*}
+\eta^{a_1b_1}\cdots\eta^{a_db_d}\,\epsilon_{b_1\cdots b_d} &= \det(\eta_{ab})\,\epsilon^{a_1\cdots a_d},\\
+&= (-1)^{\eta_-}\,\epsilon^{a_1\cdots a_d}.
+\end{align*}
+Así, al subir y bajar índices del Levi-Civita $\epsilon$ con $\eta^{ab}$ y $\eta_{ab}$, debemos multiplicar cuidadosamente por $\pm1$ según la signatura de $\eta_{ab}$.
+
+Algo extremadamente importante para la física es que todo grupo de Lie continuamente conectado con la identidad tiene tensores invariantes. En el caso de $SO(d-\eta_-,\eta_-)$, tiene dos tensores invariantes primitivos dados por
+\begin{align}
+\Lambda^a{}_m\Lambda^b{}_n\,\eta_{ab} &= \eta_{mn},\\
+\Lambda^a{}_m\Lambda^b{}_n\Lambda^c{}_p\Lambda^d{}_q\,\epsilon_{abcd} &= \epsilon_{mnpq}.
+\end{align}
+Los tensores invariantes son los ingredientes fundamentales para construir lagrangianos invariantes bajo la simetría correspondiente.
+
+\section{Dual de Hodge}
+Algo curioso es que la dimensión del espacio $\Omega^p\left(M^{(d)}\right)$ de $p$-formas sobre la variedad $d$-dimensional no es del todo trivial. Es claro que $\Omega^0\left(M^{(d)}\right)$ es 1-dimensional y $\Omega^1\left(M^{(d)}\right)$ es $d$-dimensional. Pero cuando miramos $\Omega^2\left(M^{(d)}\right)$, es claro que por la antisimetría $e^1\wedge e^2$ no es independiente de $e^2\wedge e^1$, pero sí es linealmente independiente de $e^1\wedge e^3$, por ejemplo. En efecto, usando un poco de combinatoria, es directo demostrar que
+\[ \dim\left[\Omega^p\left(M^{(d)}\right)\right]=\binom dp=\frac{d!}{p!\,(d-p)!}. \]
+Pero esto tiene una implicancia bastante curiosa. Y es que como $\binom dp=\binom d{d-p}$, ¡entonces $\Omega^p\left(M^{(d)}\right)$ y $\Omega^{d-p}\left(M^{(d)}\right)$ tienen la misma dimensión!
+
+Dado que tanto $\Omega^p\left(M^{(d)}\right)$ como $\Omega^{d-p}\left(M^{(d)}\right)$ tienen estructura de espacio vectorial y la misma dimensión, debería ser posible definir un mapeo lineal invertible del tipo
+\[ *:\Omega^p\left(M^{(d)}\right)\to\Omega^{d-p}\left(M^{(d)}\right). \]
+Ese mapeo existe y se llama el \textbf{dual de Hodge}, en honor al brillante matemático británico Sir William Vallance Douglas Hodge.
+
+El único detalle es que para definirlo es necesario introducir el concepto de vielbein o metricidad en la variedad, por razones análogas a lo que ocurrió con el volumen\footnote{El problema básico es que el épsilon de Levi-Civita se comporta tensorialmente solo bajo $SO(d-\eta_-,\eta_-)$, que es una simetría definida en torno a un concepto de métrica. En otras palabras, estrictamente hablando, solo $\epsilon_{a_1\cdots a_d}$ tiene significado tensorial intrínseco, mientras que $\epsilon_{\mu_1\cdots\mu_d}$ es solo un ``pseudo''tensor.}.
+
+En efecto, dada una $p$-forma $\alpha\in\Omega^p\left(M^{(d)}\right)$,
+\[ \alpha=\frac1{p!}\alpha_{a_1\cdots a_p}\,e^{a_1}\wedge\cdots\wedge e^{a_p}, \]
+la $(d-p)$-forma dual de Hodge $*\alpha$ se define como
+\begin{equation}\label{eq:hodge}
+*\alpha=\frac1{(d-p)!\,p!}\,\alpha^{a_1\cdots a_p}\,\epsilon_{a_1\cdots a_pb_1\cdots b_{d-p}}\,e^{b_1}\wedge\cdots\wedge e^{b_{d-p}}.
+\end{equation}
+En otras palabras, podemos escribir
+\[ *\alpha=\frac1{(d-p)!}(*\alpha)_{b_1\cdots b_{d-p}}\,e^{b_1}\wedge\cdots\wedge e^{b_{d-p}} \]
+donde
+\[ (*\alpha)_{b_1\cdots b_{d-p}}=\frac1{p!}\alpha^{a_1\cdots a_p}\,\epsilon_{a_1\cdots a_pb_1\cdots b_{d-p}}. \]
+Este operador es invertible; es posible demostrar que
+\begin{equation}
+**\alpha=(-1)^{p(d-p)+\eta_-}\alpha,
+\end{equation}
+así que tenemos que $*^{-1}=(-1)^{p(d-p)+\eta_-}\,*$.
+
+En la literatura de física es muy común quedarse con la base coordenada y no mencionar la base ortonormal. Por esta razón, en lugar de usar la expresión de la ec.~\eqref{eq:hodge}, introducen una expresión equivalente pero algo más engorrosa,
+\[ *\alpha=\frac1{(d-p)!\,p!}\sqrt{|g|}\,\alpha^{\mu_1\cdots\mu_p}\,\epsilon_{\mu_1\cdots\mu_p\nu_1\cdots\nu_{d-p}}\,\dd x^{\nu_1}\wedge\cdots\wedge\dd x^{\nu_{d-p}}. \]
+\textbf{Ejercicio:} Demuestre que ambas expresiones para el dual de Hodge son equivalentes.
+
+En efecto, notemos lo siguiente. Todo principio de acción corresponde a la integración sobre una variedad $M^{(d)}$, y por lo tanto deberíamos tener un lagrangiano $d$-forma $\mathcal{L}^{(d)}=\frac1{d!}\mathcal{L}_{a_1\cdots a_d}e^{a_1}\wedge\cdots\wedge e^{a_d}$ con $d$ índices. Sin embargo, en las teorías de campos usuales siempre integramos un escalar sobre la variedad. ¿Cómo entendemos eso?
+
+La manera de resolver este misterio es a través del dual de Hodge. Observemos que la dimensión del espacio de 0-formas y de $d$-formas es la misma,
+\begin{align*}
+\dim\left[\Omega^0\left(M^{(d)}\right)\right] &= \binom d0=\frac{d!}{0!\,(d-0)!}=1,\\
+\dim\left[\Omega^d\left(M^{(d)}\right)\right] &= \binom dd=\frac{d!}{d!\,(d-d)!}=1,
+\end{align*}
+y por supuesto, el dual de Hodge mapea estos espacios entre sí,
+\begin{align*}
+*&:\Omega^0\left(M^{(d)}\right)\to\Omega^d\left(M^{(d)}\right),\\
+*&:\Omega^d\left(M^{(d)}\right)\to\Omega^0\left(M^{(d)}\right).
+\end{align*}
+Esto significa que siempre podemos escribir el lagrangiano $d$-forma como el dual de Hodge de una 0-forma (un escalar)
+\begin{align*}
+\mathcal{L}^{(d)} &= *\mathcal{L}^{(0)},\\
+&= \frac1{(d-0)!\,0!}\mathcal{L}^{(0)}\epsilon_{b_1\cdots b_d}\,e^{b_1}\wedge\cdots\wedge e^{b_d},\\
+&= v^{(d)}\mathcal{L}^{(0)},\\
+&= \sqrt{|g|}\,\dd^dx\,\mathcal{L}^{(0)}.
+\end{align*}
+La pregunta, por supuesto, es cómo determino $\mathcal{L}^{(0)}$ a partir de $\mathcal{L}^{(d)}$. Bueno,
+\begin{align*}
+*\mathcal{L}^{(d)} &= **\mathcal{L}^{(0)},\\
+\frac1{(d-d)!\,d!}\mathcal{L}^{a_1\cdots a_d}\epsilon_{a_1\cdots a_d} &= (-1)^{\eta_-}\mathcal{L}^{(0)},\\
+\frac1{d!}(-1)^{\eta_-}\mathcal{L}_{a_1\cdots a_d}\epsilon^{a_1\cdots a_d} &= (-1)^{\eta_-}\mathcal{L}^{(0)},
+\end{align*}
+y por lo tanto,
+\[ \mathcal{L}^{(0)}=\frac1{d!}\mathcal{L}_{a_1\cdots a_d}\epsilon^{a_1\cdots a_d}. \]
+En el caso $\mathcal{L}^{(0)}=1$, lo que recuperamos es una relación simple que condensa todo lo que hemos discutido:
+\[ v^{(d)}=*1. \]
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.3\linewidth]{hodge}\end{center}
+Sir William Vallance Douglas Hodge (1903--1975) fue un brillante geómetra escocés. Era el tipo de persona que se sentaba en silencio, miraba la geometría el tiempo suficiente y luego comenzaba a ver capas ocultas que nadie más había notado todavía.
+
+Pasó la mayor parte de su vida en Cambridge, y su campo era la topología y la idea emergente de que la geometría no trataba solo de formas, sino de invariantes estructurales más profundos. Hodge tomó esa perspectiva e hizo algo inusual con ella: la mezcló con el análisis de una manera que, en su momento, parecía casi poco natural.
+
+El resultado es lo que hoy llamamos teoría de Hodge.
+
+Veremos algunos elementos de ella al final del curso. A primera vista, la idea suena técnica, mezclando formas armónicas, laplacianos y cohomología, pero la intuición subyacente es sorprendentemente poética. Hodge mostró que en un espacio suficientemente bueno, cada clase de cohomología (el conjunto de $p$-formas cerradas pero no exactas) tiene un ``mejor representante posible'': algo suave, equilibrado, casi como un estado de tensión mínima. Es como si la geometría, cuando se la deja sola, prefiriera la armonía. El problema era que crear un operador laplaciano solo con la derivada exterior de Cartan $\dd:\Omega^p\to\Omega^{p+1}$ es imposible debido a $\dd^2=0$. La brillante solución de Hodge fue crear un nuevo operador de ``coderivada'' $\dd^\dagger:\Omega^p\to\Omega^{p-1}$ tal que $\dd^\dagger\dd\neq0$; revisaremos esta construcción más adelante. Curiosamente, la notación $*:\Omega^p\to\Omega^{d-p}$ no apareció en el trabajo de Hodge; el dual era solo una operación implícita para crear esta coderivada. Hasta donde sé, la estrella de Hodge apareció por primera vez como una notación pedagógica en el libro de texto de geometría diferencial de Flanders (1963) para explicar los operadores creados por Hodge.
+
+De todos modos, lo llamativo es que las ideas de Hodge no eran la dirección obvia. La geometría, la topología y el análisis eran en esa época, en muchos sentidos, lenguajes separados. Se familiarizó con las ideas de Cartan al leer el trabajo de De Rham, y después de eso Hodge decidió simplemente ignorar las fronteras entre estas áreas de la matemática. Las trató como si ya fueran una teoría unificada y trabajó en consecuencia. Eso requiere una perspectiva global y cierta clase de confianza tranquila.
+
+No era conocido por gestos dramáticos ni frases ingeniosas. De hecho, comparado con algunos de sus contemporáneos, parece bastante reservado, incluso algo formal. Pero creo que esa calma exterior escondía una especie de audacia conceptual. La famosa conjetura de Hodge, aún un problema abierto del Premio del Milenio con un premio de 1\,000\,000 de dólares, surge directamente de su manera de pensar: que las estructuras geométricas profundas deberían reflejarse en maneras analíticas muy precisas.
+
+Hay algo ligeramente paradójico en él. Su trabajo hoy se ve como fundacional, casi inevitable, especialmente en campos como la geometría algebraica e incluso la teoría de cuerdas. Pero en su momento no era nada obvio que esta síntesis funcionaría. Podría haber sido un callejón sin salida. En cambio, se convirtió en una hermosa piedra angular.
+\end{recuadro}
+
+\section{Tarea del capítulo 4}
+\begin{enumerate}
+\item \facil Demuestre que $e^a{}_\nu e_a{}^\mu=\delta^\mu_\nu$.
+
+\item \facil Demuestre que
+\[ g_{\mu\nu}=\eta_{ab}\,e^a{}_\mu e^b{}_\nu, \]
+y
+\[ g^{\mu\nu}=\eta^{ab}\,e_a{}^\mu e_b{}^\nu. \]
+
+\item \facil Demuestre que, dado un campo vectorial $\vec\zeta$, la conversión de componentes de la base coordenada a la base ortonormal y viceversa está dada por
+\begin{align*}
+\zeta^a &= e^a{}_\mu\zeta^\mu,\\
+\zeta^\mu &= e_a{}^\mu\zeta^a.
+\end{align*}
+
+\item \medio Demuestre que $\dim\left[\Omega^p\left(M^{(d)}\right)\right]=\binom dp=\dfrac{d!}{p!\,(d-p)!}$.
+
+\item \medio Demuestre que para cualquier $\alpha\in\Omega^p\left(M^{(d)}\right)$ se cumple que $**\alpha=(-1)^{p(d-p)+\eta_-}\alpha$.
+
+\item \medio Demuestre que dadas $\alpha,\beta\in\Omega^p\left(M^{(d)}\right)$,
+\begin{align*}
+\alpha &= \frac1{p!}\alpha_{a_1\cdots a_p}\,e^{a_1}\wedge\cdots\wedge e^{a_p},\\
+\beta &= \frac1{p!}\beta_{a_1\cdots a_p}\,e^{a_1}\wedge\cdots\wedge e^{a_p},
+\end{align*}
+se cumple que
+\[ \alpha\wedge*\beta=\beta\wedge*\alpha=\frac1{p!}\alpha_{a_1\cdots a_p}\beta^{a_1\cdots a_p}\,v^{(d)}. \]
+
+\item \facil El lagrangiano 4-forma del electromagnetismo clásico está dado por
+\[ \mathcal{L}^{(4)}=-\frac1{2\mu_0}F\wedge*F+A\wedge*J, \]
+donde $A$ y $J$ son 1-formas y $F=\dd A$. Escriba esta 4-forma en la base coordenada.
+
+\item \medio En el espacio euclidiano usual $\mathbb{E}^3$ y en coordenadas cartesianas, la métrica está dada por
+\[ g_3=\delta_{\mu\nu}\dd x^\mu\otimes\dd x^\nu. \]
+Considere ahora la incrustación $X:S^2\to\mathbb{E}^3$ dada por
+\begin{align*}
+x(\theta,\varphi) &= R\sin\theta\cos\varphi,\\
+y(\theta,\varphi) &= R\sin\theta\sin\varphi,\\
+z(\theta,\varphi) &= R\cos\theta.
+\end{align*}
+\begin{enumerate}
+\item Calcule el \emph{pull-back} de la métrica a $S^2$, $g_2=X^*g_3$.
+\item Encuentre las co-\emph{zweibeine} $e^i$ asociadas a $g_2$, $g_2=\delta_{ij}\,e^i\otimes e^j$ ($i,j=1,2$).
+\item Calcule las \emph{zweibeine} $e_i{}^\theta$, $e_i{}^\varphi$ ($i=1,2$).
+\item Encuentre la 2-forma de volumen $v^{(2)}\in\Omega^2\left(S^2\right)$ inducida por las co-\emph{zweibeine} $e^i$.
+\end{enumerate}
+
+\newpage
+
+\item \facil Sean $A(x),B(x)\in\Omega^1\left(\mathbb{E}^3\right)$ 1-formas y $\Phi(x)\in\Omega^0\left(\mathbb{E}^3\right)$ una 0-forma. Calcule explícitamente a qué operaciones del cálculo vectorial usual en $d=3$ corresponden las siguientes expresiones:
+\begin{enumerate}
+\item $*\dd*A=\,?$,
+\item $*(A\wedge B)=\,?$
+\item $*\dd A=\,?$,
+\item $*\dd*\dd\Phi=\,?$
+\end{enumerate}
+\emph{Pista:} use las \emph{dreibeine} $e^1=\dd x$, $e^2=\dd y$, $e^3=\dd z$ y aproveche el hecho de que bajo esta simple elección en $\mathbb{E}^3$ se cumple que $\dd e^a=0$.
+
+\item \facil Sea $M^{(3)}$ una subvariedad tridimensional compacta y orientable de $\mathbb{E}^3$, y sea $A(x)\in\Omega^1\left(M^{(3)}\right)$ una 1-forma. Según el teorema fundamental del cálculo exterior, tenemos que
+\[ \int_{M^{(3)}}\dd*A=\int_{\partial M^{(3)}}X^**A, \]
+donde $X$ es la incrustación $X:\partial M^{(3)}\to M^{(3)}$.
+
+Deduzca a qué teorema del cálculo vectorial usual corresponde este caso particular del teorema fundamental.
+\end{enumerate}

@@ -1,0 +1,511 @@
+\chapter{Cálculo}
+
+\figura[0.5]{mondrian}
+\begin{center}\itshape Composición, Piet Mondrian, 1916\end{center}
+
+\begin{recuadro}
+\itshape
+Los protagonistas de este curso serán las formas diferenciales. Ellas capturan de manera natural, en un solo concepto, las ideas de integración, orientabilidad y tubos de flujo. Personalmente, las obras del pintor holandés Piet Mondrian (1872--1944) me recuerdan a 2-formas sobre el lienzo.
+\end{recuadro}
+
+\newpage
+
+Si la física tiene un centro, ¿cuál sería? Por ejemplo, cuando un niño pregunta por qué ocurre algo (``¿por qué están los colores del arcoíris?, ¿por qué los metales se sienten fríos?'', etc.) iniciamos una cadena de ``porqués'' que siempre termina en una de las cuatro interacciones fundamentales. Si seguimos preguntando por qué, llegaremos a los principios de mínima acción y de ahí a la teoría cuántica de campos expresada en términos de la integral de camino de Feynman,
+\[ Z=\int\mathcal{D}\psi\,\exp\left(\frac{i}{\hbar}S[\psi,\partial\psi]\right), \]
+cuyo protagonista es el funcional de acción (es decir, una función de funciones) $S[\psi,\partial\psi]$, una integral sobre el espaciotiempo. En este sentido, se podría argumentar que el concepto de integración es una de las operaciones más fundamentales de la física.
+
+Sin embargo, hay un problema: tradicionalmente, la integración se estudia entre los físicos de manera algo poco rigurosa. En particular, un concepto al que rara vez se le da el énfasis adecuado es la idea de orientabilidad. Además, en general se sigue trabajando con una noción vaga de ``$\dd x$'', que significa un ``pedacito infinitesimal'' de $x$.
+
+Por supuesto, los matemáticos pusieron esto en orden hace mucho tiempo y ya resolvieron estos problemas. Uno de ellos fue Henri Léon Lebesgue (1875--1941), quien, a partir del trabajo de otros gigantes como Cauchy, Dirichlet, Riemann y Jordan, hizo un trabajo brillante en lo que hoy llamamos ``teoría de la medida'' en su tesis doctoral de 1901, titulada ``Integral, longitud, área'', bajo la guía de Émile Borel. Y por supuesto debemos mencionar a uno de los más grandes matemáticos del siglo~XX, Élie Cartan (1869--1951), quien realizó un trabajo revolucionario para generalizar las ideas de Lebesgue a variedades de geometría arbitraria y sin apoyarse en una estructura métrica. Cartan no solo fue un genio matemático; también demostró la inteligencia social de reciclar con astucia la notación ``$\dd x$'' de pedacitos pequeños, introducida originalmente en el siglo~XVII por Gottfried Wilhelm Leibniz (1646--1716). Así, a pesar de tener un significado mucho más profundo, las ecuaciones de la formulación de Cartan calzan de manera natural y casi idéntica con la notación original de Leibniz.
+
+Es decir, los matemáticos han hecho un trabajo histórico maravilloso y riguroso al definir la integración. Paradójicamente, aquí procederemos sin rigor alguno, pero daremos una visión intuitiva de las ideas centrales de medida y orientación, y de cómo se integran de manera natural en el lenguaje de formas diferenciales de Cartan.
+
+\section{Integración contando piedras}
+La integración fue creada por Arquímedes, reformulada por Leibniz y formalizada por Riemann a partir de la idea de descomponer un objeto en infinitos elementos ``infinitesimalmente pequeños''. Así, la integral se define como la ``suma continua'' de todos estos elementos infinitamente pequeños. La idea es brillante y revolucionaria, pero su talón de Aquiles es que depende de una noción de tamaño, es decir, distancia, área, volumen, etc., para poder hablar de ``infinitesimales''.
+
+Comencemos con la integral más simple de todas, sobre un segmento de $\R$,
+\[ \int_a^b\dd x=b-a. \]
+
+Cuando integramos de manera clásica, à la Leibniz, pensamos en estos $\dd x$ como ``elementos de línea infinitesimalmente pequeños'' que sumamos para obtener la longitud del segmento, $b-a$.
+
+Además, aquí encontramos por primera vez la noción de orientabilidad: ¡no es lo mismo recorrer el segmento de $a$ a $b$ que de $b$ a $a$! La integral se define sobre una línea orientada,
+\[ (a)\ \circ\!\!\longrightarrow\!\!\circ\ (b) \]
+
+El problema es que, al considerar la teoría de la relatividad, la distancia es un campo dinámico y, además, la noción de distancia no es ``definida positiva''. Por ejemplo, en el espaciotiempo, dos puntos sobre el cono de luz pueden tener una distancia $\Delta s=0$ entre ellos, a pesar de ser puntos en dos galaxias distintas. La idea de ``pequeños infinitesimales'' ya no es suficiente.
+
+El genio de Cartan consistió en darse cuenta de que la noción de integración puede definirse sin recurrir a distancias ni tamaños en la variedad; es una noción más primitiva que el tamaño. En un curioso giro de la historia, la clave está en el antiguo nombre de esta área de la matemática: \emph{calculus} (cálculo) es el diminutivo de \emph{calx}, ``piedra'' en latín. De ahí que aparezca en la raíz de palabras como calcita. Así, \emph{calculus} significa ``piedritas''; se usa para esta área de la matemática porque los antiguos romanos usaban piedritas para contar, que es quizás la operación matemática más simple y primitiva de todas. Desde un punto de vista poco riguroso pero intuitivo, la integración se puede reducir a contar.
+
+\subsection{La integral sobre un intervalo de \texorpdfstring{$\R$}{R}}\label{sec:integral-intervalo}
+Primero, dada una función $f: M^{(d)}\to\R$, pensemos en $\dd f$ como las hipersuperficies $(d-1)$-dimensionales de $f=\text{constante}$, y no como un elemento de algo ``infinitesimalmente pequeño''. Necesitamos sacar de nuestras mentes la idea primitiva de ``pequeños infinitesimales''; $\dd f$ corresponde a lo que en electromagnetismo llamaríamos el conjunto de ``superficies equipotenciales''.
+
+Para aclarar la idea, pensemos por ahora en $d=1$ y $M^{(1)}=[a,b]\subset\R$. En ese caso, $\dd f$ son hipersuperficies $(1-1)$-dimensionales de ``$f=\text{constante}$'', es decir, puntos orientados de dimensión 0, como se muestra en la siguiente figura,
+\figura[0.45]{cuentas_df}
+
+Consideremos una noción de integración aparentemente descabellada, muy vagamente inspirada en las ideas de Lebesgue, y comencemos con un espaciamiento uniforme del eje (vertical) de $f$. Al hacerlo, note el contraste con el espaciamiento no uniforme inducido sobre el eje (horizontal) de $[a,b]$.
+
+En este nuevo contexto, intentemos definir $\int_a^b\dd f$ como la operación de contar el número de ``superficies de dimensión 0'' $\dd f$ que existen entre $a$ y $b$. ¿Cuántas hay? Es obvio que el número es arbitrario: dependerá del intervalo de espaciamiento elegido para $f$. Lo importante es que, sea cual sea el intervalo entre los $\dd f$, el número total de superficies será siempre proporcional a $f(b)-f(a)$,
+\begin{equation}\label{eq:int-prop}
+\int_a^b\dd f\propto f(b)-f(a).
+\end{equation}
+Por convención, elegiremos el factor de proporcionalidad igual a 1 y por lo tanto tenemos que
+\begin{equation}\label{eq:int-df}
+\int_a^b\dd f=f(b)-f(a).
+\end{equation}
+
+En este sentido, $\dd f$ corresponde a una densidad de superficies de dimensión 0: es el tipo de entidad que, al integrarse sobre $M^{(1)}$, me da el ``número'' de superficies $f=\text{constante}$.
+
+Note que este conteo de superficies es orientado. Nuestras superficies de dimensión 0 no son puntos cualquiera: ¡tienen un lado! En efecto, no es lo mismo contarlas de izquierda a derecha que al revés; habría una diferencia de signo. Las superficies $f=\text{constante}$ saben que la función crece hacia la derecha; cuando elegimos recorrer $M^{(1)}$ de izquierda a derecha, estamos dando una dirección de referencia para comparar la dirección de nuestras superficies de dimensión 0. Más aún, la orientación del segmento induce una orientación en la frontera: la evaluación de $f$ en $(b)$ es positiva, mientras que la evaluación en $(a)$ es negativa. Y si somos todavía más imaginativos, podemos visualizar las 0-superficies $\dd f$ como pequeñas cuentas que ``avanzan'' sobre el segmento $[a,b]$. En este sentido, la Ec.~\eqref{eq:int-df} identifica la integral con el ``flujo de cuentas'' total que atraviesa el segmento.
+
+Todas estas interpretaciones dependen de que el segmento esté orientado. Observemos que, para representar explícitamente esta orientación, resultaría útil una coordenada. En nuestro caso, una buena coordenada $x$ podría ser cualquier función invertible\footnote{¡Si no fuera invertible, no sería una coordenada!} sobre $[a,b]$. La elegiremos orientada de la misma manera que la variedad, es decir, estrictamente creciente de izquierda a derecha. Entonces, en términos de ella, podemos escribir
+\[ \dd f=\partial_xf\,\dd x, \]
+y puede parecer que simplemente hemos jugado con el teorema fundamental del cálculo usual. Eso puede ser cierto, pero la idea es que la Ec.~\eqref{eq:int-df} ahora tiene un significado más profundo, independiente de cualquier noción de ``tamaño infinitesimalmente pequeño''. Recordemos que $\partial_x$ es un vector-operador base, que apunta en la dirección en que $x$ crece y mide la tasa de crecimiento, en esa dirección, de la entidad sobre la que actúa. Así, $\partial_xf>0$ cuando las superficies $f=\text{constante}$ tienen la misma dirección que las superficies $x=\text{constante}$ (es decir, cuando $f$ es ``creciente'') y $\partial_xf<0$ cuando las superficies $f=\text{constante}$ tienen dirección opuesta a las superficies $x=\text{constante}$ (es decir, cuando $f$ es ``decreciente''). Note que, al pensar a la manera de Cartan, las expresiones intuitivas del cálculo de Leibniz se reciclan, pero con un significado mucho más profundo.
+
+\newpage
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.38\linewidth]{cartan}\end{center}
+Élie Cartan (1869--1951) fue uno de los más grandes matemáticos de la historia de la humanidad, y es el héroe de estos apuntes.
+
+Sin embargo, era el tipo de genio que no parecía serlo. Hijo de un herrero, provenía de un origen muy modesto en una diminuta aldea alpina y tenía una personalidad tímida y callada. Tenía un estilo de trabajo muy peculiar: pensaba con extrema lentitud y de pronto producía ideas de una profundidad asombrosa, como si hubiera estado ensamblando en silencio todo un universo matemático en su cabeza. No era llamativo como Henri Poincaré; era más bien como un artesano o un relojero, que forja y conecta con cuidado conceptos delicados.
+
+Y lo que forjó fue extraordinario.
+
+Esencialmente inventó grandes partes de la geometría diferencial moderna: las formas diferenciales exteriores, los marcos móviles y la estructura profunda detrás de los grupos de Lie. Si los físicos podemos escribir teorías de gauge, entender espinores, o incluso formular la relatividad general en un lenguaje geométrico o generalizarla incluyendo torsión, es en no poca medida porque Cartan construyó en silencio la maquinaria décadas antes.
+
+Una de las rarezas de Cartan es cuán adelantado estaba a su tiempo. Sus artículos son famosos por ser compactos, abstractos y a menudo casi ilegibles en una primera lectura. Muchos matemáticos solo se dieron cuenta de su importancia décadas más tarde. Es como si Cartan escribiera para un público futuro que aún no lo alcanzaba.
+
+También hay un hermoso contraste anecdótico en su personalidad: a pesar de trabajar en algunas de las matemáticas más abstractas imaginables, era conocido por ser cálido, amable y profundamente dedicado a su familia. Su hijo, Henri Cartan, llegaría a ser a su vez un matemático importante, y la relación entre ambos refleja un lado más tranquilo y humano de Cartan que contrasta con la intimidante profundidad de su obra. Más aún, a pesar de vivir en el período turbulento de las dos guerras mundiales, con el auge de nacionalismos y extremismos por todas partes, se lo recuerda como un caballero amable y de buenos modales. Sus cartas con Einstein sobre el paralelismo absoluto son un ejemplo de profundidad intelectual y exquisita cortesía al discutir y, finalmente, discrepar en algunas ideas.
+
+Quizás el momento más revelador de Cartan es este: muchas de sus ideas (como las formas diferenciales que usaremos en cada página de estos apuntes) parecían al principio curiosidades técnicas. Hoy son tan fundamentales que las enseñamos como si fueran obvias. Esa suele ser la marca del verdadero genio: hacer que lo profundo parezca inevitable.
+
+Para mí, su genio fue tan grande que no solo resolvió problemas. Cambió el lenguaje en el que los problemas podían siquiera plantearse.
+
+\emph{El retrato de Cartan fue dibujado a mano por la artista chilena Valentina Marino.}
+\end{recuadro}
+
+\section{Orientabilidad: de 1-formas a \texorpdfstring{$p$}{p}-formas}
+Algo que destaca en el ejemplo anterior es que, para que funcione, debemos considerar la orientación: no eran solo puntos, sino puntos con un ``lado''.
+
+La noción práctica más primitiva de orientabilidad proviene de una observación experimental fundamental que hacemos en el espacio tridimensional usual: ¡es posible distinguir entre el zapato izquierdo y el zapato derecho! Órganos como las manos y los pies nos revelan que el espacio que habitamos tiene una propiedad intrínseca: la orientabilidad. Lo mismo sigue siendo cierto incluso a nivel de partículas fundamentales, donde hablamos de la quiralidad de la partícula en cuestión.
+
+Aunque parezca extraño, en una variedad no orientable pueden ocurrir cosas muy raras: por ejemplo, ¡después de recorrer un lazo cerrado en la variedad, un zapato izquierdo podría transformarse en uno derecho! Una de las definiciones más básicas de orientabilidad es que una variedad $M^{(d)}$ es orientable cuando no existen trayectorias cerradas a lo largo de las cuales pueda transportar una bola abierta y que, al traerla de vuelta a su punto de partida, la bola resulte reflejada.
+
+El ejemplo prototípico es la cinta de Möbius: ¡cuando consideramos un disco abierto sobre ella y lo llevamos alrededor de la cinta, aparece reflejado! Pruebe el experimento con una tira de papel y una moneda.
+
+Evitaremos estos espacios no orientables; la integración es mucho más fácil en variedades orientables\footnote{Por supuesto, con suficiente habilidad es posible definir la integración incluso sobre variedades no orientables. Sin embargo, la definición es engorrosa y poco natural; en este curso solo consideraremos variedades orientables.}. Esto significa que en nuestras definiciones debemos introducir una nueva notación que muestre explícitamente la relación entre integración y orientación.
+
+Para visualizar esto, resultan útiles los ejes coordenados\footnote{En rigor, deberíamos pensar en las hipersuperficies $(d-1)$-dimensionales $\dd x^\mu$ en lugar de los ejes coordenados. El argumento es el mismo: los ejes coordenados indican la dirección de avance de las hipersuperficies.}. Consideremos coordenadas cartesianas en $\R^d$ por simplicidad. Tenemos $d$ ejes coordenados que indican $d$ direcciones del espacio, y pensemos ahora en general en intercambios de ejes. Cuando hago un número impar de intercambios de ejes, el resultado es siempre una reflexión del espacio original (y cambia la orientación). En cambio, si hago un número par de intercambios de ejes, el resultado es siempre solo una rotación (y la orientación se mantiene).
+\figura[0.5]{intercambio_ejes}
+
+Esto significa que lo que necesitamos para indicar una orientación de referencia en $\R^d$ es una generalización de $\dd x$ mediante una entidad de la forma
+\[ \dd x^1\wedge\dd x^2\wedge\cdots\wedge\dd x^d, \]
+que satisface la propiedad de que $\forall i,j$, con $1\le i,j\le d$,
+\[ \dd x^1\wedge\cdots\wedge\dd x^i\wedge\cdots\wedge\dd x^j\wedge\cdots\wedge\dd x^d=-\,\dd x^1\wedge\cdots\wedge\dd x^j\wedge\cdots\wedge\dd x^i\wedge\cdots\wedge\dd x^d. \]
+Así, gracias al signo, podemos distinguir fácilmente si estamos trabajando con una orientación en la variedad o con la opuesta.
+
+Podemos construir tal entidad mediante el producto completamente antisimétrico
+\[ \dd x^1\wedge\cdots\wedge\dd x^d=\frac1{d!}\,\dd x^{[1}\otimes\cdots\otimes\dd x^{d]}. \]
+Por ejemplo,
+\begin{align*}
+\dd x^1\wedge\dd x^2 &= \frac1{2!}\left(\dd x^1\otimes\dd x^2-\dd x^2\otimes\dd x^1\right),\\
+\dd x^1\wedge\dd x^2\wedge\dd x^3 &= \frac1{3!}\left(\begin{aligned}
+&\dd x^1\otimes\dd x^2\otimes\dd x^3+\dd x^2\otimes\dd x^3\otimes\dd x^1+\dd x^3\otimes\dd x^1\otimes\dd x^2+{}\\
+&-\dd x^1\otimes\dd x^3\otimes\dd x^2-\dd x^3\otimes\dd x^2\otimes\dd x^1-\dd x^2\otimes\dd x^1\otimes\dd x^3
+\end{aligned}\right).
+\end{align*}
+
+Ingenuamente, esto nos llevaría a pensar que para integrar algo sobre $\R^d$, el tipo de densidad que deberíamos integrar es algo como
+\begin{equation}\label{eq:dens}
+\rho(x)\,\dd x^1\wedge\cdots\wedge\dd x^d.
+\end{equation}
+
+Pero hay un problema.
+\[
+\begin{aligned}
+\rho(\bar x)\,\dd\bar x^1\wedge\cdots\wedge\dd\bar x^d &= \rho(x)\,\frac{\partial\bar x^1}{\partial x^{\mu_1}}\cdots\frac{\partial\bar x^d}{\partial x^{\mu_d}}\,\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_d},\\
+&= \rho(x)\left|\frac{\partial\bar x}{\partial x}\right|\dd x^1\wedge\cdots\wedge\dd x^d,
+\end{aligned}
+\]
+donde $\left|\frac{\partial\bar x}{\partial x}\right|$ denota el jacobiano de la transformación. Para definir una densidad que no cambie bajo transformaciones de coordenadas, en lugar de la Ec.~\eqref{eq:dens}, la definición correcta de una densidad integrable sobre una variedad $d$-dimensional es el objeto
+\[ \tilde\rho=\frac1{d!}\rho_{\mu_1\cdots\mu_d}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_d}, \]
+donde $\rho_{\mu_1\cdots\mu_d}$ son las componentes de un tensor completamente antisimétrico de tipo $T({}_d)$. Así, bajo una transformación de coordenadas,
+\begin{align*}
+\frac1{d!}\rho_{\mu_1'\cdots\mu_d'}\dd x^{\mu_1'}\wedge\cdots\wedge\dd x^{\mu_d'} &= \frac1{d!}\frac{\partial x^{\rho_1}}{\partial x^{\mu_1'}}\cdots\frac{\partial x^{\rho_d}}{\partial x^{\mu_d'}}\rho_{\rho_1\cdots\rho_d}\frac{\partial x^{\mu_1'}}{\partial x^{\sigma_1}}\dd x^{\sigma_1}\wedge\cdots\wedge\frac{\partial x^{\mu_d'}}{\partial x^{\sigma_d}}\dd x^{\sigma_d},\\
+&= \frac1{d!}\delta^{\rho_1}_{\sigma_1}\cdots\delta^{\rho_d}_{\sigma_d}\rho_{\rho_1\cdots\rho_d}\dd x^{\sigma_1}\wedge\cdots\wedge\dd x^{\sigma_d},\\
+&= \frac1{d!}\rho_{\rho_1\cdots\rho_d}\dd x^{\rho_1}\wedge\cdots\wedge\dd x^{\rho_d},
+\end{align*}
+y por lo tanto este $\tilde\rho$ es una entidad independiente de las coordenadas elegidas. Este objeto $\tilde\rho$, que es la densidad lista para ser integrada globalmente sobre una variedad $d$-dimensional, se llama una $d$-forma.
+
+Por supuesto, esto parece estar en desacuerdo con todo lo que ya sabemos sobre integración. Estamos diciendo que, en rigor, los únicos tipos de entidades integrables en una variedad $d$-dimensional son tensores con $d$ índices antisimétricos. Solo después de un par de capítulos este misterio se resolverá por completo y la integración tradicional de escalares encajará en este nuevo contexto.
+
+Esto tiene una implicancia dramática para la física. Todo funcional de acción de una teoría de campos es una integral sobre un espaciotiempo $d$-dimensional,
+\begin{equation}\label{eq:accion}
+S=\int_{M^{(d)}}\mathcal{L}^{(d)},
+\end{equation}
+y por lo tanto todo lagrangiano es una $d$-forma,
+\begin{equation}\label{eq:lagrangiano}
+\mathcal{L}^{(d)}=\frac1{d!}\mathcal{L}_{\mu_1\cdots\mu_d}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_d}.
+\end{equation}
+Cuando buscamos el lagrangiano de cualquier teoría de campos, lo que buscamos es un lagrangiano que sea una $d$-forma. Más adelante veremos cómo esto se relaciona con la idea clásica de lagrangianos como escalares.
+
+Ahora bien, es evidente que aunque nuestra variedad es $d$-dimensional, en general podemos definir una $p$-forma sobre una variedad $M^{(d)}$ con $1\le p\le d$ como
+\[ \tilde\alpha=\frac1{p!}\alpha_{\mu_1\cdots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}. \]
+En general, llamaremos $\Omega^p\left(M^{(d)}\right)$ al conjunto de todos los campos de $p$-formas sobre $M^{(d)}$. En particular, el conjunto de campos escalares sobre $M^{(d)}$ es $\Omega^0\left(M^{(d)}\right)$.
+
+Las $p$-formas son el tipo de entidad que podemos traer de vuelta (\emph{pull-back}) a una subvariedad incrustada $\Sigma^{(p)}$,
+\begin{equation}\label{eq:incrustacion}
+X:\Sigma^{(p)}\to M^{(d)}
+\end{equation}
+y luego integrar sobre ella,
+\[ \int_{\Sigma^{(p)}}X^*\tilde\alpha. \]
+
+Una de las mejores cosas de trabajar con las integrales de Cartan,
+\[ \int_{M^{(d)}}\tilde\rho=\int_{M^{(d)}}\frac1{d!}\rho_{\mu_1\cdots\mu_d}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_d} \]
+es que todo es explícitamente invariante bajo cambios de coordenadas. No hay que preocuparse por jacobianos, coordenadas ni nada por el estilo, porque la notación se hace cargo automáticamente de los cambios de coordenadas (``cambios de variable de integración''). Podemos concentrar nuestra atención en la geometría, sin el desorden del andamiaje coordenado.
+
+\section{Interpretación geométrica de las \texorpdfstring{$p$}{p}-formas y su integración}
+Para tener una imagen mental accesible, comencemos considerando como ejemplo una 2-forma $F$ en $\R^3$, que en coordenadas cartesianas usuales solo tiene la componente no nula
+\[ F=\frac12F_{\mu\nu}\dd x^\mu\wedge\dd x^\nu=B_x(x,y,z)\,\dd y\wedge\dd z. \]
+Aquí podemos ver una representación gráfica de $\dd y$, $\dd z$, $\dd y\wedge\dd z$ y $F=B_x\,\dd y\wedge\dd z$ cuando $B_x=\text{cte.}$,
+\figura[0.65]{tubos_flujo}
+
+Cuando consideramos $F=B_x(x,y,z)\,\dd y\wedge\dd z$ en el sentido de Cartan, lo que tenemos es una generalización de las ideas de Lebesgue: las regiones con mayor $|B_x|$ corresponden a regiones de ``tubos más angostos'', o de mayor ``densidad de tubos''.
+\figura[0.5]{tubos_corte}
+
+Cuando incrustamos una variedad bidimensional $M^{(2)}$ en $\R^3$,
+\[ X: M^{(2)}\to\R^3, \]
+el \emph{pullback} $X^*F$ de $F$ asociado con esta incrustación corresponde simplemente a intersecar esta estructura de tubos con la subvariedad bidimensional $X\left(M^{(2)}\right)\subset\R^3$. Integrar $X^*F$ sobre $M^{(2)}$,
+\[ \int_{M^{(2)}}X^*F \]
+corresponde a ``contar'' el número de tubos de $F=B_x(x,y,z)\,\dd y\wedge\dd z$ que atraviesan $X\left(M^{(2)}\right)$. La idea es completamente análoga a la mostrada en la Sec.~\ref{sec:integral-intervalo}. Así, una región con un $B_x(x,y,z)$ más grande y, por lo tanto, muchos tubos muy angostos, contribuirá más al ``conteo-integración'' que una región con un $B_x(x,y,z)$ menor y tubos más anchos. Por supuesto, estos son tubos orientados. Esto significa que pueden contribuir de manera positiva o negativa a la integral.
+
+El campo electromagnético corresponde precisamente a una 2-forma, lo que es una hermosa manera de reivindicar las ideas de Faraday sobre las líneas de fuerza. La idea básica es que el campo electromagnético, en lugar de líneas de fuerza, corresponde a tubos de flujo en el espacio de Minkowski. En el presente ejemplo consideramos el caso en que $\vec E=0$ y el campo $\vec B$ no cambia en el tiempo; por lo tanto, podemos visualizar tubos de flujo magnético en una rebanada de espacio tridimensional. Para visualizar el campo electromagnético completo deberíamos dibujar tubos de flujo en el espacio de cuatro dimensiones; se puede encontrar más sobre esto en el libro \emph{Gravitation} de MTW.
+
+\subsection{Antisimetría}
+Cuando escribimos las $n$-formas en la base coordenada
+\[ \tilde\alpha=\frac1{n!}\alpha_{\mu_1\cdots\mu_n}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_n}, \]
+vemos que los índices en $\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_n}$ son completamente antisimétricos; esto implica que los índices de $\alpha_{\mu_1\cdots\mu_n}$ también deben serlo. Antisimetrizar unos pocos índices es fácil, pero se vuelve cada vez más difícil a medida que $n$ crece:
+\[ A^{[\mu_1\cdots\mu_n]}=\underbrace{A^{\mu_1\mu_2\cdots\mu_n}-A^{\mu_2\mu_1\cdots\mu_n}+\cdots}_{n!\ \text{términos}}. \]
+Es obvio que necesitamos definir un ``antisimetrizador'' para evitar una explosión de términos y permitir una antisimetrización sistemática. Este operador es lo que llamaremos la delta de Kronecker generalizada,
+\begin{equation}\label{eq:delta-gen}
+\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}.
+\end{equation}
+En general, diremos que la parte antisimétrica de un objeto con $n$ índices corresponde a
+\begin{equation}\label{eq:antisim}
+A^{[\mu_1\cdots\mu_n]}=\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}A^{\nu_1\cdots\nu_n},
+\end{equation}
+y si $A^{\nu_1\cdots\nu_n}$ ya es antisimétrico en todos sus índices, tendremos
+\begin{equation}\label{eq:antisim2}
+\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}A^{\nu_1\cdots\nu_n}=n!\,A^{\mu_1\cdots\mu_n}.
+\end{equation}
+Así, cuando escribimos una $n$-forma,
+\[ \tilde\alpha=\frac1{n!}\alpha_{\mu_1\cdots\mu_n}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_n}, \]
+tenemos
+\begin{equation}\label{eq:cuna-delta}
+\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_n}=\frac1{n!}\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}\dd x^{\nu_1}\otimes\cdots\otimes\dd x^{\nu_n}.
+\end{equation}
+
+Ahora la pregunta es cómo definir este útil operador $\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}$. Se puede definir de manera recursiva como
+\begin{equation}\label{eq:delta-rec}
+\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}=\sum_{p=1}^n(-1)^{p+1}\,\delta^{\mu_1}_{\nu_p}\,\delta^{\mu_2\cdots\cdots\cdots\mu_n}_{\nu_1\cdots\hat\nu_p\cdots\nu_n},
+\end{equation}
+donde ``$\hat\nu_p$'' significa \textbf{omitir} el índice $\nu_p$ y, por supuesto, la Ec.~\eqref{eq:delta-rec} es la generalización de
+\begin{equation}\label{eq:delta-simple}
+\delta^\mu_\nu=\begin{cases}1&\text{cuando }\mu=\nu,\\0&\text{cuando }\mu\neq\nu,\end{cases}
+\end{equation}
+a más índices.
+
+La Ecuación~\eqref{eq:delta-rec} constituye una definición recursiva de $\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}$ que no requiere el determinante para su formulación. A veces se la presenta de esa manera en la literatura, lo que puede crear definiciones circulares.
+
+Una propiedad muy útil de la delta de Kronecker generalizada es que contraer índices da una delta más pequeña,
+\begin{equation}\label{eq:delta-contraccion}
+\delta^{\mu_1\cdots\mu_r\mu_{r+1}\cdots\mu_n}_{\nu_1\cdots\nu_r\mu_{r+1}\cdots\mu_n}=\frac{(d-r)!}{(d-n)!}\,\delta^{\mu_1\cdots\mu_r}_{\nu_1\cdots\nu_r}.
+\end{equation}
+La Ec.~\eqref{eq:delta-rec} se puede generalizar al resultado
+\begin{multline}\label{eq:delta-gen-rec}
+\delta^{\mu_1\cdots\mu_n}_{\nu_1\cdots\nu_n}=(-1)^{r(r+1)/2}\sum_{p_1=1}^{n-r+1}\ \sum_{p_2=p_1+1}^{n-r+2}\cdots\sum_{p_{r-1}=p_{r-2}+1}^{n-1}\ \sum_{p_r=p_{r-1}+1}^{n}(-1)^{p_1+\cdots+p_r}\\
+\times\,\delta^{\mu_1\cdots\mu_r}_{\nu_{p_1}\cdots\nu_{p_r}}\,\delta^{\mu_{r+1}\cdots\cdots\cdots\cdots\mu_n}_{\nu_1\cdots\hat\nu_{p_1}\cdots\hat\nu_{p_r}\cdots\nu_n}.
+\end{multline}
+Puede parecer abrumadora, pero esta última ecuación es útil a veces en teoría de campos y es casi imposible encontrarla de forma explícita en la literatura.
+
+\subsection{El símbolo \texorpdfstring{$\epsilon$}{ε}}
+Ahora bien, lo más extraño de esta nueva entidad es que su mayor utilidad está en definir otros objetos que no son tensores. Por eso se los llama ``símbolos''. En una variedad $d$-dimensional $M^{(d)}$ definimos el ``símbolo''
+\[ \epsilon_{\mu_1\cdots\mu_d}=\delta^{1,2,\cdots,d}_{\mu_1\cdots\mu_d}, \]
+y el símbolo dual
+\[ \epsilon^{\mu_1\cdots\mu_d}=\delta^{\mu_1\cdots\mu_d}_{1,2,\cdots,d}. \]
+
+Fueron creados por un genio semiolvidado de la historia, el matemático italiano Tullio Levi-Civita (1873--1941). Él, junto con su maestro Gregorio Ricci-Curbastro, creó el cálculo tensorial y con ello hizo historia. Einstein usó su trabajo para formular la teoría de la relatividad general, y Tullio y Albert se hicieron amigos. ¡De hecho, el propio Tullio corrigió errores de Einstein en cálculo tensorial! Lamentablemente, con el ascenso del fascismo en Italia fue expulsado de la universidad por su herencia judía y murió solo y aislado en Roma durante la Segunda Guerra Mundial.
+
+Este objeto $\epsilon_{\mu_1\cdots\mu_d}$ se usa para definir el determinante. En efecto, dada una ``matriz'' $M^\mu{}_\nu$, su determinante se define como
+\begin{equation}\label{eq:det}
+\det(M)=\epsilon_{\mu_1\cdots\mu_d}M^{\mu_1}{}_1M^{\mu_2}{}_2\cdots M^{\mu_d}{}_d
+\end{equation}
+y en general satisface
+\[ \epsilon_{\mu_1\cdots\mu_d}M^{\mu_1}{}_{\nu_1}\cdots M^{\mu_d}{}_{\nu_d}=\det(M)\,\epsilon_{\nu_1\cdots\nu_d}. \]
+Una propiedad muy útil del símbolo es que
+\[ \epsilon^{\mu_1\cdots\mu_d}\epsilon_{\nu_1\cdots\nu_d}=\delta^{\mu_1\cdots\mu_d}_{\nu_1\cdots\nu_d}. \]
+
+\section{Producto cuña}
+Nuestros campos de interés son las $p$-formas; para construir formas de orden superior, definiremos el producto cuña como
+\begin{equation}\label{eq:cuna}
+\wedge:\Omega^p\left(M^{(d)}\right)\times\Omega^q\left(M^{(d)}\right)\to\Omega^{p+q}\left(M^{(d)}\right),
+\end{equation}
+donde, dados $\tilde\alpha\in\Omega^p$ y $\tilde\beta\in\Omega^q$, se tiene $\tilde\alpha\wedge\tilde\beta\in\Omega^{p+q}$ dado por
+\begin{align*}
+\tilde\alpha\wedge\tilde\beta &= \frac1{p!}\frac1{q!}\alpha_{\mu_1\cdots\mu_p}\beta_{\nu_1\cdots\nu_q}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}\wedge\dd x^{\nu_1}\wedge\cdots\wedge\dd x^{\nu_q}\\
+&= \frac1{(p+q)!}(\alpha\wedge\beta)_{\mu_1\cdots\mu_p\nu_1\cdots\nu_q}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}\wedge\dd x^{\nu_1}\wedge\cdots\wedge\dd x^{\nu_q},
+\end{align*}
+y las componentes están dadas por
+\begin{equation}\label{eq:cuna-comp}
+(\alpha\wedge\beta)_{\mu_1\cdots\mu_p\nu_1\cdots\nu_q}=\frac1{p!\,q!}\,\alpha_{\rho_1\cdots\rho_p}\beta_{\sigma_1\cdots\sigma_q}\delta^{\rho_1\cdots\rho_p\sigma_1\cdots\sigma_q}_{\mu_1\cdots\mu_p\nu_1\cdots\nu_q}.
+\end{equation}
+El precio que debemos pagar por este producto es que no es conmutativo (aunque sí es asociativo, propiedad que hereda de los espacios tensoriales). En efecto,
+\begin{equation}\label{eq:cuna-conmuta}
+\tilde\alpha\wedge\tilde\beta=(-1)^{pq}\,\tilde\beta\wedge\tilde\alpha.
+\end{equation}
+
+\section{La derivada exterior}
+La derivada es un punto problemático para muchos textos básicos de geometría diferencial. El argumento básico que se presenta es algo como lo siguiente.
+
+Consideremos una 1-forma $A=A_\nu\dd x^\nu$ e intentemos derivarla,
+\begin{equation}\label{eq:derA}
+\partial A=\partial_\mu A_\nu\,\dd x^\mu\otimes\dd x^\nu.
+\end{equation}
+Eso se ve bien, pero bajo una transformación de coordenadas $x^\mu\to x^{\mu'}$ tenemos
+\begin{align*}
+\partial_\mu A_\nu\to\partial_{\mu'}A_{\nu'} &= \frac{\partial x^\rho}{\partial x^{\mu'}}\partial_\rho\left(\frac{\partial x^\sigma}{\partial x^{\nu'}}A_\sigma\right),\\
+&= \frac{\partial x^\rho}{\partial x^{\mu'}}\frac{\partial x^\sigma}{\partial x^{\nu'}}\partial_\rho A_\sigma+A_\sigma\,\partial_{\mu'}\partial_{\nu'}x^\sigma.
+\end{align*}
+Ese segundo término implica que $\partial_{\mu'}A_{\nu'}\dd x^{\mu'}\otimes\dd x^{\nu'}\neq\partial_\mu A_\nu\dd x^\mu\otimes\dd x^\nu$, es decir, que en
+\begin{equation}\label{eq:derA2}
+\partial A=\dd x^\mu\otimes\dd x^\nu\,\partial_\mu A_\nu,
+\end{equation}
+no importa cómo se contraigan los índices, la entidad $\partial A$ cambia bajo transformaciones de coordenadas. Sin embargo, ninguna entidad matemática o físicamente significativa debería cambiar solo porque elegimos nombres distintos para los puntos del espacio. Ergo, dicen los textos, la derivada está mal definida.
+
+Más aún, en este punto los textos suelen decir que la derivada es de alguna manera ``malvada'' porque estamos comparando entidades geométricas en puntos distintos del espacio, y que para resolverlo necesitamos inventar el transporte paralelo en términos de una conexión y un nuevo operador de derivada covariante. Después de eso, debemos seguir la receta de reemplazar cada derivada parcial por una derivada covariante $\partial\to\nabla$.
+
+Toda esta historia tiene tres problemas fundamentales:
+\begin{enumerate}
+\item No hay nada intrínsecamente malo con el operador derivada $\partial_\mu$.
+\item Estamos haciendo matemática y física, no cocina. Las recetas no tienen lugar aquí y seguirlas ciegamente solo lleva a desastres.
+\item La derivada covariante está relacionada con otras ideas: fibrados principales y teorías de gauge. Esta historia típica de los textos de relatividad general mezcla peras con manzanas.
+\end{enumerate}
+
+Otro problema con la entidad $\partial\tilde A$ es que no es antisimétrica. Por lo tanto, aun si fuera un tensor $T({}_2)$ (que no lo es), no sería muy útil para construir principios de acción. Siguiendo a Cartan, veamos qué ocurre cuando definimos una derivada similar a la de la Ec.~\eqref{eq:derA2}, pero con el objetivo de construir algo que sí pueda ser una 2-forma. Sería algo como
+\begin{align*}
+\dd A &= \dd x^\mu\wedge\dd x^\nu\,\partial_\mu A_\nu,\\
+&= \frac12\left(\partial_\mu A_\nu-\partial_\nu A_\mu\right)\dd x^\mu\wedge\dd x^\nu,
+\end{align*}
+y como $\partial_{\mu'}\partial_{\nu'}=\partial_{\nu'}\partial_{\mu'}$, tenemos
+\[ \partial_{\mu'}A_{\nu'}-\partial_{\nu'}A_{\mu'}=\frac{\partial x^\rho}{\partial x^{\mu'}}\frac{\partial x^\sigma}{\partial x^{\nu'}}\left(\partial_\rho A_\sigma-\partial_\sigma A_\rho\right). \]
+Así, ¡vemos que efectivamente $\dd A=\dd x^\mu\wedge\dd x^\nu\,\partial_\mu A_\nu$ es una 2-forma bien definida! En general, dada una $p$-forma
+\[ \tilde\alpha=\frac1{p!}\alpha_{\mu_1\cdots\mu_p}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p}, \]
+podemos definir la $(p+1)$-forma $\dd\tilde\alpha$ como
+\begin{align*}
+\dd\tilde\alpha &= \frac1{p!}\partial_\lambda\alpha_{\mu_1\cdots\mu_p}\dd x^\lambda\wedge\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p},\\
+&= \frac1{(p+1)!}\left(\frac1{p!}\,\partial_\lambda\alpha_{\mu_1\cdots\mu_p}\,\delta^{\lambda\mu_1\cdots\mu_p}_{\nu_1\cdots\nu_{p+1}}\right)\dd x^{\nu_1}\wedge\cdots\wedge\dd x^{\nu_{p+1}},
+\end{align*}
+y no se necesita ninguna conexión de transporte paralelo.
+
+Así, definimos el operador 1-forma llamado derivada exterior\footnote{Este nombre se lo dio a este operador el propio Élie Cartan. Note que si mañana usted inventa algún operador, ecuación, teorema, etc., NUNCA se le ocurra ponerle su propio nombre: es una señal inequívoca de mal gusto y de charlatanería.}, $\dd=\dd x^\lambda\wedge\partial_\lambda$, que actúa como
+\[ \dd:\Omega^p\to\Omega^{p+1}. \]
+
+Esto está bien definido, pero hay un punto crucial que revisar. En matemática y en física teórica somos bastante generosos con la palabra ``derivada'', denominando así a casi cualquier operador que satisfaga la regla de Leibniz. Por eso es importante que usted demuestre que cuando $\alpha$ es una $p$-forma y $\beta$ es una $q$-forma, se cumple
+\begin{equation}\label{eq:leibniz}
+\dd(\alpha\wedge\beta)=\dd\alpha\wedge\beta+(-1)^p\,\alpha\wedge\dd\beta,
+\end{equation}
+es decir, que $\dd$ sí satisface una regla de Leibniz con una corrección de signo.
+
+También satisface otras propiedades curiosas. Por ejemplo, ¡no podemos construir segundas derivadas directamente! En general, dada una $p$-forma $\alpha$, tenemos
+\begin{equation}\label{eq:d2}
+\dd^2\alpha=0.
+\end{equation}
+En general, esta relación se escribe simplemente como $\dd^2=0$.
+
+Esto lleva a un par de definiciones simples pero extremadamente importantes:
+\begin{enumerate}
+\item Una $p$-forma $\alpha$ se llama \textbf{cerrada} cuando satisface $\dd\alpha=0$.
+\item Una $p$-forma $\alpha$ se llama \textbf{exacta} cuando existe una $(p-1)$-forma $\beta$ tal que $\alpha=\dd\beta$.
+\end{enumerate}
+
+Como $\dd^2=0$, es directo que toda forma exacta definida en una variedad es cerrada. Sin embargo, \textbf{no toda forma cerrada es necesariamente exacta}. Es decir, puede haber una forma $\alpha\in\Omega^p\left(M^{(d)}\right)$ tal que $\dd\alpha=0$ y, sin embargo, NO exista ninguna $\beta\in\Omega^{p-1}\left(M^{(d)}\right)$ \textbf{globalmente} definida en $M^{(d)}$ tal que $\alpha=\dd\beta$.
+
+Conocer las formas cerradas pero no exactas que se pueden definir en nuestra variedad es extremadamente importante, pues entregan información sobre la topología global de la variedad.
+
+Cuando consideramos solo un entorno abierto alrededor de un punto, tenemos un resultado importante conocido como el \emph{lema de Poincaré}. Establece que dada una $p$-forma cerrada $\alpha^{(p)}\in\Omega^p\left(M^{(d)}\right)$ en una variedad $M^{(d)}$,
+\[ \dd\alpha^{(p)}=0, \]
+en cada abierto $U_\alpha^{(d)}$ existe un potencial $(p-1)$-forma $\Phi_\alpha^{(p-1)}\in\Omega^p\left(U_\alpha^{(d)}\right)$ (es decir, definido localmente) tal que
+\[ \alpha^{(p)}\Big|_{U_\alpha}=\dd\Phi_\alpha \]
+en ese abierto.
+
+Sin embargo, cuando nuestra variedad no es contráctil (es decir, cuando es imposible contraer continuamente todo lazo en ella a un punto), en general puede ser imposible encontrar un $\Phi$ globalmente definido tal que $\alpha=\dd\Phi$. El conjunto de todas las $p$-formas definidas en la variedad $M^{(d)}$ que son cerradas pero NO exactas se llama la \textbf{cohomología de de Rham} de $M^{(d)}$, $H^p_{\mathrm{dR}}\left(M^{(d)}\right)$. Almacenan esta importante información topológica de la variedad, y al final del curso revisaremos cómo recuperar todos los tesoros codificados en la cohomología de de Rham.
+
+\section{El teorema fundamental del cálculo exterior}
+Este teorema es probablemente el más importante, el más glorioso y uno de los más útiles de todo el cálculo exterior en variedades $d$-dimensionales, y fue formulado tal como lo veremos aquí por Cartan en 1945.
+
+Sin embargo, popularmente se lo llama ``teorema de Stokes'', aunque aparentemente el teorema no fue creado por Sir George Stokes. Lo que ocurrió fue que, por instigación de William Thompson (Lord Kelvin), en 1854 Stokes propuso la versión bidimensional del teorema como pregunta del examen con el que compitieron los mejores estudiantes de física y matemática por el Premio Smith en Cambridge.
+
+La pregunta del examen de Stokes resultó ser tan curiosa (y difícil para la época) que la historia se repitió generación tras generación entre los estudiantes. Como resultado, el nombre de Stokes quedó ligado para siempre a la versión bidimensional del teorema que veremos a continuación.
+
+Quizás el nombre más apropiado sería ``El Teorema Fundamental del Cálculo Exterior'', ``El Teorema de Stokes--Cartan'' o simplemente ``EL Teorema''.
+
+Como sea que lo llamemos, formulémoslo con la dignidad que merece:
+
+\begin{proposicionc}{Teorema fundamental del cálculo exterior}{tfce}
+Sea $M^{(d)}$ una variedad $d$-dimensional \textbf{orientable} y \textbf{compacta}. La frontera de la variedad corresponde a la incrustación $B$ de una variedad $(d-1)$-dimensional $\partial M^{(d)}$ en $M^{(d)}$,
+\[ B:\partial M^{(d)}\to M^{(d)}. \]
+Entonces, para cualquier $(d-1)$-forma definida en la variedad $M^{(d)}$,
+\[ \alpha=\frac1{(d-1)!}\alpha_{\mu_1\cdots\mu_{d-1}}\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_{d-1}}, \]
+se cumple que
+\begin{equation}\label{eq:tfce}
+\int_{M^{(d)}}\dd\alpha=\int_{\partial M^{(d)}}B^*\alpha,
+\end{equation}
+donde $B^*\alpha$ denota el \emph{pullback} de $\alpha$ sobre $\partial M^{(d)}$.
+\end{proposicionc}
+
+Antes de continuar, es muy común que incluso textos de matemática rigurosos omitan el \emph{pullback} en el término del lado derecho, pues se lo considera obvio. En mi experiencia con estudiantes, no es obvio en absoluto. Las variedades $M^{(d)}$ y $\partial M^{(d)}$ son \textbf{dos variedades distintas}.
+
+Por ejemplo, el disco bidimensional $D^{(2)}$ tiene como frontera la circunferencia unidimensional, $S^{(1)}=\partial D^{(2)}$. Los puntos de $S^{(1)}$ están \textbf{incrustados} en $D^{(2)}$
+\[ B:S^{(1)}\to D^{(2)}, \]
+en la región que llamamos su ``frontera'', pero evidentemente $S^{(1)}$ y $D^{(2)}$ son dos variedades completamente distintas.
+\figura[0.6]{frontera_disco}
+
+Simplemente NO tiene sentido integrar $\alpha\in\Omega^{d-1}\left(M^{(d)}\right)$ sobre $\partial M^{(d)}$: ¡esa forma no vive allí! En cambio, $B^*\alpha\in\Omega^{d-1}\left(\partial M^{(d)}\right)$, y la integral del lado derecho de la Ec.~\eqref{eq:tfce} sí tiene sentido. Enfatizo esto porque olvidar el \emph{pullback} causa mucha confusión entre los estudiantes al estudiar ejemplos de menor dimensión de este teorema.
+
+Hemos hablado de orientabilidad, pero no de compacidad. Intuitivamente, que una variedad $M^{(d)}$ sea compacta significa que ``no se va al infinito'', que no tiene defectos topológicos (es decir, que no se le han ``quitado'' pedazos de menor dimensión) y que no se le ha quitado ninguna parte de su frontera.
+
+En la siguiente figura hay ejemplos de variedades no compactas y compactas.
+\figura[0.8]{compactas}
+En el lado izquierdo tenemos varias variedades no compactas: el plano euclidiano infinito, el disco abierto y el disco cerrado al que se le ha quitado el punto central. En el lado derecho tenemos variedades compactas: la esfera, el toro y el disco cerrado. En las variedades del lado izquierdo, en rigor, el teorema fundamental del cálculo exterior no se cumple. Sin embargo, en general eso no significa que estemos derrotados. Al contrario: solo significa que debemos tener un cuidado extra, rodear las regiones problemáticas con una ``frontera'' y luego tomar el límite. En la tarea tendrá que lidiar con alguna situación como esta. Hay formas muy hermosas de tratar estas situaciones usando una generalización de la delta de Dirac como formas diferenciales llamada ``corrientes''; volveremos sobre esto al estudiar cohomología.
+
+Una definición algo más formal de compacidad es que cualquier sucesión infinita de puntos $p_1,p_2,p_3,\ldots$ en una variedad compacta $R$ debe acumularse alrededor de un punto final $y\in R$. Esto significa que cualquier abierto $N\subset R$ que contenga al punto de acumulación $y$ debe contener también (infinitos) puntos de la sucesión.
+
+La siguiente figura muestra una variedad compacta a la izquierda y una no compacta a la derecha.
+\figura[0.7]{sucesion}
+
+Debemos notar que el teorema fundamental del cálculo exterior tiene muchas más implicancias de lo que uno podría pensar. Lo primero que hay que notar es que el teorema tiene sentido: cuando $M^{(d)}$ es orientable y compacta, su frontera $\partial M^{(d)}$ (cuando existe) también será orientable y compacta y, por lo tanto, tiene sentido integrar sobre ella. Note que una variedad puede no tener frontera, y en ese caso la integral simplemente se anula. Hay un ejemplo fantástico: la frontera de una variedad compacta y orientable NO tiene frontera,
+\[ \partial^2M^{(d)}=\emptyset. \]
+En realidad, a un nivel muy profundo $\partial^2=\emptyset$ es la versión global de la ecuación local $\dd^2=0$. Ambas relaciones son duales; volveremos sobre este punto al estudiar la cohomología de de Rham.
+
+Otra cosa que hay que recordar es que la elección de una orientación en $M^{(d)}$ siempre induce una orientación en $\partial M^{(d)}$; la siguiente figura muestra ejemplos gráficos de fronteras de variedades y de cómo se inducen las orientaciones en las fronteras (note que ¡incluso los puntos son orientables!)
+\figura[0.8]{orientacion_frontera}
+
+No demostraremos el teorema fundamental del cálculo exterior, pero sería bueno al menos entender de dónde viene. Veamos un caso particular en dimensiones bajas. Una 2-forma exacta $F=\dd A$ en $\R^3$ corresponde a la estructura de ``panal'' o tubos de flujo que vimos para la 2-forma $B_x\,\dd y\wedge\dd z$. Al hacer un corte transversal del panal con una variedad bidimensional (es decir, cuando hacemos el \emph{pullback} de la 2-forma a una variedad bidimensional), obtenemos una grilla como la siguiente
+\figura[0.55]{panal}
+Cada ``celda'' tiene un sentido de circulación (orientación) tal que las ``paredes internas'' se cancelan entre sí. Finalmente, la única pared que sobrevive es la pared externa, es decir, la frontera de nuestra forma sobre la frontera de la variedad bidimensional. Es algo completamente análogo a lo que ocurre con la densidad de corriente de magnetización en el caso de la electrodinámica.
+
+Este es solo el comienzo de una imagen mental de cómo funciona el teorema fundamental del cálculo exterior. Por mi parte, no seguiré insistiendo en una ``demostración'' intuitiva, por razones de tiempo. Sin embargo, para los interesados, recomiendo las páginas 115--120 de MTW \emph{Gravitation}, donde esta discusión de imágenes mentales intuitivas se eleva y se sigue hasta niveles casi delirantes pero maravillosos.
+
+Véase David Lovelock y Hanno Rund, \emph{Tensors, Differential Forms, and Variational Principles}, y Michael Spivak, \emph{A Comprehensive Introduction to Differential Geometry}, Vol.~I, para una demostración de este teorema. La demostración no es trivial pero es comprensible.
+
+\newpage
+
+\section{Tarea del capítulo 2}
+\begin{enumerate}
+\item \facil Cuando Richard Feynman entró al MIT, sus compañeros de cursos superiores le propusieron el siguiente acertijo. Un espejo parece invertir la izquierda y la derecha. Cuando le muestra un texto, el reflejo aparece escrito al revés. Cuando levanta la mano derecha, la imagen en el espejo parece ser una mano izquierda. ¿Cómo es que el espejo invierte nuestra izquierda y derecha, pero no nuestro arriba y abajo? Por ejemplo, no intercambia los pies con la cabeza. Más aún, cuando miramos el espejo de lado (acostados en una cama, por ejemplo) el espejo sigue invirtiendo la izquierda y la derecha del observador, y no su arriba y abajo. Explique esto.
+
+\item \medio Demuestre que $\epsilon^{\mu_1\cdots\mu_d}\epsilon_{\nu_1\cdots\nu_d}=\delta^{\mu_1\cdots\mu_d}_{\nu_1\cdots\nu_d}$.
+
+\item \facil Demuestre que en el espacio de Minkowski de cuatro dimensiones, en coordenadas cartesianas,
+\[ \eta^{\mu\alpha}\eta^{\nu\beta}\eta^{\rho\gamma}\eta^{\sigma\delta}\epsilon_{\alpha\beta\gamma\delta}=-\epsilon^{\mu\nu\rho\sigma}. \]
+
+\item \medio Considere una $p$-forma $\tilde\alpha\in\Omega^p(M^d)$, una $q$-forma $\tilde\beta\in\Omega^q(M^d)$ y el producto cuña $\tilde\alpha\wedge\tilde\beta\in\Omega^{p+q}(M^d)$.
+\begin{enumerate}
+\item Demuestre que todas las $p$-formas $\tilde\alpha^{(p)}$ con $p>d$ son idénticamente nulas, $\tilde\alpha^{(p)}=0$.
+\item Demuestre que las componentes coordenadas del producto cuña $\tilde\alpha\wedge\tilde\beta\in\Omega^{p+q}(M^d)$ están dadas por
+\[ \left(\tilde\alpha\wedge\tilde\beta\right)_{\mu_1\cdots\mu_p\nu_1\cdots\nu_q}=\frac1{p!\,q!}\tilde\alpha_{\rho_1\cdots\rho_p}\tilde\beta_{\sigma_1\cdots\sigma_q}\delta^{\rho_1\cdots\rho_p\sigma_1\cdots\sigma_q}_{\mu_1\cdots\mu_p\nu_1\cdots\nu_q}. \]
+\item Demuestre que el producto cuña satisface
+\[ \tilde\alpha\wedge\tilde\beta=(-1)^{pq}\,\tilde\beta\wedge\tilde\alpha. \]
+\item Demuestre explícitamente que la $(p+1)$-forma $\dd\tilde\alpha\in\Omega^{p+1}(M^d)$
+\[ \dd\tilde\alpha=\frac1{p!}\partial_{\mu_0}\tilde\alpha_{\mu_1\cdots\mu_p}\dd x^{\mu_0}\wedge\dd x^{\mu_1}\wedge\cdots\wedge\dd x^{\mu_p} \]
+no cambia bajo transformaciones de coordenadas.
+\item Demuestre que las componentes coordenadas de la $(p+1)$-forma $\dd\tilde\alpha\in\Omega^{p+1}(M^d)$ están dadas por
+\[ (\dd\tilde\alpha)_{\nu_1\cdots\nu_{p+1}}=\frac1{p!}\delta^{\lambda\mu_1\cdots\mu_p}_{\nu_1\cdots\nu_{p+1}}\partial_\lambda\tilde\alpha_{\mu_1\cdots\mu_p}. \]
+\item Demuestre que la derivada exterior $\dd:\Omega^p(M^d)\to\Omega^{p+1}(M^d)$ satisface la regla de Leibniz,
+\[ \dd\left(\tilde\alpha\wedge\tilde\beta\right)=\dd\tilde\alpha\wedge\tilde\beta+(-1)^p\,\tilde\alpha\wedge\dd\tilde\beta. \]
+\item Demuestre que la derivada exterior $\dd:\Omega^p(M^d)\to\Omega^{p+1}(M^d)$ es nilpotente,
+\[ \dd^2\tilde\alpha=0. \]
+\end{enumerate}
+
+\item \facil Sean $\Sigma^{(q)}$ y $M^{(d)}$ variedades de dimensión $q$ y $d$ respectivamente, con $p\le d$. Cada una está dotada de un operador derivada exterior, $\dd_\Sigma$ y $\dd_M$ respectivamente. Considere una incrustación $X:\Sigma^{(q)}\to M^{(d)}$ y una $p$-forma $\alpha^{(p)}\in\Omega^p(M^{(d)})$, con $p\le q-1$. Demuestre que
+\[ X^*\dd_M\alpha^{(p)}=\dd_\Sigma X^*\alpha^{(p)}. \]
+
+\newpage
+
+\item \facil Al definir 1-formas en variedades $d$-dimensionales, mencionamos que aunque el gradiente $\dd\Phi=\partial_\mu\Phi\,\dd x^\mu$ de un campo escalar $\Phi(x)$ es una 1-forma, en general una 1-forma $A=A_\mu\dd x^\mu$ no tiene por qué corresponder a un gradiente. El punto es que una 1-forma arbitraria $A=A_\mu\dd x^\mu$ puede corresponder a familias de superficies $(d-1)$-dimensionales tan ``retorcidas'' que no exista ninguna función escalar $\Phi(x)$ que pueda servir como gradiente.
+
+Esto da lugar a algo llamado el teorema de Frobenius. Establece que, dada una 1-forma $A\in\Omega^1(M^{(d)})$ tal que $A\neq0$ en todas partes pero que satisface la condición $A\wedge\dd A=0$, entonces existen dos funciones $\lambda(x)$ y $\Phi(x)$ tales que $A=\lambda\,\dd\Phi$.
+
+Demuestre que, dada una 1-forma del tipo $A=\lambda\,\dd\Phi$, efectivamente $A\wedge\dd A=0$.
+
+\item \dificil En $\R^3$, considere la 1-forma $A=I\ln\left(\dfrac{\sqrt{x^2+y^2}}{r_0}\right)\dd z$.
+\begin{enumerate}
+\item Calcule la 2-forma $F=\dd A$ en la base cartesiana $(\dd x,\dd y,\dd z)$.
+\item Exprese $F$ en la base de coordenadas cilíndricas $(\dd r,\dd\phi,\dd z)$.
+\item En el corte de $\R^3$ dado por el plano $x$--$z$, dibuje la 2-forma $F$ (recuerde incluir las circulaciones).
+\item En el corte de $\R^3$ dado por el plano $x$--$z$, intente dibujar también la 1-forma $A$. ¿Por qué es más difícil dibujar $A$ que $F$?
+\item ¿Qué interpretación física podría dar a las formas $A$ y $F$?
+\end{enumerate}
+
+\item \dificil Considere la variedad del disco unitario perforado $D^2/\{0\}$. En esta variedad, considere la 1-forma $w\in\Omega^1(D^2/\{0\})$, dada explícitamente por
+\[ w=\frac1{x^2+y^2}\left(-y\,\dd x+x\,\dd y\right) \]
+en las coordenadas cartesianas usuales.
+\begin{enumerate}
+\item Demuestre que $w$ es cerrada en $D^2/\{0\}$, $\dd w=0$.
+\item Dibuje la 1-forma $\dd w$ en $D^2/\{0\}$.
+\item Demuestre que $w$ es exacta en el semiplano superior de $D^2/\{0\}$.
+\item Demuestre que $w$ es exacta en el semiplano inferior de $D^2/\{0\}$.
+\item ¿Es $w$ exacta en todo $D^2/\{0\}$? Justifique su respuesta.
+\item Consideremos $\dd\omega$. ¿Satisface esta forma el teorema de Stokes en el disco?
+\item Sea la incrustación $X:S^1\to\R^2/\{0\}$ dada por
+\begin{align*}
+x &= \cos\varphi,\\
+y &= \sin\varphi,
+\end{align*}
+en las coordenadas cartesianas usuales de $\R^2/\{0\}$ con la orientación usual. Calcule la integral
+\[ W_0[S^1]=\frac1{2\pi}\int_{S^1}X^*w. \]
+\item Si hiciéramos la misma definición pero en $\R^2$ en lugar de $\R^2/\{0\}$, ¿es $w\in\Omega^1(\R^2)$ cerrada? Justifique su respuesta.
+\end{enumerate}
+La integral $\frac1{2\pi}\int X^*w$ es importante. Para cualquier curva $M^{(1)}$ incrustada en $\R^2/\{0\}$, $X:M^{(1)}\to\R^2/\{0\}$, la integral
+\[ W_0[M^{(1)}]=\frac1{2\pi}\int_{M^{(1)}}X^*w \]
+se llama el índice (número de enrollamiento) de la incrustación $X$ alrededor del punto $\{0\}$. Conceptos importantes de la física relacionados con el índice son el residuo en variable compleja y los lazos de Wilson en teoría cuántica de campos.
+
+\item \facil Explique por qué los siguientes no son compactos:
+\begin{enumerate}
+\item $\R^2$.
+\item El disco unitario abierto.
+\item El disco unitario sin el origen.
+\end{enumerate}
+
+\item \dificil Demuestre el teorema fundamental del cálculo exterior
+\[ \int_{M^{(d)}}\dd\alpha=\int_{\partial M^{(d)}}X^*\alpha, \]
+donde $M^{(d)}$ es una variedad compacta y orientable de dimensión $d$.
+
+Véase David Lovelock y Hanno Rund, \emph{Tensors, Differential Forms and Variational Principles}, y Michael Spivak, \emph{A Comprehensive Introduction to Differential Geometry}, Vol.~I. La demostración es complicada pero comprensible. ¡Que la Fuerza lo acompañe!
+
+\item \medio Sea $M^{(2)}$ una subvariedad compacta y orientable de $\R^2$, y sea $A(x)\in\Omega^1(M^{(2)})$. Según el teorema fundamental del cálculo exterior, tenemos
+\[ \int_{M^{(2)}}\dd A=\int_{\partial M^{(2)}}X^*A, \]
+donde $X$ es la incrustación $X:\partial M^{(2)}\to M^{(2)}$.
+
+Deduzca a qué teorema del cálculo vectorial usual corresponde este caso particular del teorema fundamental.
+
+\newpage
+
+\item \dificil \emph{Desde la perspectiva del cálculo exterior de Cartan, el cálculo integral estándar basado en ``sumas de Riemann'' puede parecer poco natural. En él, la integral sobre una línea unidimensional corresponde al área bidimensional bajo una curva. A primera vista, esto parece absurdo. La integral sobre una línea podría corresponder a algo como una longitud ponderada, pero no a un área. Extraer áreas de líneas es casi un truco de magia. Tómese su tiempo para procesarlo.}
+
+En el contexto de Cartan, las sumas de Riemann corresponden a una simple anécdota asociada con superficies planas bidimensionales. Este último problema aclara el punto.
+
+Sea $M^{(2)}$ una variedad compacta y orientable incrustada en $\R^2$ con la forma de la siguiente figura,
+\figura[0.4]{hw12_region}
+Nuestra variedad es casi un rectángulo, pero con la diferencia de que uno de los lados puede considerarse una función del lado opuesto. En esta variedad usaremos coordenadas cartesianas estándar y definiremos una 2-forma de área $v^{(2)}=\dd x\wedge\dd y\in\Omega^2\left(M^{(2)}\right)$.
+
+Tomando esto en cuenta,
+\begin{enumerate}
+\item Demuestre que la 2-forma de área $v^{(2)}=\dd x\wedge\dd y$ en $M^{(2)}$ es una forma exacta, $v^{(2)}=\dd\tilde\alpha$.
+\item Dada la incrustación $B:\partial M^{(2)}\to M^{(2)}$, calcule $B^*\tilde\alpha\in\Omega^1\left(\partial M^{(2)}\right)$.
+\item Demuestre, usando el teorema fundamental del cálculo exterior, que el área de $M^{(2)}$,
+\[ A=\int_{M^{(2)}}\tilde v^{(2)}=\int_{\partial M^{(2)}}B^*\tilde\alpha \]
+se puede escribir como
+\[ A=\int_a^bf(x)\,\dd x, \]
+donde $x$ es la coordenada a lo largo del lado recto más largo. Esta simple coincidencia es lo que hay detrás de las famosas sumas de Riemann.
+\end{enumerate}
+\end{enumerate}

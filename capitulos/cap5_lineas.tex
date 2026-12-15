@@ -1,0 +1,635 @@
+\chapter{Líneas}
+
+\begin{center}
+    \small
+    ``$E\upsilon\theta\varepsilon\iota\alpha\ \gamma\rho\alpha\mu\mu\acute{\eta}\ \varepsilon\sigma\tau\iota\nu,\ \acute{\eta}\tau\iota\varsigma\varepsilon\xi\ \acute{\iota}\sigma o\upsilon\ \tau o\hat{\iota}\varsigma\ \varepsilon\phi'\ \varepsilon\alpha\upsilon\tau\hat{\eta}\varsigma\ \sigma\eta\mu\varepsilon\acute{\iota}o\upsilon\varsigma\ \kappa\varepsilon\hat{\iota}\tau\alpha\iota$''\\
+    ($E\acute{\upsilon}\kappa\lambda\varepsilon\acute{\iota}\delta\eta\varsigma,\ \Sigma\tau o\iota\chi\varepsilon\ddot{\iota}\alpha,\ \beta\acute{\iota}\beta\lambda o\varsigma\ \mathrm{I},\ o\rho\iota\sigma\mu\acute{o}\varsigma\ \mathrm{IV}$)
+
+    \vspace{0.5cm}
+
+    $\dots\dots\dots\dots\dots\dots$
+\end{center}
+
+El concepto de derivada covariante se introduce típicamente en relación con el comportamiento de los tensores bajo transformaciones de coordenadas, siguiendo el razonamiento original de Gregorio Ricci y Tullio Levi-Civita entre los siglos XIX y XX. Después del trabajo de Cartan podemos formular estos conceptos de una manera mucho más precisa y general, pero de todos modos sus ideas y su notación siguen siendo usadas hasta hoy por la mayoría de los físicos que trabajan en gravedad. Quizás el verdadero genio, como Riemann, Ricci y Levi-Civita, se revela por su capacidad de avanzar en la dirección correcta incluso cuando no hay un camino conocido que seguir.
+
+Para entender el enfoque más moderno de Cartan, lo primero que hay que considerar es que la receta de cambiar ciegamente cada derivada $\partial\to\nabla$ para preservar un supuesto carácter tensorial bajo difeomorfismos es simplemente errónea. Lo que realmente importa es la estructura de los fibrados. Por ejemplo, consideremos el vector
+\begin{equation}
+\vec V=V^\mu\partial_\mu=\vec e_aV^a
+\end{equation}
+En la intersección de dos abiertos, podemos tener dos bases posibles para $T_pM^{(d)}$, $\vec e_a(x)$ y $\vec e_a'(x)=\vec e_d(x)\Lambda_a{}^d(x)$, donde los $\Lambda^a{}_b(x)$ son las transiciones que nos mueven entre secciones del fibrado principal $P$,
+\begin{align}
+\sigma_A &: U_A\to P,\\
+\sigma_B &: U_B\to P,
+\end{align}
+Como el vector no cambia a pesar del cambio de base,
+\begin{equation}
+\vec V=\vec e_aV^a=\vec e_a'V^{a\prime},
+\end{equation}
+tenemos que
+\begin{equation}
+V^{a\prime}=\Lambda^a{}_cV^c,
+\end{equation}
+porque
+\begin{align}
+\vec e_a'V^{a\prime} &= \vec e_c\underbrace{\Lambda_a{}^c}_{\Lambda^{-1}}\underbrace{\Lambda^a{}_b}_{\Lambda}V^b,\\
+&= \vec e_c\,\delta^c_bV^b,\\
+&= \vec e_bV^b,
+\end{align}
+de modo que
+\begin{equation}
+\vec V'=\vec V.
+\end{equation}
+Todo parece estar bien aquí, así que intentemos derivar de la siguiente manera:
+\begin{equation}
+\dd\vec V=\vec e_a\otimes\dd V^a\in T_pM^{(d)}\otimes T_p^*M^{(d)}.
+\end{equation}
+Esto se comporta perfectamente bien bajo transformaciones de coordenadas. No cambia ni un poco bajo difeomorfismos.
+
+El problema está en la estructura de fibrado. Veamos qué ocurre cuando cambiamos de secciones o de bases (realizamos una transformación de gauge). Tenemos
+\begin{equation}
+\dd\vec V'=\vec e_a'\otimes\dd V^{a\prime}
+\end{equation}
+y
+\begin{equation}
+\dd\vec V=\vec e_a\otimes\dd V^a,
+\end{equation}
+la pregunta es si ambas expresiones siguen siendo iguales después de un cambio de base.
+
+Tenemos que
+\begin{align}
+\dd\vec V' &= \vec e_a'\otimes\dd V^{a\prime},\\
+&= \vec e_c\underbrace{\Lambda_a{}^c}_{\Lambda^{-1}}\otimes\dd\Big(\underbrace{\Lambda^a{}_bV^b}_{\Lambda}\Big),\\
+&= \vec e_c\Lambda_a{}^c\otimes\Big(\dd\Lambda^a{}_bV^b+\underbrace{\Lambda^a{}_b\dd V^b}_{!!!}\Big),\\
+&= \vec e_c\otimes\underbrace{\Lambda_a{}^c\dd\Lambda^a{}_bV^b}_{!!!}+\vec e_b\otimes\dd V^b,\\
+&= \vec e_c\otimes\underbrace{\Lambda_a{}^c\dd\Lambda^a{}_b}_{\Lambda^{-1}\dd\Lambda}V^b+\dd\vec V.
+\end{align}
+Aquí tenemos un problema: ese $\Lambda^{-1}\dd\Lambda$. Si no estuviera allí, tendríamos $\dd\vec V'=\dd\vec V$ y todo estaría bien. Sin embargo, debemos seguir el único mandamiento que nos hemos impuesto: cuando hablamos de algo, debemos decir a qué conjunto pertenece ese algo. Y eso es sumamente interesante, ya que ese ``problema'' $\Lambda^{-1}\dd\Lambda$ es en realidad una bendición disfrazada llamada la forma de Maurer--Cartan (véase el Capítulo~3).
+
+Recordemos que los elementos de un grupo de Lie $G$ (en nuestro caso, $\Lambda(x)\in SO(\eta_-,d-\eta_-)$) conectados con la identidad pueden escribirse como
+\begin{equation}
+\Lambda(x)=e^{\lambda^A(x)\boldsymbol{T}_A},
+\end{equation}
+donde $\lambda(x)=\lambda^A(x)\boldsymbol{T}_A$ pertenece a un espacio vectorial llamado álgebra de Lie $\mathfrak{g}$ (en nuestro caso, $\lambda(x)\in\mathfrak{so}(\eta_-,d-\eta_-)$) donde los elementos de la base $\{\boldsymbol{T}_A\}$ de este espacio vectorial se llaman generadores del álgebra y tienen un producto interno dado por
+\begin{equation}
+[\boldsymbol{T}_A,\boldsymbol{T}_B]=C_{AB}{}^C\boldsymbol{T}_C,
+\end{equation}
+donde estos $C_{AB}{}^C$ se llaman constantes de estructura.
+
+Ahora bien, se puede demostrar que nuestro problema tiene una estructura particular,
+\begin{align}
+\Lambda^{-1}\dd\Lambda &\in\Omega^1\left(M^{(d)}\right)\otimes\mathfrak{g},\\
+\Lambda^{-1}\dd\Lambda &= \theta^A{}_\mu(x)\dd x^\mu\otimes\boldsymbol{T}_A;
+\end{align}
+en la jerga de los físicos, a menudo se dice que es una 1-forma valuada en el álgebra.
+
+Recordemos que en nuestro caso el elemento del álgebra de Lie corresponde a
+\begin{equation}
+\lambda^A(x)\boldsymbol{T}_A=\frac12\lambda^{mn}(x)\underbrace{J_{mn}}_{\text{rep. mat.}},
+\end{equation}
+donde los $\lambda^{mn}=-\lambda^{nm}$ son los ángulos de rotación en los $\frac12d(d-1)$ planos independientes de un espacio $d$-dimensional, y los $J_{mn}=-J_{nm}$ son los $\frac12d(d-1)$ generadores independientes de $\mathfrak{so}(\eta_-,d-\eta_-)$, que satisfacen el álgebra
+\begin{equation}\label{eq:alg-so}
+[J_{ab},J_{cd}]=\eta_{bd}J_{ca}-\eta_{ad}J_{cb}+\eta_{bc}J_{ad}-\eta_{ac}J_{bd}.
+\end{equation}
+El mismo grupo y la misma álgebra pueden representarse de muchas maneras distintas con entidades $J_{ab}$ distintas que satisfacen la misma álgebra, ec.~\eqref{eq:alg-so}.
+
+Cuando representamos las transformaciones de Lorentz mediante matrices de $d\times d$ que satisfacen
+\begin{equation}
+\Lambda^a{}_m\Lambda^b{}_n\eta_{ab}=\eta_{mn}
+\end{equation}
+es porque estamos usando la representación dada por las matrices de $d\times d$
+\[ [J_{mn}]^a{}_b=\delta^a_m\eta_{nb}-\delta^a_n\eta_{mb}, \]
+que tienen la gran virtud de que
+\begin{equation}
+\frac12\lambda^{mn}[J_{mn}]^a{}_b=\lambda^a{}_b.
+\end{equation}
+Dado que la forma de Maurer--Cartan es una entidad del tipo
+\begin{equation}
+\Lambda^{-1}\dd\Lambda=\theta^A{}_\mu(x)\dd x^\mu\otimes\boldsymbol{T}_A\in\Omega^1(U_A)\otimes\mathfrak{g},
+\end{equation}
+la solución tendrá la misma estructura. La solución a nuestro problema se llama la \textbf{1-forma de conexión},
+\begin{equation}
+\omega=\frac12\omega^{ab}{}_\mu\dd x^\mu\otimes J_{ab}\in\Omega^1(U_A)\otimes\mathfrak{g},
+\end{equation}
+donde en general nos referimos a $\omega^{ab}=\omega^{ab}{}_\mu\dd x^\mu=-\omega^{ba}$ como la \textbf{conexión de espín}.
+
+Definiremos una derivada invariante de gauge bajo transiciones de sección llamada la \textbf{derivada covariante},
+\begin{align}
+D &: \Omega^p\to\Omega^{p+1}\\
+D &= \dd+\omega.
+\end{align}
+Para que todo sea autoconsistente,
+\begin{equation}
+D'\vec V'=D\vec V
+\end{equation}
+es necesario exigir que la conexión también cambie como
+\begin{equation}
+\omega\to\omega'=\Lambda\omega\Lambda^{-1}+\Lambda\dd\Lambda^{-1}.
+\end{equation}
+En nuestra representación,
+\begin{align}
+D\vec V &= \vec e_a\otimes\left(\dd V^a+\frac12\omega^{mn}[J_{mn}]^a{}_bV^b\right)\\
+&= \vec e_a\otimes\underbrace{\left(\dd V^a+\omega^a{}_bV^b\right)}_{DV^a}.
+\end{align}
+y en componentes,
+\begin{equation}
+\omega^a{}_b\to\omega^{a\prime}{}_b=\Lambda^a{}_m\omega^m{}_n\Lambda_b{}^n+\Lambda^a{}_m\dd\Lambda_b{}^m.
+\end{equation}
+\textbf{Tarea:} Demuestre que bajo estas transformaciones
+\begin{equation}
+D'\vec V'=D\vec V.
+\end{equation}
+Lo interesante es que esto va mucho más allá de los vectores. Por ejemplo, podemos considerar una $p$-forma vectorial del tipo
+\begin{equation}
+\alpha^a=\frac1{p!}\alpha^a{}_{b_1\cdots b_p}\,e^{b_1}\wedge\cdots\wedge e^{b_p}
+\end{equation}
+y su derivada covariante corresponde a la $(p+1)$-forma
+\begin{equation}
+D\alpha^a=\dd\alpha^a+\omega^a{}_b\wedge\alpha^b.
+\end{equation}
+Y podemos ir a representaciones completamente distintas. Consideremos, por ejemplo, un gravitino, una 1-forma fermiónica dada por
+\begin{equation}
+\psi^A=\psi^A{}_\mu\dd x^\mu,
+\end{equation}
+donde el índice $A$ está en la representación de espín 1/2. En este caso, la derivada covariante corresponde a
+\begin{equation}
+D\psi^A=\dd\psi^A+\frac12\omega^{ab}[J_{ab}]^A{}_B\wedge\psi^B,
+\end{equation}
+con
+\begin{equation}
+[J_{ab}]^A{}_B=\frac12[\gamma_a,\gamma_b]^A{}_B.
+\end{equation}
+Por supuesto, hay muchos otros grupos por explorar. En el caso de Lorentz, hemos probado su validez hasta energías extremadamente altas gracias a los rayos cósmicos, pero debemos considerar la posibilidad de que sea parte de una simetría mucho mayor.
+
+Desde un punto de vista matemático, la conexión puede parecer extraña. En las intersecciones entre abiertos $U_A\cap U_B\neq\emptyset$ tenemos que
+\begin{align}
+\vec V' &= \vec V,\\
+D'\vec V' &= D\vec V,
+\end{align}
+pero
+\begin{equation}
+\omega'=\Lambda\omega\Lambda^{-1}+\Lambda\dd\Lambda^{-1}.
+\end{equation}
+El primer término es de naturaleza tensorial y no plantea problemas, pero la forma de Maurer--Cartan nos muestra inequívocamente que la conexión cambia de un abierto a otro. Por lo tanto, $\omega$ no parece tener un significado intrínseco como $\vec V$. ¿Qué tipo de campo es ese? No parece un comportamiento respetable para una 1-forma sobre $M^{(d)}$. ¿Qué está pasando?
+
+Lo que ocurre es que no les he contado toda la historia. En efecto, la conexión NO es una 1-forma sobre $M^{(d)}$; es la ``sombra'' o proyección de una entidad mucho más abstracta e interesante. Debemos pensar en términos del fibrado principal $P$, donde la fibra corresponde al grupo de simetría. Sobre esta mega-variedad $P$ se define una 1-forma de conexión $A\in\Omega^1(P)\otimes\mathfrak{g}$. Esta entidad está definida sobre todo el fibrado principal y no sobre $M^{(d)}$. En el fibrado, las álgebras de Lie corresponden a espacios vectoriales a lo largo de los grupos-fibra, y la conexión $A$ crea una ``vena'' sobre el fibrado que revela cómo las fibras se tuercen sobre la variedad base con respecto a las fibras.
+\figura[0.55]{fibrado_conexion}
+A partir de cada sección $\sigma_A:U_A\to P$ la conexión ``verdadera'' $A$ se trae de vuelta (\emph{pullback}) al abierto correspondiente,
+\begin{equation}
+\sigma_A^*:\Omega^1(P)\otimes\mathfrak{g}\to\Omega^1(U_A)\otimes\mathfrak{g},
+\end{equation}
+y lo que entendimos como la conexión de espín sobre un abierto es este \emph{pullback}
+\begin{equation}
+\omega=\sigma_A^*(A).
+\end{equation}
+La transformación de gauge
+\begin{equation}
+\omega'=\Lambda\omega\Lambda^{-1}+\Lambda\dd\Lambda^{-1},
+\end{equation}
+corresponde a la relación que satisfacen los \emph{pullbacks} en el fibrado principal
+\begin{equation}
+\sigma_B^*(A)=\tau_{AB}^{-1}\,\sigma_A^*(A)\,\tau_{AB}+\tau_{AB}^{-1}\dd\tau_{AB}.
+\end{equation}
+
+\section{La derivada covariante de Gregorio y Tullio}
+A fines del siglo XIX y comienzos del XX, los matemáticos Elwin Bruno Christoffel, Gregorio Ricci-Curbastro y Tullio Levi-Civita se encontraron con estos mismos problemas pero sin las herramientas que tenemos ahora. Las formas diferenciales y los fibrados principales todavía no habían sido descubiertos. Los fibrados principales fueron creados en las décadas de 1940 y 1950 por matemáticos que trabajaban sobre las ideas de Cartan: Herbert Seifert, Hassler Whitney, Heinz Hopf y Charles Ehresmann, entre otros.
+
+A pesar de no tener ninguna de estas herramientas, crearon una visión brillante de la geometría riemanniana que Einstein usó para formular la relatividad general. Buscando autoconsistencia en las intersecciones de abiertos bajo transformaciones de coordenadas, estos matemáticos crearon la famosa ``derivada covariante'' para un vector $\vec V$ y una 1-forma $\tilde\alpha$
+\begin{align*}
+\nabla\vec V &= \underbrace{\left(\partial_\mu V^\lambda+\Gamma^\lambda{}_{\mu\nu}V^\nu\right)}_{\nabla_\mu=\partial_\mu+\Gamma_\mu}\dd x^\mu\otimes\partial_\lambda\\
+\nabla\tilde\alpha &= \left(\partial_\mu\alpha_\nu-\Gamma^\lambda{}_{\mu\nu}\alpha_\lambda\right)\dd x^\mu\otimes\dd x^\nu
+\end{align*}
+que usamos en relatividad general. La diferencia de signo es resultado de exigir la regla de Leibniz (¡sin corrección de signo!) y la condición $\partial\left(\tilde\alpha\left(\vec V\right)\right)=\nabla\left(\tilde\alpha\left(\vec V\right)\right)$. Aquí, la conexión $\Gamma^\lambda{}_{\mu\nu}$ bajo transformaciones de coordenadas $x\to x'$ debe comportarse como
+\begin{equation}\label{eq:Gamma-trans}
+\Gamma^{\lambda'}{}_{\mu'\nu'}=\frac{\partial x^\alpha}{\partial x^{\mu'}}\frac{\partial x^\beta}{\partial x^{\nu'}}\frac{\partial x^{\lambda'}}{\partial x^\gamma}\Gamma^\gamma{}_{\alpha\beta}-\frac{\partial x^\alpha}{\partial x^{\mu'}}\frac{\partial x^\beta}{\partial x^{\nu'}}\frac{\partial^2x^{\lambda'}}{\partial x^\alpha\partial x^\beta}.
+\end{equation}
+de modo que
+\begin{align}
+\nabla'\vec V' &= \nabla\vec V,\\
+\nabla'\tilde\alpha' &= \nabla\tilde\alpha.
+\end{align}
+La pregunta sobre la relación entre los operadores $\nabla$ y $D$ es evidente. A priori, si no se supone nada, pueden ser operadores completamente independientes. La pregunta es cuán cerca podemos llevarlos. ¿Es posible que sean el mismo operador en distintos lenguajes? La respuesta es sutil y volveremos sobre ella varias veces. Pero por ahora, digamos que pueden considerarse el mismo operador para vectores. De hecho, consideremos un vector arbitrario $\vec V$, e impongamos
+\begin{align}
+D\vec V &= \nabla\vec V,\label{eq:DV-nablaV}\\
+\left(\partial_\mu V^a+\omega^a{}_{b\mu}V^b\right)\dd x^\mu\otimes\vec e_a &= \left(\partial_\mu V^\lambda+\Gamma^\lambda{}_{\mu\nu}V^\nu\right)\dd x^\mu\otimes\partial_\lambda
+\end{align}
+y veamos si esto es autoconsistente. La respuesta es que lo es, siempre que se cumplan las siguientes condiciones:
+\begin{align}
+\partial_\mu e_a{}^\lambda+\Gamma^\lambda{}_{\mu\nu}e_a{}^\nu-\omega^b{}_{a\mu}e_b{}^\lambda &= 0,\label{eq:postulado1}\\
+\partial_\mu e^a{}_\nu+\omega^a{}_{b\mu}e^b{}_\nu-\Gamma^\lambda{}_{\mu\nu}e^a{}_\lambda &= 0.\label{eq:postulado2}
+\end{align}
+Este es un resultado con una estructura interesante; es como si la ``derivada covariante'' conjunta en los índices coordenados y ortonormales del vielbein se anulara.
+
+Lamentablemente, hasta donde sé, las ecs.~(\ref{eq:postulado1},\ref{eq:postulado2}) no tienen un buen nombre propio en la literatura. A veces se las llama el ``postulado de la tétrada''. Este es un nombre isótropamente terrible, es decir, terrible desde todos los ángulos. En primer lugar, no está limitado a $d=4$. Y en segundo lugar, no es un postulado. No hay ninguna hipótesis en él, por lo que no se está postulando nada. Todo lo que hicimos fue describir el mismo concepto de derivada covariante para vectores en dos bases distintas.
+
+Otra manera de decirlo es que simplemente parametrizamos nuestra ignorancia en dos lenguajes distintos, usando $\Gamma^\lambda{}_{\mu\nu}$ y $\omega^a{}_{b\mu}$, y vimos qué relación deben satisfacer entre sí para expresar la misma noción de transporte paralelo de vectores. Pero todavía no hemos dicho nada sobre qué noción (o nociones) de transporte paralelo usaremos. Como dijo Feynman: ``Una de las primeras cosas que me enseñó mi padre fue a ver que hay una gran diferencia entre saber el nombre de algo y saber algo''.
+
+Este punto de vista clásico en términos de $\Gamma^\lambda{}_{\mu\nu}$ fue el fundamento para el desarrollo de la relatividad general y de muchos de sus conceptos. Por lo tanto, profundicemos en cómo la gente de esa época desarrolló la geometría.
+
+\section{Paralelismo infinitesimal}
+Recordemos cómo introdujimos la derivada al comienzo de este curso. Buscábamos un operador que mida la tasa de cambio de una función escalar $\Phi(x)$ en cierta dirección de la variedad. Ese operador era el vector $\vec\zeta=\zeta^\mu\partial_\mu$, y en términos de él definimos un miembro del espacio dual, la 1-forma gradiente:
+\[ \dd\Phi=\partial_\mu\Phi\,\dd x^\mu. \]
+Esto significa que podemos hacer algo muy fundamental: ¡saber qué significa que la función $\Phi$ sea constante! Esto obviamente corresponde a $\dd\Phi=0$.
+
+El enfoque tradicional de la geometría se basa en el hecho de que generalizar esta idea simple a cualquier campo tensorial es sorprendentemente difícil. De hecho, ni siquiera funciona para un campo vectorial. ¡Es difícil definir una noción de lo que entendemos por un campo vectorial constante!
+
+Consideremos primero el espacio euclidiano usual $\R^3$. Un campo vectorial constante es algo como el mapeo que asigna a cada punto del espacio el vector:
+\[ \vec V=17\hat e_x+11\hat e_y+19\hat e_z. \]
+Estos vectores tienen magnitud constante y todos son paralelos entre sí. Esta noción de paralelismo está asociada con la noción de una línea, donde entendemos por línea una línea que se forma trasladando un vector paralelo a sí mismo repetidamente. Por definición, todos los vectores tangentes a una línea son paralelos entre sí.
+
+Por supuesto, cuando derivamos este campo vectorial en coordenadas cartesianas usuales, tenemos $\partial_x\vec V=\partial_y\vec V=\partial_z\vec V=0$, y este es en efecto un campo vectorial constante bien definido\footnote{Puede parecer poco interesante, pero notemos que este concepto ya fue usado por Newton para definir la ley de inercia: una partícula que se mueve con velocidad constante se entiende como una que se mueve en línea recta sin cambiar su rapidez. El concepto de inercia está relacionado con la noción de paralelismo.}.
+
+El problema es que esta noción de paralelismo y de líneas rectas no es heredable de $\R^d$ a una variedad arbitraria $M^{(d)}$. En efecto, imaginemos un campo vectorial $\vec V$ sobre $M^{(d)}$ que, cuando se empuja (\emph{push forward}) desde un abierto de $M^{(d)}$ a $\R^d$ mediante una carta $\varphi_\alpha:U_\alpha\to\R^d$, produce un campo vectorial constante en $\R^d$. El problema surge porque en una región de intersección con otro abierto dotado de su propia carta $\varphi_\beta:U_\beta\to\R^d$, ¡el mismo campo vectorial en general corresponderá a un campo no constante!
+\figura[0.55]{paralelismo_cartas}
+Esto es precisamente lo que significa cuando calculamos $\partial\vec V=\partial_\mu V^\nu\dd x^\mu\otimes\partial_\nu$ en distintas coordenadas y encontramos que:
+\[ \left(\partial\vec V\right)'=\partial\vec V+V^\nu\frac{\partial x^\lambda}{\partial x^{\rho'}}\partial_\mu\partial_\nu x^{\rho'}\,\dd x^\mu\otimes\partial_\lambda. \]
+Así, lo que en algunas coordenadas aparece como un vector ``euclidiano constante'' $\partial\vec V=0$ en las coordenadas $x^\mu$, se ve distinto en otras coordenadas $x^{\mu'}$. Por lo tanto, vemos que la noción euclidiana normal de paralelismo no es compatible de una carta a otra.
+
+La solución del problema en este contexto clásico fue tener algún concepto de transporte de vectores de un punto a otro de la variedad (es decir, de un espacio tangente a otro). Si tenemos alguna noción de transporte, podemos hacer copias de un vector y decir que todas ellas son paralelas bajo ese concepto. Esto suena mejor de lo que funciona: en general, en una variedad cualquiera toda noción de transporte depende de la trayectoria. Por lo tanto, en general tendremos que considerar una noción ``infinitesimal'' de paralelismo.
+\figura[0.55]{transporte_paralelo}
+Parametricemos nuestra ignorancia de una manera razonable, y consideremos un campo vectorial $\vec V$, un punto de coordenadas $x^\lambda$ y otro ``infinitesimalmente cercano'' de coordenadas $x^\lambda+\epsilon\zeta^\lambda$ con $\epsilon\to0$, ambos en el mismo abierto de la variedad. Llamaremos al vector transportado del punto $x^\lambda+\epsilon\zeta^\lambda$ al punto $x^\lambda$ $V_\parallel^\lambda(x^\rho+\epsilon\zeta^\rho)$.
+
+Postularemos que en el límite $\epsilon\to0$, $V_\parallel^\mu(x^\lambda+\epsilon\zeta^\lambda)$ puede expresarse mediante el \emph{ansatz}:
+\[ V_\parallel^\lambda(x^\rho+\epsilon\zeta^\rho)=V^\lambda(x^\rho+\epsilon\zeta^\rho)+\epsilon\,\Gamma^\lambda{}_{\mu\nu}(x)\,\zeta^\mu V^\nu(x^\rho+\epsilon\zeta^\rho). \]
+El \emph{ansatz} es muy natural: estamos escribiendo $V_\parallel^\lambda(x^\rho+\epsilon\zeta^\rho)$ como una perturbación de $V^\lambda(x^\rho+\epsilon\zeta^\rho)$, donde la perturbación es proporcional a $\epsilon\zeta^\mu$ y a $V^\nu(x^\rho+\epsilon\zeta^\rho)$. Los $\Gamma^\lambda{}_{\mu\nu}(x)$ juegan el papel de algunas ``constantes de proporcionalidad'' desconocidas (aunque obviamente no son constantes, son funciones).
+
+¿Es posible considerar \emph{ansätze} más generales, no lineales? ¡Sí, por supuesto! Es el caso de enfoques más generales, como la geometría de Finsler. Estos enfoques son posibles, pero en mi humilde opinión son algo desordenados y excesivos, así que nos quedaremos con la elección lineal anterior.
+
+Como $V^\lambda(x^\rho+\epsilon\zeta^\rho)=V^\lambda(x^\rho)+\epsilon\zeta^\mu\partial_\mu V^\lambda(x^\rho)$, a orden lineal en $\epsilon$
+\[ V_\parallel^\lambda(x^\rho+\epsilon\zeta^\rho)=V^\lambda(x^\rho+\epsilon\zeta^\rho)+\epsilon\,\Gamma^\lambda{}_{\mu\nu}(x)\,\zeta^\mu V^\nu(x^\rho). \]
+Ahora, usando este concepto de vector transportado paralelamente podemos definir una nueva derivada direccional como
+\begin{align*}
+\zeta^\mu\nabla_\mu V^\lambda &= \lim_{\epsilon\to0}\frac{V_\parallel^\lambda(x^\rho+\epsilon\zeta^\rho)-V^\lambda(x^\rho)}{\epsilon},\\
+&= \lim_{\epsilon\to0}\frac{V^\lambda(x^\rho+\epsilon\zeta^\rho)-V^\lambda(x^\rho)+\epsilon\Gamma^\lambda{}_{\mu\nu}\zeta^\mu V^\nu(x^\rho)}{\epsilon},\\
+&= \zeta^\mu\left(\partial_\mu V^\lambda+\Gamma^\lambda{}_{\mu\nu}V^\nu\right).
+\end{align*}
+La conexión $\Gamma^\lambda{}_{\mu\nu}$ codifica localmente lo que entendemos por ``paralelismo''. Y lo curioso es que puede ser casi cualquier cosa\footnote{Es curioso que esta misma libertad también ocurre con la métrica $g_{\mu\nu}$, que puede ser casi cualquier cosa simétrica e invertible. En cierto modo, esto indica que podemos crear una teoría física para la geometría, donde tanto $g_{\mu\nu}$ como $\Gamma^\lambda{}_{\mu\nu}$ son los campos dinámicos.}.
+
+Es ``casi'' cualquier cosa porque necesitamos exigir una única condición de consistencia. Y es que $\nabla\vec V$ sea en efecto un tensor bien definido, es decir, que sea siempre el mismo objeto geométrico sin importar las coordenadas usadas:
+\[ \left(\nabla\vec V\right)'=\nabla\vec V. \]
+Imponer esta condición simple y natural tiene consecuencias muy extrañas. Y cuando la calculamos explícitamente, esto implica:
+\begin{equation}
+\Gamma^{\lambda'}{}_{\mu'\nu'}=\frac{\partial x^\alpha}{\partial x^{\mu'}}\frac{\partial x^\beta}{\partial x^{\nu'}}\frac{\partial x^{\lambda'}}{\partial x^\gamma}\Gamma^\gamma{}_{\alpha\beta}-\frac{\partial x^\alpha}{\partial x^{\mu'}}\frac{\partial x^\beta}{\partial x^{\nu'}}\frac{\partial^2x^{\lambda'}}{\partial x^\alpha\partial x^\beta}.
+\end{equation}
+Para que $\nabla\vec V$ sea un tensor, esta nueva entidad $\Gamma^\gamma{}_{\alpha\beta}$ no puede serlo. Esta noción resulta terriblemente incómoda a primera vista; la única manera de darle realmente sentido es a través de la estructura de fibrado principal que introdujimos en el capítulo anterior.
+
+Curiosamente, Cartan interpretó las relaciones (\ref{eq:postulado1},\ref{eq:postulado2}) de una manera hermosa y reveladora en términos de transporte paralelo. Reservemos el símbolo ``$\nabla$'' para la derivada covariante en los índices coordenados. Entonces, la ec.~\eqref{eq:postulado1} puede escribirse como
+\begin{equation}
+\omega^b{}_a\otimes\vec e_b=\nabla\vec e_a,
+\end{equation}
+y por lo tanto, $\omega^b{}_a\otimes\vec e_b$ está midiendo el transporte paralelo de la base ortonormal $\vec e_a$ bajo la conexión $\Gamma$. Cartan llamó a esta idea ``marcos móviles'': la conexión de espín mide la rotación de los marcos cuando se transportan paralelamente. Por lo tanto, la derivada covariante de Cartan de un vector $D\vec V=\left(\dd V^a+\omega^a{}_bV^b\right)\otimes\vec e_a$ puede escribirse como
+\begin{equation}
+D\vec V=\dd V^a\otimes\vec e_a+V^a\nabla\vec e_a.
+\end{equation}
+En la imagen de Cartan, las componentes $V^a$ no cambian bajo transporte paralelo, solo cambia la base $\vec e_a$. En la construcción de Ricci y Levi-Civita, la base coordenada $\partial_\mu$ no cambia bajo transporte paralelo, solo cambian las componentes del vector $V^\mu$. Son las imágenes pasiva y activa del mismo transporte paralelo de vectores.
+
+Volveremos a esta imagen de Cartan al demostrar el teorema de la bola peluda, pues provee una manera transparente de demostrarlo.
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.4\linewidth]{christoffel}\end{center}
+Si alguna vez ha abierto un libro de relatividad general, conoció a Christoffel antes de saber su nombre. Los símbolos $\Gamma$ que pueblan casi todas las páginas de este capítulo son suyos.
+
+Elwin Bruno Christoffel (1829--1900) fue un matemático alemán de un temperamento muy particular: riguroso, exacto, formal, algo severo. No dejó anécdotas famosas de distracción ni de genio excéntrico. Lo que dejó fue un trabajo cuidadoso y duradero, y una preocupación inusual, para un matemático investigador de su época, por enseñarlo bien. Cuando se fundó la nueva Universidad de Estrasburgo en 1872, fue llamado para construir su instituto de matemática, y lo construyó con la paciencia que ponía en todo.
+
+Riemann había dado a la geometría un escenario pero casi ninguna herramienta. Christoffel construyó la primera herramienta de verdad. En un artículo de 1869 con un título intimidante, sobre la transformación de formas diferenciales cuadráticas, atacó una pregunta precisa que Riemann había dejado abierta: dada una métrica escrita en dos sistemas de coordenadas, ¿cómo se puede decidir si describen la misma geometría? Vale la pena ser exacto sobre cuánto hizo aquí, porque los libros de texto tienden a subestimarlo. No se limitó a escribir los símbolos que llevan su nombre. En el curso de resolver este problema construyó la operación que hoy llamamos derivación covariante, y la usó para escribir explícitamente el tensor de curvatura completo de cuatro índices, en términos de la métrica y de esos símbolos. El objeto que llamaremos curvatura de Riemann es, en su forma concreta y calculable, tanto de Christoffel como de Riemann. Por eso es propiamente el tensor de Riemann--Christoffel.
+
+Hay aquí una sutileza que Christoffel entendía perfectamente. Sus símbolos no son un tensor. No se transforman como debería un objeto geométrico. Son andamiaje. Y el andamiaje es exactamente lo que se necesita para comparar vectores en puntos vecinos, que es todo el problema de este capítulo.
+
+Entonces, ¿qué no tenía Christoffel? No las fórmulas. Tenía los símbolos, la derivación covariante y el tensor de curvatura, todo, hacia 1869. Lo que no tenía era la idea de que esas fórmulas eran un lenguaje. Había construido la derivación covariante como una herramienta para un trabajo, la equivalencia de métricas, y una vez terminado el trabajo pasó a otras cosas: las aplicaciones conformes, la teoría de invariantes, la propagación de ondas de choque. Nunca nombró su operación, nunca se preguntó sobre qué otros objetos podía actuar, nunca aisló la identidad limpia, que debemos a Ricci, que convierte el conmutador de dos derivadas covariantes directamente en la curvatura. Respondió la pregunta de Riemann, de manera hermosa, y cerró el libro.
+
+Le tocó a un italiano, Gregorio Ricci, volver a abrir ese libro, y ver que Christoffel no había escrito una respuesta sino un alfabeto.
+
+Encuentro a Christoffel una figura extrañamente conmovedora. Se lo recuerda por una herramienta tan buena que todos la siguen usando, todos los días, normalmente sin pensar ni un instante en el hombre cuidadoso que la forjó.
+\end{recuadro}
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.4\linewidth]{ricci}\end{center}
+Gregorio Ricci-Curbastro (1853--1925) pasó dieciséis años construyendo un lenguaje matemático que casi nadie quería, y resultó tener razón en cada parte de él.
+
+Nació en una antigua familia provinciana de Lugo, en la Romaña, y algo del caballero provinciano lo acompañó toda la vida: modesto, devoto, paciente, sin ningún instinto de autopromoción. Estudió en Roma, Bolonia y Pisa, pasó un período formativo en Alemania y en 1880 se instaló en una cátedra en Padua que ocupó el resto de su vida. No era un hombre inquieto, y no necesitaba serlo.
+
+Christoffel había construido una herramienta y se había alejado de ella. El logro de Ricci fue ver que la herramienta era un lenguaje, y luego dedicar la mayor parte de dos décadas a construirlo. Entre aproximadamente 1887 y 1896 desarrolló lo que llamó el cálculo diferencial absoluto. La idea era tomar la operación de Christoffel, la derivación covariante, y liberarla: liberarla del problema de la equivalencia, liberarla de cualquier sistema de coordenadas particular, liberarla para que actuara sobre objetos de cualquier rango. Elaboró el álgebra de estos objetos, que llamó ``sistemas'' y que hoy llamamos tensores, y las reglas con que podían combinarse, contraerse y derivarse de modo que una ecuación escrita con ellos valga en todos los sistemas de coordenadas a la vez. Este es el cálculo que usamos en este capítulo, y en este libro, y en toda la relatividad general. La contracción de la curvatura que encontraremos, el tensor de Ricci, es suya y lleva su nombre.
+
+Aquí caben dos salvedades honestas. Primero, Ricci no inventó la palabra ``tensor''. Siempre dijo ``cálculo diferencial absoluto'' y ``sistemas''; la palabra llegó después, y desde la física. Segundo, su cálculo era, en sus propias manos, algo formal y computacional. Funcionaba, era general, era hermoso para quien lo mirara, pero todavía no llevaba una imagen geométrica evidente. Esa imagen sería el regalo de su estudiante.
+
+Y aquí está la parte de la historia que encuentro genuinamente admirable. Durante unos quince años el cálculo diferencial absoluto fue recibido, por la mayoría de los matemáticos famosos que se molestaron en mirarlo, con una indiferencia cortés. Parecía una notación privada excéntrica, correcta e inútil. Ricci simplemente siguió trabajando. No discutió ni hizo campaña. Creía, por la evidencia de la propia matemática, que tenía razón, y esperó.
+
+Tenía razón. En 1900 expuso todo el método con claridad en una larga memoria escrita con Levi-Civita, y quince años después Einstein salió a buscar exactamente un cálculo así y lo encontró terminado, esperándolo. Ricci murió en 1925, ya un poco eclipsado por su más famoso discípulo. Así que lo diré claramente: la mayor parte del lenguaje usado en la relatividad general es de Ricci. Creyó en él cuando creer era un acto de fe, y la fe fue vindicada.
+\end{recuadro}
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.35\linewidth]{levi_civita}\end{center}
+De todos los matemáticos de este capítulo, Tullio Levi-Civita (1873--1941) es quien hizo posible ver la derivada covariante.
+
+Nació en Padua en 1873 en una culta familia judía italiana, y estudió allí con Gregorio Ricci, quien reconoció casi de inmediato que ese estudiante era extraordinario. Vale la pena detenerse en esta relación, porque el trabajo del maestro y el del discípulo suelen confundirse, y no debería ser así. Ricci construyó el cálculo. Levi-Civita hizo dos cosas distintas con él, y ambas fueron esenciales.
+
+La primera fue un acto de generosidad y claridad. El cálculo diferencial absoluto de Ricci, a pesar de todo su poder, era conocido por casi nadie. En 1900 los dos publicaron una larga memoria conjunta, \emph{Métodos del cálculo diferencial absoluto y sus aplicaciones}, que expuso todo el método con la claridad suficiente para que el resto del mundo pudiera por fin usarlo. Sin ese artículo no es nada claro que Einstein, quince años después, hubiera encontrado la herramienta que necesitaba.
+
+La segunda fue enteramente de Levi-Civita, y es la idea en el corazón de este capítulo. Hacia 1917 el cálculo funcionaba perfectamente y sin embargo seguía siendo, de algún modo, ciego. Los símbolos de Christoffel y la derivada covariante daban respuestas correctas, pero ¿qué significaban? ¿Qué ocurre, geométricamente, cuando se deriva un vector en un espacio curvo? La respuesta de Levi-Civita fue la noción de transporte paralelo: una regla precisa para llevar un vector a lo largo de una curva manteniéndolo ``tan paralelo a sí mismo como lo permita la curvatura''. De pronto las fórmulas tenían una imagen. La derivada covariante mide cómo un vector deja de volver sin cambios cuando se lo lleva alrededor de un lazo. La curvatura es lo que queda después del viaje. Buena parte de este capítulo es simplemente esa frase, desplegada.
+
+Conviene también ser exacto sobre los límites de esto. El transporte paralelo de Levi-Civita está atado a una métrica; es el transporte que pertenece a lo que hoy llamamos con justicia la conexión de Levi-Civita. El paso más audaz, una noción general de conexión que no necesita ninguna métrica, lo dieron justo después Weyl y Cartan, y es la versión de Cartan la que este libro adoptará finalmente. Pero fue Levi-Civita quien mostró por primera vez que había una geometría escondida dentro del cálculo, y toda conexión posterior, más general, desciende de esa intuición.
+
+Levi-Civita era pequeño, enérgico, generoso y genuinamente querido. Se carteaba con Einstein como un igual y más de una vez corrigió su cálculo tensorial, lo que Einstein aceptó con buen humor. Era un internacionalista y un pacifista convencido.
+
+Y entonces la historia le hizo lo que le hizo a tantos. Bajo las leyes raciales fascistas italianas de 1938 fue expulsado de su universidad y de todas las academias que lo habían honrado. Murió en Roma en 1941, aislado, cortado del mundo matemático que había pasado su vida enriqueciendo. Es un final amargo y no veo razón para suavizarlo. Cuando ve a un vector volver de un lazo ligeramente rotado, está usando una idea de Tullio Levi-Civita, un hombre amable y brillante a quien su propio país eligió deshonrar.
+\end{recuadro}
+
+\subsection*{Compatibilidad métrica}
+Hay una leve ambigüedad en todo lo que hemos definido. Cosas como
+\[ T_\mu{}^\nu=\nabla_\mu A^\nu \]
+corresponden a las componentes de un tensor bien definido. Sin embargo, en esa expresión, ¡hay dos maneras posibles de bajar índices! En general, tenemos:
+\[ g_{\nu\lambda}\nabla_\mu A^\lambda\neq\nabla_\mu\left(g_{\nu\lambda}A^\lambda\right). \]
+En efecto, tenemos:
+\[ \nabla_\mu\left(g_{\nu\lambda}A^\lambda\right)=\nabla_\mu g_{\nu\lambda}\,A^\lambda+g_{\nu\lambda}\nabla_\mu A^\lambda. \]
+Conceptualmente, esto significa que en general no es lo mismo tomar un vector, dualizarlo y luego transportarlo paralelamente, que tomar el vector, transportarlo paralelamente y luego dualizarlo. La diferencia está dada por el tensor de no-metricidad
+\[ Q_{\lambda\mu\nu}=\nabla_\lambda g_{\mu\nu}. \]
+Esta idea es completamente autoconsistente (y mucha gente trabaja con teorías donde $Q_{\lambda\mu\nu}\neq0$), pero en general se la considera algo extravagante. Por lo tanto, plantearemos la hipótesis de que no importa cómo bajamos índices en la última expresión, y por lo tanto debe cumplirse la compatibilidad métrica,
+\begin{align*}
+\nabla_\mu g_{\rho\sigma} &= 0,\\
+\partial_\mu g_{\rho\sigma}-\Gamma^\lambda{}_{\mu\rho}g_{\lambda\sigma}-\Gamma^\lambda{}_{\mu\sigma}g_{\rho\lambda} &= 0,
+\end{align*}
+de modo que
+\[ \nabla_\mu\left(g_{\nu\lambda}A^\lambda\right)=g_{\nu\lambda}\nabla_\mu A^\lambda \]
+se cumple.
+
+Esto parece una hipótesis arbitraria y conservadora sin más motivación que la conveniencia de cálculo. Pero en el lenguaje de la base ortonormal, el significado de la condición es mucho más claro. El problema es que en general:
+\[ D\left(\eta_{ab}A^b\right)=D\eta_{ab}A^b+\eta_{ab}DA^b. \]
+Por lo tanto, la condición de compatibilidad se transforma en:
+\begin{align*}
+D\eta_{ab} &= 0,\\
+\dd\eta_{ab}-\omega^c{}_a\eta_{cb}-\omega^c{}_b\eta_{ac} &= 0.
+\end{align*}
+Como $\dd\eta_{ab}=0$, lo que tenemos es:
+\[ \omega_{ab}=-\omega_{ba}. \]
+Usando el postulado del vielbein, es posible demostrar que las dos ecuaciones $\nabla_\mu g_{\rho\sigma}=0$ y $\omega_{ab}=-\omega_{ba}$ son equivalentes.
+
+La compatibilidad métrica es una hipótesis razonable, pero sigue siendo una hipótesis. Sin embargo, no es arbitraria. Usando el enfoque de Cartan, vemos que $\omega_{ab}=-\omega_{ba}$ equivale a decir que los $\omega^{ab}$ son las componentes de una conexión de gauge de $SO(d-\eta_-,\eta_-)$,
+\[ A=\frac12\omega^{ab}{}_\mu\dd x^\mu\otimes J_{ab}, \]
+donde la antisimetría de $\omega^{ab}$ se debe a la antisimetría de los generadores de $SO(d-\eta_-,\eta_-)$, $J_{ab}=-J_{ba}$. Por lo tanto, es completamente autoconsistente desde un punto de vista matemático suponer que $D\eta_{ab}\neq0$, pero el resultado será una geometría donde la simetría de gauge debe ampliarse y donde la métrica no se preservará bajo su acción. No hay nada malo en ello; es perfectamente factible (¡y necesario!) trabajar en geometría con (super)grupos mucho más grandes que $SO(d-\eta_-,\eta_-)$. Este camino nos llevaría fácilmente a cosas como la supergravedad y otros temas interesantes, pero en este curso nos concentraremos únicamente en la opción $SO(d-\eta_-,\eta_-)$ por simplicidad.
+
+Así, con $D$ aprendemos que la hipótesis de compatibilidad métrica $D\eta_{ab}=0$ está en realidad relacionada con la elección de la simetría: elegimos concentrarnos en $SO$ porque es la simetría que mapea bases ortonormales en bases ortonormales.
+
+De hecho, es un caso particular de algo mucho más profundo y más útil en física. Es posible demostrar que para cualquier simetría, sus tensores invariantes también satisfacen
+\begin{equation}
+DK_{A_1\cdots A_n}=0.
+\end{equation}
+Por ejemplo, en nuestro caso es posible demostrar que
+\begin{equation}
+D\epsilon_{a_1\cdots a_d}=0.
+\end{equation}
+Mi presentación del concepto de conexión y de transporte paralelo ha sido extremadamente poco rigurosa (``de físico'') y me he conformado con presentar los conceptos de tal manera que parezcan razonables o al menos plausibles. Para discutir rigurosamente el concepto de conexión, es una \emph{conditio sine qua non} introducir el concepto de fibrado. Eso nos llevaría demasiado lejos de los temas del curso, pero para los interesados en el rigor, recomiendo enormemente los libros:
+\begin{enumerate}
+\item \emph{Lie Groups, Lie Algebras, Cohomology and some Applications in Physics}, de José de Azcárraga y José M.~Izquierdo,
+\item \emph{Foundations of Differential Geometry}, de Kobayashi y Nomizu.
+\end{enumerate}
+Ambos son excelentes libros; hacen una presentación rigurosa, clara y extensa de estos temas.
+
+\section{Transporte a lo largo de una curva}
+Como el transporte paralelo depende de la trayectoria seguida, veremos ahora cómo transportar paralelamente un vector a lo largo de una curva.
+
+Primero que nada, recordemos que cuando definimos el transporte paralelo, escribimos
+\[ \zeta^\mu\nabla_\mu V^\lambda=\lim_{\epsilon\to0}\frac{V_\parallel^\lambda(x^\rho+\epsilon\zeta^\rho)-V^\lambda(x^\rho)}{\epsilon}, \]
+donde $V_\parallel^\mu(x^\lambda+\epsilon\zeta^\lambda)$ significa: ``he transportado paralelamente las componentes del vector $V^\mu$ que estaba en el punto de coordenadas $x^\lambda+\epsilon\zeta^\lambda$ al punto de coordenadas $x^\lambda$''. Aquí, un detalle importante es que el vector $\vec\zeta=\zeta^\mu\partial_\mu$ caracteriza la dirección desde la cual estamos transportando paralelamente.
+
+Cuando transportamos paralelamente algo a lo largo de una curva, significa que $\vec\zeta$ debe ser el vector tangente a la curva, y con una curva en $M^{(d)}$ siempre nos referimos a una incrustación,
+\[ X:\R\to M^{(d)}. \]
+Llamando $\lambda$ a la coordenada sobre $\R$ y $x^\mu$ a las coordenadas sobre $M^{(d)}$, la incrustación se caracteriza por $d$ funciones $X^\mu(\lambda)$ como el lugar geométrico de los puntos de coordenadas:
+\[ x^\mu=X^\mu(\lambda). \]
+El vector tangente a $\R$ es simplemente $\frac{\dd}{\dd\lambda}$. Pero podemos empujar (\emph{push forward}) este vector a un vector en $M^{(d)}$ como
+\[ \vec t=X_*\frac{\dd}{\dd\lambda}=\frac{\dd X^\mu}{\dd\lambda}\partial_\mu, \]
+y eso corresponde al vector tangente $\vec t$ a la curva incrustada en $M^{(d)}$.
+
+Así, cuando transportamos el vector $\vec V$ a lo largo de la curva, necesitamos elegir $\zeta^\mu=\frac{\dd X^\mu}{\dd\lambda}$, o:
+\[ \frac{\dd X^\mu}{\dd\lambda}\nabla_\mu V^\lambda=\lim_{\epsilon\to0}\frac{V_\parallel^\lambda\left(x^\rho+\epsilon\frac{\dd X^\rho}{\dd\lambda}\right)-V^\lambda(x^\rho)}{\epsilon}. \]
+Ahora la pregunta es qué entendemos por el vector $\vec V$ transportado paralelamente de $x^\rho+\epsilon\frac{\dd X^\rho}{\dd\lambda}$ a $x^\rho$. Significa que definimos el vector en el punto $x^\rho$ como:
+\[ V^\lambda(x^\rho)=V_\parallel^\lambda\left(x^\rho+\epsilon\frac{\dd X^\rho}{\dd\lambda}\right). \]
+Por lo tanto, obtenemos como ecuación diferencial que describe el transporte paralelo de $V^\lambda$ a lo largo de la curva $x^\mu=X^\mu(\lambda)$ la relación $\frac{\dd X^\mu}{\dd\lambda}\nabla_\mu V^\lambda=0$ o:
+\begin{equation}\label{eq:transporte}
+\frac{\dd X^\mu}{\dd\lambda}\left(\partial_\mu V^\lambda+\Gamma^\lambda{}_{\mu\nu}V^\nu\right)=0.
+\end{equation}
+En la base ortonormal, estas ecuaciones se escriben de manera muy similar; es directo mostrar que corresponde a
+\begin{equation}\label{eq:transporte-ort}
+I_{\vec t}\left(\dd V^a+\omega^a{}_bV^b\right)=0,
+\end{equation}
+donde $\vec t=\frac{\dd X^\mu}{\dd\lambda}\partial_\mu$ e $I_{\vec t}$ es su operador de contracción.
+
+Ahora, una buena pregunta sería qué vamos a entender como la generalización de una ``línea recta''. Esa es una pregunta altamente no trivial. Tanto así que ¡tiene varias respuestas distintas! Sin embargo, hay una respuesta debida a los \emph{Elementos} de Euclides, libro I, definición IV (la cita está al comienzo de este capítulo). Curiosamente, Euclides no define una línea recta como el camino más corto entre dos puntos, sino que dice ``Una línea recta es una línea que yace por igual respecto de los puntos que están sobre ella''. En el contexto actual, es directo generalizar eso como una línea tal que es transportada paralelamente a lo largo de sí misma. Este tipo de curva se llama una \textbf{autoparalela}. En otras palabras, una autoparalela es una curva tal que cuando el vector tangente a la curva es transportado paralelamente a lo largo de sí mismo, siempre obtenemos otro vector tangente. Es decir, es lo que obtenemos al sustituir en las ecs.~\eqref{eq:transporte} y~\eqref{eq:transporte-ort} el caso particular $\vec V=\vec t$; es decir, $\frac{\dd X^\mu}{\dd\lambda}\nabla_\mu\frac{\dd X^\lambda}{\dd\lambda}=0$,
+\begin{align*}
+\frac{\dd X^\mu}{\dd\lambda}\left(\partial_\mu\frac{\dd X^\lambda}{\dd\lambda}+\Gamma^\lambda{}_{\mu\nu}\frac{\dd X^\nu}{\dd\lambda}\right) &= 0,\\
+\end{align*}
+\begin{equation}\label{eq:autoparalela}
+\frac{\dd^2X^\lambda}{\dd\lambda^2}+\Gamma^\lambda{}_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}=0.
+\end{equation}
+Esta ecuación autoparalela corresponde en la base ortonormal a $I_{\vec t}\left(\dd t^a+\omega^a{}_bt^b\right)=0$, que en términos más explícitos equivale a:
+\begin{equation}
+\frac{\dd^2X^\lambda}{\dd\lambda^2}+e_a{}^\lambda\left(\partial_\mu e^a{}_\nu+\omega^a{}_{\mu\nu}\right)\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}=0,
+\end{equation}
+donde $\omega^\lambda{}_{\mu\nu}=e_a{}^\lambda e^b{}_\mu\,\omega^a{}_{b\nu}$.
+
+Así, lo que hemos obtenido es una ecuación diferencial de segundo orden cuya solución $X^\mu(\lambda)$ son las $d$ funciones que describen la incrustación de una geodésica. Aquí, un pequeño detalle oculto en la ecuación es que no solo estamos restringiendo el vector tangente, sino también el parámetro $\lambda$ coordenada de la curva. En general, es posible mostrar que al reparametrizar la curva con otro parámetro de la forma:
+\[ \lambda'=a\lambda+b, \]
+con $a$ y $b$ constantes, entonces se satisfacen las mismas ecuaciones de geodésicas. Aquí, $\lambda$ y $\lambda'$ se llaman \textbf{parámetros afines}, y son igualmente buenos para describir la geodésica. Sin embargo, al reparametrizar la curva con una coordenada $\sigma=\sigma(\lambda)$ relacionada por una transformación no lineal, lo que obtenemos será una ecuación para las geodésicas de la forma:
+\begin{equation}
+\frac{\dd^2X^\lambda}{\dd\sigma^2}+\Gamma^\lambda{}_{\mu\nu}\frac{\dd X^\mu}{\dd\sigma}\frac{\dd X^\nu}{\dd\sigma}=-\frac1{\left(\frac{\dd\sigma}{\dd\lambda}\right)^2}\frac{\dd^2\sigma}{\dd\lambda^2}\frac{\dd X^\lambda}{\dd\sigma},
+\end{equation}
+¡que describe la misma curva! Intuitivamente, significa que al transportar el vector tangente a la curva, obtenemos otro vector tangente pero dilatado.
+
+Aquí, $\sigma$ se llama un \textbf{parámetro no afín}. Intuitivamente, lo que ocurre es que no recorre la curva a una ``tasa constante'', a diferencia de los parámetros afines $\lambda$ y $\lambda'$.
+
+\section{Geodésicas}
+Ahora haremos una consideración más física: ¿qué curva sigue una partícula puntual clásica que se mueve a través de la geometría de un espaciotiempo de $D$ dimensiones? La respuesta es instructiva tanto desde el punto de vista matemático como físico.
+
+Sin embargo, antes de abordar este problema y para aclarar ideas, consideremos primero el caso general de cómo describir una membrana libre en el espaciotiempo.
+
+La ``hoja de mundo'' de una membrana se describe mediante la incrustación de una variedad $d$-dimensional $\Sigma^{(d)}$ en un espaciotiempo $D$-dimensional descrito por una variedad $M^{(D)}$,
+\[ X:\Sigma^{(d)}\to M^{(D)}, \]
+de modo que un punto de coordenadas $u^i$ en $\Sigma^{(d)}$ queda asociado con otro punto de coordenadas
+\[ x^\mu=X^\mu(u^i) \]
+en $M^{(D)}$. Uno de los principios de acción más simples que podríamos usar en este caso es el $d$-volumen de $\Sigma^{(d)}$. Por supuesto, hay otras posibilidades, pero esta es la que requiere la menor ``infraestructura''. Sin embargo, debemos recordar que la noción de volumen requiere una noción de métrica. Ahora bien, dada una noción de metricidad en $M^{(D)}$ descrita por una métrica $G_{\mu\nu}$ o sus vielbeins $E^A{}_\mu$,
+\[ G=G_{\mu\nu}(x)\dd x^\mu\otimes\dd x^\nu=\eta_{AB}E^A{}_\mu E^B{}_\nu\dd x^\mu\otimes\dd x^\nu, \]
+podemos escribir una métrica inducida sobre $\Sigma^{(d)}$ mediante el \emph{pullback},
+\begin{align*}
+g &= X^*G\\
+g_{ij}\dd u^i\otimes\dd u^j &= G_{\mu\nu}(X)\frac{\partial X^\mu}{\partial u^i}\frac{\partial X^\nu}{\partial u^j}\dd u^i\otimes\dd u^j.
+\end{align*}
+Esta métrica inducida tendrá, por supuesto, sus propios vielbeins,
+\[ g_{ij}\dd u^i\otimes\dd u^j=\eta_{ab}\,e^a{}_ie^b{}_j\dd u^i\otimes\dd u^j, \]
+y con ellos podemos calcular el volumen
+\begin{align*}
+\mathrm{vol}\left(\Sigma^{(d)}\right) &= \int_{\Sigma^{(d)}}e^1\wedge\cdots\wedge e^d\\
+&= \int_{\Sigma^{(d)}}\sqrt{|g|}\dd u^1\wedge\cdots\wedge\dd u^d.
+\end{align*}
+En general, podemos considerar esta integral como un principio de acción para las funciones de incrustación $X^\mu$, pues $|g|$ depende de sus derivadas,
+\[ S[X,\partial X]=\int_{\Sigma^{(d)}}\sqrt{|g(X,\partial X)|}\dd u^1\wedge\cdots\wedge\dd u^d. \]
+Como necesitamos considerar el determinante de $g$, la dinámica creada por este sistema puede ser algo engorrosa. No obstante, ¡tiene una hermosa interpretación física: la membrana se comporta de tal manera que lo que extremizamos es su $d$-volumen! Por ejemplo, cuando consideramos $M^{(3)}$ como el espacio euclidiano ordinario y $\Sigma^{(2)}$ como una superficie bidimensional, ¡lo que obtenemos es la acción de Plateau para una pompa de jabón! Otro ejemplo lo da la teoría de cuerdas. Nuevamente consideramos $\Sigma^{(2)}$ pero esta vez como la hoja de mundo trazada por una cuerda en un espacio plano $D$-dimensional con métrica $G_{\mu\nu}=\eta_{\mu\nu}$ y signatura $(-,+,\cdots,+)$. En ese caso, este principio de acción se llama el principio de acción de Nambu--Goto, y es una de las primeras cosas que uno encuentra al estudiar la versión bosónica de la teoría de cuerdas.
+
+El caso $d=1$ es tentadoramente simple, pues la variedad $\Sigma^{(1)}$ corresponde a la línea de mundo de una partícula puntual que se mueve en $M^{(D)}$. En este caso, usaremos un parámetro $\lambda$ como la única coordenada de $\Sigma^{(1)}$.
+
+En este caso, la métrica \emph{pullback} sobre $\Sigma^{(1)}$ es
+\begin{align*}
+g &= X^*G\\
+g_{00}\dd\lambda\otimes\dd\lambda &= G_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}\dd\lambda\otimes\dd\lambda.
+\end{align*}
+Ahora bien, esta métrica \emph{pullback} puede escribirse en términos de un \emph{einbein},
+\[ g_{00}\dd\lambda\otimes\dd\lambda=\eta_{00}\,e^0{}_0e^0{}_0\dd\lambda\otimes\dd\lambda, \]
+donde es trivial que
+\[ e^0=\sqrt{|g_{00}|}\dd\lambda, \]
+y por lo tanto
+\[ e^0=\sqrt{\left|G_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}\right|}\dd\lambda. \]
+Aquí debo señalar una notación bastante torpe desde el punto de vista de un matemático puro, pero que los físicos aman y usan todo el tiempo. He visto a matemáticos palidecer ante estas cosas, pero aquí va de todos modos.
+
+La idea de una métrica fue introducida por Bernhard Riemann. En esa época, sin embargo, el concepto completo de tensor todavía no estaba desarrollado. Riemann concebía la métrica esencialmente como una versión infinitesimal del teorema de Pitágoras (sea lo que sea que ``infinitesimal'' signifique). Escribió algo similar a
+\begin{equation}\label{eq:ds2}
+\dd s^2=G_{\mu\nu}\dd x^\mu\otimes\dd x^\nu,
+\end{equation}
+pero omitiendo el producto tensorial $\otimes$.
+
+Es crucial enfatizar que no existe ningún objeto real $\dd s$ cuyo cuadrado produzca mágicamente la métrica. Esta es una notación puramente simbólica, un homenaje de los físicos a la visión revolucionaria de Riemann. El lado derecho de~\eqref{eq:ds2} es un campo tensorial $(0,2)$ sobre $M^{(D)}$, no el cuadrado de un ``trocito'' de algo, y ciertamente no un ``elemento de línea''. La métrica~\eqref{eq:ds2} vive en $M^{(D)}$, no en la curva $\Sigma^{(1)}$. Lo que realmente ocurre es que cuando consideramos el \emph{pullback} de la métrica a una línea de mundo $\Sigma^{(1)}$, parametrizada por $\lambda$, obtenemos
+\begin{equation}
+g_{00}\dd\lambda\otimes\dd\lambda=\eta_{00}\,e^0{}_0\dd\lambda\otimes e^0{}_0\dd\lambda=G_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}\dd\lambda\otimes\dd\lambda.
+\end{equation}
+De esto, el ``volumen'' (en este caso, la longitud) de la línea de mundo $\Sigma^{(1)}$ está dado simplemente por
+\begin{align*}
+\mathrm{vol}\left(\Sigma^{(1)}\right) &= \int_{\Sigma^{(1)}}\epsilon_0\,e^0\\
+&= \int_{\Sigma^{(1)}}\sqrt{G_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}}\,\dd\lambda.
+\end{align*}
+Por lo tanto, la longitud de la curva corresponde a integrar la 1-forma
+\[ \dd s=\sqrt{G_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}}\,\dd\lambda\in\Omega^1\left(\Sigma^{(1)}\right). \]
+A partir de aquí es directo escribir el principio de acción para una partícula libre clásica,
+\begin{align*}
+S[X,\partial X] &= -mc\,\mathrm{vol}\left(\Sigma^{(1)}\right)\\
+&= -mc\int_{\Sigma^{(1)}}\sqrt{G_{\mu\nu}(X)\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}}\,\dd\lambda,
+\end{align*}
+donde el factor $mc$ asegura unidades físicas consistentes (pues el vielbein típicamente lleva unidades de longitud).
+
+Desde un punto de vista geométrico, esto nos da una noción independiente (y en general distinta de la autoparalela) de ``línea recta'': es una curva que extremiza localmente la longitud.
+
+Ahora, variando la incrustación, $X\to X'=X+\delta X$, obtenemos a primer orden
+\begin{align*}
+X^\mu &\to X^{\prime\mu}=X^\mu+\delta X^\mu,\\
+G_{\mu\nu}(X) &\to G'_{\mu\nu}(X+\delta X)=G_{\mu\nu}(X)+\delta X^\lambda\partial_\lambda G_{\mu\nu}(X),
+\end{align*}
+y por lo tanto tenemos
+\begin{align*}
+S+\delta S &= -mc\int_{\Sigma^{(1)}}\sqrt{\left[G_{\mu\nu}(X)+\delta X^\lambda\partial_\lambda G_{\mu\nu}(X)\right]\frac{\dd\left(X^\mu+\delta X^\mu\right)}{\dd\lambda}\frac{\dd\left(X^\nu+\delta X^\nu\right)}{\dd\lambda}}\,\dd\lambda\\
+&= -mc\int_{\Sigma^{(1)}}\sqrt{G_{\mu\nu}(X)\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}+2G_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd\delta X^\nu}{\dd\lambda}+\delta X^\lambda\partial_\lambda G_{\mu\nu}(X)\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}}\,\dd\lambda.
+\end{align*}
+Ahora, recordando que a orden lineal en $\epsilon$
+\[ \sqrt{a+\epsilon}=\sqrt a+\epsilon\frac1{2\sqrt a}, \]
+y llamando $g_{00}=G_{\mu\nu}(X)\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}$, tenemos entonces
+\[ S+\delta S=-mc\int_{\Sigma^{(1)}}\sqrt{|g_{00}|}\,\dd\lambda-mc\int_{\Sigma^{(1)}}\frac1{\sqrt{|g_{00}|}}\left[G_{\mu\nu}\frac{\dd X^\mu}{\dd\lambda}\frac{\dd\delta X^\nu}{\dd\lambda}+\frac12\delta X^\lambda\partial_\lambda G_{\mu\nu}(X)\frac{\dd X^\mu}{\dd\lambda}\frac{\dd X^\nu}{\dd\lambda}\right]\dd\lambda. \]
+Ahora definiremos una nueva coordenada $\tau$ (¡un parámetro afín, como veremos!) para $\Sigma^{(1)}$, que satisface
+\[ \frac{\dd\tau}{\dd\lambda}=\frac1c\sqrt{|g_{00}|}; \]
+o equivalentemente,
+\[ \dd\lambda=\frac{c}{\sqrt{|g_{00}|}}\dd\tau. \]
+(Esta coordenada $\tau$ corresponde físicamente al tiempo propio de la partícula). Por lo tanto, como
+\begin{align*}
+\frac{\dd}{\dd\lambda} &= \frac{\dd\tau}{\dd\lambda}\frac{\dd}{\dd\tau}\\
+&= \frac1c\sqrt{|g_{00}|}\frac{\dd}{\dd\tau},
+\end{align*}
+obtenemos directamente
+\begin{align*}
+\delta S &= -mc\int_{\Sigma^{(1)}}\frac1{\sqrt{|g_{00}|}}\frac1c\sqrt{|g_{00}|}\frac1c\sqrt{|g_{00}|}\left[G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd\delta X^\nu}{\dd\tau}+\frac12\delta X^\lambda\partial_\lambda G_{\mu\nu}(X)\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\right]\frac{c}{\sqrt{|g_{00}|}}\dd\tau\\
+&= -m\int_{\Sigma^{(1)}}\left[G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd\delta X^\nu}{\dd\tau}+\frac12\delta X^\lambda\partial_\lambda G_{\mu\nu}(X)\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\right]\dd\tau.
+\end{align*}
+Como
+\[ G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd\delta X^\nu}{\dd\tau}=\frac{\dd}{\dd\tau}\left(G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\delta X^\nu\right)-\frac{\dd^2X^\lambda}{\dd\tau^2}\delta X_\lambda-\frac{\dd G_{\mu\nu}}{\dd\tau}\frac{\dd X^\mu}{\dd\tau}\delta X^\nu, \]
+entonces tenemos
+\begin{align*}
+\delta S &= -m\int_{\Sigma^{(1)}}\left[\frac{\dd}{\dd\tau}\left(G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\delta X^\nu\right)-\frac{\dd^2X^\lambda}{\dd\tau^2}\delta X_\lambda-\frac{\dd G_{\nu\rho}}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\delta X^\rho+\frac12\delta X^\lambda\partial_\lambda G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\right]\dd\tau,\\
+&= -m\int_{\Sigma^{(1)}}\dd\left(\frac{\dd X^\lambda}{\dd\tau}\delta X_\lambda\right)+m\int_{\Sigma^{(1)}}\left[\frac{\dd^2X^\lambda}{\dd\tau^2}\delta X_\lambda+\partial_\mu G_{\nu\rho}\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\delta X^\rho-\frac12\delta X^\lambda\partial_\lambda G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\right]\dd\tau,\\
+&= -m\int_{\Sigma^{(1)}}\dd\left(\frac{\dd X^\lambda}{\dd\tau}\delta X_\lambda\right)+m\int_{\Sigma^{(1)}}\left[\frac{\dd^2X^\lambda}{\dd\tau^2}\delta X_\lambda+\frac12G^{\lambda\rho}\left(\partial_\mu G_{\nu\rho}+\partial_\nu G_{\mu\rho}\right)\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\delta X_\lambda-\frac12G^{\lambda\rho}\delta X_\lambda\partial_\rho G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\right]\dd\tau,\\
+&= -m\int_{\partial\Sigma^{(1)}}\chi^*\left(\frac{\dd X^\lambda}{\dd\tau}\delta X_\lambda\right)+m\int_{\Sigma^{(1)}}\left[\frac{\dd^2X^\lambda}{\dd\tau^2}+\frac12G^{\lambda\rho}\left(\partial_\mu G_{\nu\rho}+\partial_\nu G_{\mu\rho}-\partial_\rho G_{\mu\nu}\right)\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}\right]\delta X_\lambda\,\dd\tau.
+\end{align*}
+Por lo tanto, al extremizar el principio de acción, $\delta S=0$, encontramos las condiciones de borde evaluadas en $\partial\Sigma^{(1)}=\{\tau_f\}-\{\tau_0\}$,
+\[ \left.\frac{\dd X^\lambda}{\dd\tau}\delta X_\lambda\right|_{\tau_0}^{\tau_f}=0, \]
+y las ecuaciones de movimiento
+\[ \frac{\dd^2X^\lambda}{\dd\tau^2}+\frac12G^{\lambda\rho}\left(\partial_\mu G_{\nu\rho}+\partial_\nu G_{\mu\rho}-\partial_\rho G_{\mu\nu}\right)\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}=0. \]
+Obviamente, la similitud con la ec.~\eqref{eq:autoparalela} de las autoparalelas es llamativa, siempre que nos atrevamos a identificar
+\begin{equation}\label{eq:christoffel}
+\mathring\Gamma^\lambda{}_{\mu\nu}=\frac12G^{\lambda\rho}\left(\partial_\mu G_{\nu\rho}+\partial_\nu G_{\mu\rho}-\partial_\rho G_{\mu\nu}\right).
+\end{equation}
+Esta es una posible definición de conexión, pues efectivamente satisface la ley de transformación de la ec.~\eqref{eq:Gamma-trans}, que asegura la viabilidad de un concepto de transporte paralelo.
+
+Ahora bien, debo enfatizar que esta no es la única $\Gamma^\lambda{}_{\mu\nu}$ posible; de hecho, en este curso, en general $\Gamma^\lambda{}_{\mu\nu}\neq\mathring\Gamma^\lambda{}_{\mu\nu}$. Sin embargo, $\mathring\Gamma^\lambda{}_{\mu\nu}$ sí corresponde a una definición importante de curva autoparalela: es la línea que extremiza la longitud de la curva. Lo que debemos observar aquí es que, independientemente de qué noción de paralelismo $\Gamma^\lambda{}_{\mu\nu}$ exista en $M^{(D)}$, una partícula libre clásica seguirá la autoparalela descrita por la elección particular
+\[ \frac{\dd^2X^\lambda}{\dd\tau^2}+\mathring\Gamma^\lambda{}_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}=0. \]
+En cierto sentido, una partícula clásica solo verá esa parte de la conexión y permanecerá ciega al resto.
+
+Dada la importancia de esta elección del concepto de paralelismo, todo tiene un nombre propio. La autoparalela descrita por $\mathring\Gamma^\lambda{}_{\mu\nu}$ se llama una \textbf{geodésica}, y las componentes $\mathring\Gamma^\lambda{}_{\mu\nu}$ de la ec.~\eqref{eq:christoffel} se llaman \textbf{símbolos de Christoffel de segunda especie}. La noción de transporte paralelo inducida por estos $\mathring\Gamma^\lambda{}_{\mu\nu}$ se llama la \textbf{conexión de Levi-Civita}. En la práctica, la gente a menudo simplemente los llama ``los Christoffels''. Una notación a veces incómoda que se ve ocasionalmente en la literatura muy antigua\footnote{El propio Elwin Bruno Christoffel usó una notación similar. El artículo original (1869) puede encontrarse en \texttt{gdz.sub.uni-goettingen.de} (Göttinger Digitalisierungszentrum), con identificador GDZPPN002153882.} es
+\[ \left\{\begin{matrix}\lambda\\\mu\nu\end{matrix}\right\}=\frac12G^{\lambda\rho}\left(\partial_\mu G_{\nu\rho}+\partial_\nu G_{\mu\rho}-\partial_\rho G_{\mu\nu}\right), \]
+así que si ve ese curioso corchete, no se alarme.
+
+Cuando elegimos $\Gamma^\lambda{}_{\mu\nu}=\mathring\Gamma^\lambda{}_{\mu\nu}=\frac12G^{\lambda\rho}\left(\partial_\mu G_{\nu\rho}+\partial_\nu G_{\mu\rho}-\partial_\rho G_{\mu\nu}\right)$ como la conexión (entre muchas conexiones posibles), y la métrica tiene signatura $(+,\cdots,+)$, decimos que estamos trabajando en geometría riemanniana. Cuando la métrica es del tipo $(-,+,\cdots,+)$, decimos que es pseudo-riemanniana.
+
+Estos tipos de geometría reducen el paralelismo a la metricidad. Ambos conceptos dejan de ser grados de libertad independientes. Una vez que conozco la métrica, todo lo demás queda determinado.
+
+Podemos reducir todo esto a los siguientes puntos:
+\begin{enumerate}
+\item Una curva geodésica es la generalización en un espacio curvo de la noción de ``línea recta como el camino más corto entre dos puntos''. Así, todo lo que necesito para calcular una geodésica (y su noción de paralelismo) es una métrica, es decir, una noción de tamaño.
+
+\item En general, la noción de paralelismo en $M^{(d)}$ estará dada por otra conexión $\Gamma^\lambda{}_{\mu\nu}=\mathring\Gamma^\lambda{}_{\mu\nu}+\Delta\Gamma^\lambda{}_{\mu\nu}$. Sin embargo, una partícula clásica solo percibirá la parte $\mathring\Gamma^\lambda{}_{\mu\nu}$ de $\Gamma^\lambda{}_{\mu\nu}$ y será transparente a $\Delta\Gamma^\lambda{}_{\mu\nu}$ sin importar su magnitud.
+
+\item La conexión dada por $\mathring\Gamma^\lambda{}_{\mu\nu}$ satisface la condición de compatibilidad métrica, $\mathring\nabla_\lambda g_{\mu\nu}=\partial_\lambda g_{\mu\nu}-\mathring\Gamma^\rho{}_{\lambda\mu}g_{\rho\nu}-\mathring\Gamma^\rho{}_{\lambda\nu}g_{\mu\rho}=0$.
+
+\item Los símbolos $\mathring\Gamma^\lambda{}_{\mu\nu}$ son simétricos, $\mathring\Gamma^\lambda{}_{\mu\nu}=+\mathring\Gamma^\lambda{}_{\nu\mu}$. En general, $\Gamma^\lambda{}_{\mu\nu}$ NO es simétrico.
+
+\item La ecuación de la geodésica puede escribirse como
+\[ ma^\lambda=-m\mathring\Gamma^\lambda{}_{\mu\nu}u^\mu u^\nu. \]
+Aquí $a^\lambda=\frac{\dd^2X^\lambda}{\dd\tau^2}$ es la versión tensorial de la aceleración y $u^\mu=\frac{\dd X^\mu}{\dd\tau}$ es la versión tensorial de la velocidad. Así, desde el punto de vista de la segunda ley de Newton, la geometría del espacio ejerce una fuerza sobre la partícula, que es proporcional a su masa $m$. Por la mecánica clásica, sabemos que solo dos tipos de fuerzas son proporcionales a la masa del objeto: las fuerzas gravitacionales y las inerciales. Esta observación contiene gran parte de la esencia de la relatividad general.
+
+\item En el contexto de la física (relatividad general, teorías en otras dimensiones), generalmente usamos métricas lorentzianas $G=G_{\mu\nu}\dd x^\mu\otimes\dd x^\nu$, es decir, cuando escribimos la misma métrica en la base ortonormal, $G=\eta_{ab}\,e^a\otimes e^b$, tenemos que $\eta_{ab}$ es de la forma
+\[ \eta_{ab}=\begin{pmatrix}-1&0&0&0\\0&1&0&0\\0&0&\ddots&0\\0&0&0&1\end{pmatrix}, \]
+(es decir, con un solo tiempo\footnote{Por supuesto, esta no es una regla; es solo la costumbre entre los físicos. Un ejemplo de teoría con dos tiempos puede encontrarse en las ideas propuestas por Itzhak Bars, véase \texttt{physics.usc.edu/\textasciitilde bars/twoTph.htm}.}). Debido a esto, podemos clasificar el carácter de los vectores tangentes $\vec t=\frac{\dd X^\mu}{\dd\tau}\partial_\mu$ según su módulo
+\[ t^2=G_{\mu\nu}\frac{\dd X^\mu}{\dd\tau}\frac{\dd X^\nu}{\dd\tau}=\eta_{ab}t^at^b, \]
+como
+\begin{enumerate}
+\item de tipo tiempo, $t^2<0$,
+\item de tipo luz o nulo, $t^2=0$,
+\item de tipo espacio, $t^2>0$.
+\end{enumerate}
+Dado que a lo largo de la geodésica el módulo del vector tangente se preserva mediante el transporte paralelo de la geodésica, esto implica que la geodésica completa no cambia de carácter. Si en un punto es de tipo tiempo, lo es en todas partes; si es de tipo espacio, lo es en todas partes; si es nula, lo es en todas partes. Cuando la geodésica es de tipo tiempo, el parámetro
+\[ \dd\tau=\frac1c\sqrt{|g_{00}|}\,\dd\lambda=\frac1ce^0. \]
+corresponde al tiempo propio.
+
+El einbein $e^0$ sobre $\Sigma^{(1)}$ es una forma exacta porque la curva es abierta. El potencial $s=c\tau$ del einbein es precisamente lo que se conoce como tiempo propio.
+
+\item Si ha leído con cuidado, habrá notado que preferí no decir que la geodésica es la línea más corta entre dos puntos; siempre dije que es la curva que extremiza o hace estacionario el principio de acción. Y la razón es que, en efecto, una geodésica no es la curva de menor tiempo propio. Para darse cuenta de esto, observe que cualquier geodésica puede aproximarse tanto como se desee mediante una curva quebrada (no geodésica) pero nula:
+\figura[0.5]{curva_nula}
+Esto significa que las geodésicas no son curvas de tiempo propio mínimo: ¡son curvas de tiempo propio máximo (localmente)! Agrego el adjetivo ``local'' porque dados dos puntos de una variedad, en general puede haber múltiples geodésicas que pasen por ambos (por ejemplo, en una esfera $S^2$, dados dos puntos cualesquiera, en general tenemos un círculo mínimo y un círculo máximo que pasan por ellos, y ambos son geodésicas).
+
+Esto también arroja luz sobre la paradoja de los gemelos. Uno de los gemelos permanece en reposo (es decir, sigue una geodésica) y el otro viaja y regresa (sigue una curva no geodésica). Aquel para quien transcurre más tiempo es el gemelo geodésico, es decir, el que permanece ``en reposo''.
+
+\item En general, las geodésicas pueden tener extremos. En particular, en el caso de la relatividad general en $d=4$, hay un conjunto de teoremas de singularidad de Hawking y Penrose, que esencialmente establecen que si el contenido de materia de la variedad tiene energía positiva, nuestra variedad tendrá singularidades en alguna parte. Estas corresponden en cierto sentido al ``borde'' de la variedad o a un ``desgarro'' en la variedad. En estos puntos, las geodésicas tienen ``puntas'', y decimos que nuestra variedad es geodésicamente incompleta. Ejemplos de esto son las soluciones de Friedmann--Robertson--Walker para la cosmología (singularidad en el pasado, el Big Bang) o la solución de agujero negro de Schwarzschild (singularidad futura).
+\end{enumerate}
+
+\newpage
+
+\section{Tarea del capítulo 5}
+\begin{enumerate}
+\item \medio Demuestre que bajo transformaciones $SO(d-\eta_-,\eta_-)$, la conexión de espín cambia como
+\[ \omega^{a\prime}{}_b=\Lambda^a{}_c\Lambda_b{}^d\omega^c{}_d-\Lambda_b{}^c\dd\Lambda^a{}_c. \]
+
+\item \medio Demuestre que el hecho de que la conexión de espín $\omega^a{}_b$ y la conexión afín $\Gamma^\lambda{}_{\mu\nu}$ expresen el mismo concepto de transporte paralelo para vectores, $\nabla\vec V=D\vec V$, es equivalente a decir que $\omega^a{}_{b\mu}$ y $\Gamma^\lambda{}_{\mu\nu}$ están relacionadas por
+\[ \partial_\mu e^a{}_\nu+\omega^a{}_{b\mu}e^b{}_\nu-\Gamma^\lambda{}_{\mu\nu}e^a{}_\lambda=0. \]
+
+\item \facil Demuestre, a partir de la derivada covariante $\nabla_\mu$ sobre escalares y la regla de Leibniz, que
+\[ \nabla_\mu A_\nu=\partial_\mu A_\nu-\Gamma^\lambda{}_{\mu\nu}A_\lambda. \]
+
+\item \facil Aplicando la derivada covariante $D$ sobre escalares y usando la regla de Leibniz, demuestre que
+\[ DA_a=\dd A_a-\omega^b{}_aA_b. \]
+
+\item \facil Usando el postulado del vielbein, demuestre que ambas formas de imponer la compatibilidad métrica,
+\[ \partial_\mu g_{\rho\sigma}-\Gamma^\lambda{}_{\mu\rho}g_{\lambda\sigma}-\Gamma^\lambda{}_{\mu\sigma}g_{\rho\lambda}=0 \]
+y
+\[ \omega_{ab}=-\omega_{ba} \]
+son equivalentes.
+
+\item \facil Demuestre que los Christoffels
+\[ \mathring\Gamma^\lambda{}_{\mu\nu}=\frac12G^{\lambda\rho}\left(\partial_\mu G_{\nu\rho}+\partial_\nu G_{\mu\rho}-\partial_\rho G_{\mu\nu}\right) \]
+bajo una transformación de coordenadas siguen la ley de una conexión, Ec.~\eqref{eq:Gamma-trans}.
+
+\item \facil Demuestre que $\Delta\Gamma^\lambda{}_{\mu\nu}=\Gamma^\lambda{}_{\mu\nu}-\mathring\Gamma^\lambda{}_{\mu\nu}$ es un tensor bien definido y no una conexión.
+
+\item \medio Demuestre que $\mathring\Gamma^\lambda{}_{\mu\nu}$ satisface la condición de compatibilidad métrica $\mathring\nabla_\lambda g_{\mu\nu}=\partial_\lambda g_{\mu\nu}-\mathring\Gamma^\rho{}_{\lambda\mu}g_{\rho\nu}-\mathring\Gamma^\rho{}_{\lambda\nu}g_{\mu\rho}=0$.
+
+\item \medio Demuestre que el módulo del vector tangente $t^2=t_\mu t^\mu$ a una geodésica se preserva por transporte paralelo a lo largo de sí misma.
+\end{enumerate}

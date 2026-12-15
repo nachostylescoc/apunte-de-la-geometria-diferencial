@@ -1,0 +1,376 @@
+Terminamos nuestro recorrido por la geometría diferencial con algunas ideas esenciales de topología algebraica. Aquí, ``algebraica'' se refiere a las estructuras de teoría de grupos que usamos para organizar la información topológica; la ``topología'' sigue ocupándose de los conjuntos abiertos y la continuidad, pero también abarca la idea intuitiva de deformar objetos continuamente sin romperlos (piense en tazas y donas).
+
+La topología es extremadamente rica: las variedades pueden conectarse y retorcerse de maneras que superan la imaginación humana. Para no ahogarnos en la abstracción, nos concentraremos en una única característica fundamental: los agujeros. Incluso esta noción aparentemente simple esconde estructura: el ``agujero'' de $S^1$ no es el mismo tipo de agujero que el que sugiere $S^2$; este último parece ser un agujero de mayor dimensionalidad.
+
+Abordaremos los agujeros desde puntos de vista complementarios que dialogan entre sí mediante hermosas dualidades. Comencemos.
+
+\section{¿Qué es un agujero?}
+La noción de agujero está íntimamente ligada a la de lazo. En $\R^2$ (sin agujeros), cualquier lazo puede contraerse continuamente hasta un punto. En $\R^2\setminus\{0\}$, algunos lazos pueden contraerse y otros no, siendo esto un síntoma de que hay un agujero.
+\figura[0.6]{c7_p136_1}
+Definamos entonces un lazo en una variedad $d$-dimensional $X$. Es un mapeo continuo
+\begin{equation}
+\gamma:[0,1]\to X
+\end{equation}
+tal que
+\begin{equation}
+\gamma(0)=\gamma(1)=x_0.
+\end{equation}
+No es una incrustación; en particular, el lazo puede cruzarse a sí mismo y hacer cualquier locura que se quiera, mientras $\gamma(t)$ sea continuo.
+
+Para formalizar un poco la idea de ``contraer un lazo'' podemos usar un cilindro $C=S^1\times[0,1]$ y asignar a cada coordenada $h$ un lazo distinto $\gamma_h(t)$.
+\figura[0.6]{c7_p136_2}
+En particular, cuando $f(h,t)=\gamma_h(t)$ es continua, todos los lazos $\gamma_h$, $h\in[0,1]$, son homotópicos: el lazo $\gamma_{h+\epsilon}$ es una deformación ``pequeña'' del lazo $\gamma_h$. Cuando es posible elegir $\gamma_1$ como un único punto, entonces todos los $\gamma_h$, $h\in[0,1]$, son homotópicos a un punto, o contráctiles.
+
+Esto significa que podemos clasificar todos los lazos de la variedad en clases de homotopía: ``paquetes'' de lazos que son homotópicos entre sí. Por ejemplo, en el siguiente toro de género dos, cada color indica lazos que rodean asas distintas y que caen en clases de homotopía distintas:
+\figura[0.65]{c7_p137_1}
+Podemos hacer un producto de lazos, o concatenación (en realidad, una concatenación de clases de homotopía). Para concatenar dos lazos, el primer paso es deformarlos hasta que se encuentren en un punto $x_0$. Consideremos entonces dos lazos que ya se encuentran, es decir,
+\begin{align}
+\gamma_1 &: [0,1]\to X,\\
+\gamma_2 &: [0,1]\to X,
+\end{align}
+tales que $\gamma_1(0)=\gamma_1(1)=\gamma_2(0)=\gamma_2(1)=x_0$.
+
+Para definir su producto o concatenación, construimos un nuevo lazo $\gamma_1*\gamma_2$ recorriendo primero $\gamma_1$ y luego $\gamma_2$. Formalmente,
+\begin{equation}
+(\gamma_1*\gamma_2)(t)=\begin{cases}\gamma_1(2t), & \text{cuando }0\le t\le1/2,\\ \gamma_2(2t-1), & \text{cuando }1/2\le t\le1.\end{cases}
+\end{equation}
+\figura[0.5]{c7_p137_2}
+Esta concatenación de lazos tiene algunas propiedades:
+\begin{enumerate}
+\item Asociatividad: $(\gamma_1*\gamma_2)*\gamma_3=\gamma_1*(\gamma_2*\gamma_3)$.
+\item Identidad: el lazo constante $\gamma_e(t)=x_0$ se comporta como una identidad: $\forall\gamma$, $\gamma*\gamma_e=\gamma$.
+\item Inverso: el lazo $\gamma^{-1}=\gamma(1-t)$ se comporta como el inverso de $\gamma$ bajo concatenación (es el lazo con la orientación invertida).
+\end{enumerate}
+Como las clases de homotopía forman un conjunto discreto, esto significa que bajo la concatenación tenemos un grupo discreto, llamado $\pi_1(X)$: el primer grupo de homotopía de $X$ o el \textbf{grupo fundamental} de $X$.
+
+\section{Ejemplos}
+\begin{enumerate}
+\item El plano $\R^2$ tiene todos sus lazos contráctiles a un punto, es decir, a la identidad. Por lo tanto,
+\begin{equation}
+\pi_1\left(\R^2\right)=1.
+\end{equation}
+(es decir, ¡sin agujeros!).
+
+\item Consideremos $\R^2\setminus\{0\}$. Tenemos lazos contráctiles a un punto (identidad). Y considerando los que rodean el agujero en sentido antihorario y horario, entonces
+\begin{equation}
+\pi_1\left(\R^2\setminus\{0\}\right)=\mathbb{Z}.
+\end{equation}
+(es decir, ¡un agujero!).
+
+\item El grupo de rotaciones tridimensionales $SO(3)$ tiene como grupo fundamental $\pi_1(SO(3))=\mathbb{Z}_2$. Está asociado al conocido truco del cinturón de Dirac: una rotación de $2\pi$ corresponde a un lazo no contráctil (que no es un borde, ¡así que es un agujero!). Esto se asocia al elemento $1\in\mathbb{Z}_2$. Sin embargo, una rotación de $4\pi$ corresponde a una rotación contráctil a un punto ($1\in\mathbb{Z}_2$ cumple $1+1=0$), es decir, al lazo constante identidad. A esto se lo llama un agujero ``retorcido''.
+\end{enumerate}
+
+\section{¿Cuántos agujeros tiene una variedad?}
+Hasta aquí hemos considerado la contractibilidad de lazos para detectar 1-agujeros. Pero también podemos pensar en ``$k$-lazos'' usando $S^k$ y ver si es posible contraerlos para atrapar $k$-agujeros de mayor dimensión. También es posible definir clases de homotopía haciendo deformaciones continuas de ellos. Y por supuesto, es posible concatenarlos. El resultado de esta operación es el $k$-ésimo grupo de homotopía de $X$, $\pi_k(X)$, asociado a los agujeros $k$-dimensionales de la variedad. Tienen muchas propiedades, y $\pi_1$ es particularmente rico en información ($\pi_n$ es siempre abeliano para $n\ge2$), pero en general los grupos de homotopía son sorprendentemente difíciles de calcular.
+
+Por esta razón, en lugar de caracterizar los detalles geométricos de cada agujero usando los grupos de homotopía, podríamos hacer una pregunta más gruesa: ¿cuántos agujeros hay en una variedad? Por supuesto, cuando vemos un espacio (una dona, por ejemplo), contar el número de agujeros puede parecer trivial. Sin embargo, si usted es una hormiga que camina sobre el espacio, la pregunta es difícil de responder (si no camina mucho, probablemente pensará que habita un espacio plano infinito). Al enfocarnos en este conteo de agujeros podemos perder cierta información detallada sobre la geometría de cada agujero, pero es más fácil de calcular. Entra la homología.
+
+\subsection{Símplice}
+Para contar agujeros, tendremos que aprender a crear una malla sobre un espacio $X$, de manera similar a lo que hacen los diseñadores de gráficos 3D. Esto se llama una ``triangulación'' de un espacio.
+
+Un ``triángulo'' $n$-dimensional se llama \textbf{símplice}. Se puede definir como la subvariedad $n$-dimensional de $\R^n$ dada por
+\begin{equation}\label{eq:simplex}
+\Delta^n=\left\{\left(\tau^0,\ldots,\tau^n\right)\in\R^{n+1}\ \Big|\ \tau^i\ge0,\ i=0,\ldots,n,\ \sum_{i=0}^n\tau^i=1\right\}.
+\end{equation}
+Un 0-símplice es por convención un punto. Un 1-símplice es un segmento, un 2-símplice un triángulo, un 3-símplice un tetraedro, etc.
+\figura[0.6]{c7_p138_1}
+Este símplice puede incrustarse en $X$ mediante un mapeo
+\begin{equation}
+\sigma:\Delta^n\to X.
+\end{equation}
+Esta incrustación puede repetirse tantas veces como queramos y, si elegimos las incrustaciones con cuidado, podemos hacer una buena triangulación de un espacio, como con este toro.
+\figura[0.45]{c7_p139_1}
+La mejor elección de triangulación es lo que llamamos un \textbf{complejo simplicial} $K$. Es una triangulación de $X$ que cubre todo $X$ y satisface las siguientes dos condiciones:
+\begin{enumerate}
+\item Toda cara de un símplice de $K$ también está en $K$.\\
+(Si se incluye un triángulo, deben incluirse sus aristas y vértices.)
+\item La intersección de dos símplices cualesquiera es vacía o es una cara común.\\
+(Sin superposiciones parciales: deben encontrarse limpiamente.)
+\end{enumerate}
+Es importante observar que un complejo simplicial contiene 0-símplices, 1-símplices, 2-símplices, hasta saturar la dimensión, todos ellos obedeciendo las condiciones anteriores. Para aclarar ideas, en el siguiente dibujo vemos un complejo simplicial y una triangulación que no llega a serlo.
+\figura[0.7]{c7_p139_2}
+Dado un complejo simplicial $K$, podemos crear un espacio vectorial particular, llamado el espacio de $k$-cadenas de $X$, $C_k(X)$. Es el espacio vectorial (y grupo abeliano libre) que se forma tomando los $k$-símplices de $K$ y usándolos como base de un espacio vectorial que usa $\mathbb{Z}$ como cuerpo. Por ejemplo, digamos que en el toro anterior hay tres triángulos (es decir, 2-símplices) llamados $\tau_1$, $\tau_2$ y $\tau_3$. Entonces podemos crear el vector
+\begin{equation}
+-\tau_1+3\tau_2+2\tau_3\in C_2.
+\end{equation}
+¿Por qué crear un espacio vectorial tan raro? Básicamente, porque el operador de borde $\partial$ es lineal, y porque la orientación es positiva o negativa.
+
+Para ser más precisos, el operador de borde $\partial$ nos da el borde de algo en el lenguaje de las $k$-cadenas; veamos el siguiente dibujo y usémoslo como ejemplo para entender cómo funciona.
+\figura[0.6]{c7_p140_1}
+Por ejemplo, el punto $p$ es una 0-cadena y, por lo tanto, tenemos
+\begin{equation}
+\partial p=0.
+\end{equation}
+La línea $\ell$ es una 1-cadena, y tenemos que
+\begin{equation}
+\partial\ell=b-a.
+\end{equation}
+El triángulo $\tau$ es una 2-cadena, y
+\begin{equation}
+\partial\tau=x+y+z.
+\end{equation}
+Si una de las líneas del borde tuviera la orientación opuesta, deberíamos haber usado un signo menos delante de ella. Para manejar este tipo de expresiones introdujimos el espacio vectorial de las $k$-cadenas.
+
+Por supuesto, $\partial:C_k(X)\to C_{k-1}(X)$ y, por lo tanto, tenemos
+\begin{equation}
+0\xleftarrow{\ \partial\ }C_0(X)\xleftarrow{\ \partial\ }C_1(X)\xleftarrow{\ \partial\ }C_2(X)\xleftarrow{\ \partial\ }\cdots\xleftarrow{\ \partial\ }C_d(X)
+\end{equation}
+Cuando estudiábamos homotopía, el centro de todo eran los lazos. ¿Cómo describir un lazo aquí? Dibujemos algunos de ellos:
+\figura[0.45]{c7_p140_2}
+Es fácil descubrir una característica común:
+\begin{align}
+\partial\ell_1 &= a-a=0,\\
+\partial\ell_2 &= b-a+a-b=0,\\
+\partial\ell_3 &= b-a+c-b+d-c+a-d=0.
+\end{align}
+Así, en general una 1-cadena sin borde será un 1-ciclo (es decir, un 1-lazo sobre el complejo simplicial) o una suma de 1-ciclos. Observemos que el borde de una 2-cadena es siempre una suma de 1-ciclos; y como son ciclos, no tienen borde. Esto es siempre cierto para el borde de cualquier $k$-cadena, de modo que
+\begin{equation}
+\partial^2=0.
+\end{equation}
+¿Y por qué nos interesan tanto los bordes, los ciclos y los símplices? Por un mito geométrico: que un ciclo o lazo debe encerrar algo, ser el borde de una región, como en la siguiente figura,
+\figura[0.4]{c7_p141_1}
+Puede parecer cierto, pero no lo es: piense en un toro. En él podemos dibujar un lazo que no es el borde de nada sobre el toro.
+\figura[0.45]{c7_p141_2}
+Este ejemplo nos da una intuición: un agujero es un ciclo que no es el borde de ninguna región bidimensional.
+
+Con estas ideas en mente, definamos primero el espacio $Z_k$ de $k$-ciclos, es decir, todas las $k$-cadenas sin borde,
+\begin{equation}
+Z_k=\left\{z_k\in C_k\ |\ \partial z_k=0\right\}.
+\end{equation}
+Y segundo, definamos los $k$-bordes, es decir, todas las $k$-cadenas que son el borde de una $(k+1)$-cadena,
+\begin{equation}
+B_k=\left\{b_k\in C_k\ |\ b_k=\partial c_{k+1},\ c_{k+1}\in C_{k+1}\right\}.
+\end{equation}
+Como $\partial^2=0$, tenemos $B_k\subset Z_k\subset C_k$.
+
+En el lenguaje de los símplices, un 1-agujero es un 1-ciclo que no es el borde de una 2-cadena. O en general, definimos un $k$-agujero como un $k$-ciclo que no es el borde de una $(k+1)$-cadena. Esto motiva el tercer y más importante espacio, el ``conjunto de $k$-agujeros'' o el $k$-ésimo \textbf{grupo de homología} de $X$, $H_k(X)$:
+\begin{align}
+H_k(X) &= \frac{Z_k}{B_k},\\
+&= \frac{\{c_k\in C_k\,|\,\partial c_k=0\}}{\{c_k\in C_k\,|\,c_k=\partial c_{k+1}\ \text{con}\ c_{k+1}\in C_{k+1}\}}.
+\end{align}
+Un resultado importante que aceptaremos sin demostración es que $H_k(X)$ es independiente de nuestra elección de complejo simplicial $K$ sobre $X$, siempre que el complejo simplicial esté bien definido. Y por supuesto, como ocurrió con la homotopía, también es posible demostrar que $H_k(X)$ tiene estructura de grupo discreto. Sin embargo, en general $H_k(X)$ tiene una estructura más simple que $\pi_k(X)$, y siempre es abeliano. Dos $k$-ciclos $c_k$ y $c_k'$ están en la misma clase homológica (son homólogos) si su diferencia es el borde de alguna $(k+1)$-cadena $c_{k+1}$
+\begin{equation}
+c_k-c_k'=\partial c_{k+1}.
+\end{equation}
+En la literatura matemática, la definición de la ecuación anterior a veces se escribe en una notación más compacta y mínima. Llamando $\partial_k$ al operador de borde sobre $k$-cadenas, es posible escribirla como
+\begin{equation}
+H_k=\frac{\ker\partial_k}{\mathrm{im}\,\partial_{k+1}}.
+\end{equation}
+Consideremos algunos ejemplos para ilustrar estas ideas.
+
+\section{Ejemplos}
+\subsection{Círculo}
+Consideremos un círculo e intentemos construir primero 1-símplices sin borde. Consideremos primero un 1-símplice $\ell_1$ que da la vuelta al círculo en sentido antihorario. En el sentido de las 1-cadenas, también podemos considerar la rara 1-cadena $0\ell_1$, que tampoco tiene borde. También podemos considerar el lazo $\ell_{-1}=-\ell_1$ que da la vuelta al círculo en sentido horario. Ninguno tiene borde. También podemos considerar ¡dar dos vueltas antihorarias al círculo! Correspondería a $\ell_2=2\ell_1$. Por supuesto, tampoco tiene borde, como se sigue de la naturaleza lineal de $\partial$:
+\begin{equation}
+\partial\ell_2=2\partial\ell_1=0.
+\end{equation}
+En general, es claro que cualquier 1-símplice de la forma $\ell_n=n\ell_1$ con $n\in\mathbb{Z}$ no tiene borde, $\partial\ell_n=n\partial\ell_1=0$.
+\figura[0.3]{c7_p142_1}
+Ahora la pregunta es: ¿cuántos de ellos son el borde de una 2-cadena? La respuesta es ninguno, porque en un círculo no caben 2-cadenas. Todos corresponden a un ``agujero''. Por lo tanto, el primer grupo de homología del círculo
+\begin{equation}
+H_1\left(S^1\right)=\frac{\{\ell\in C_1\,|\,\partial\ell=0\}}{\{\ell\in C_1\,|\,\ell=\partial\tau\ \text{con}\ \tau\in C_2\}}
+\end{equation}
+corresponde a
+\begin{equation}
+H_1\left(S^1\right)=\{n\ell_1\,|\,n\in\mathbb{Z}\}\simeq\mathbb{Z}.
+\end{equation}
+Con esto, vemos que podemos sumar los elementos de $H_1$ y reproducen la estructura de $\mathbb{Z}$ como grupo discreto. El hecho de que tengamos $\mathbb{Z}^1$ significa que tenemos un agujero, y el hecho de que sea $H_1$ significa que es un agujero unidimensional.
+
+\subsection{Toro}
+Hagamos un complejo simplicial sobre un cuadrado y luego construyamos un toro a partir de identificaciones sobre ese cuadrado,
+\figura[0.65]{c7_p142_2}
+Observe que los cuatro vértices terminan identificados como el mismo punto $v$. Comencemos entonces identificando los 1-símplices sin borde:
+\begin{equation}
+\partial a=\partial b=\partial c=v-v=0
+\end{equation}
+Así, las 1-cadenas sin borde serán de la forma
+\begin{equation}
+\{n_1a+n_2b+n_3c\,|\,n_i\in\mathbb{Z}\}.
+\end{equation}
+Ahora tenemos que considerar las 1-cadenas que son el borde de 2-cadenas. De hecho, tenemos una 2-cadena superior y una inferior, $U$ y $L$, con bordes dados por
+\begin{align}
+\partial U &= c-a+b,\\
+\partial L &= c-a+b.
+\end{align}
+Así que las 1-cadenas que son el borde de 2-celdas son
+\begin{equation}
+\{n(c-a+b)\,|\,n\in\mathbb{Z}\}.
+\end{equation}
+Para realizar el cociente
+\begin{equation}
+H_1\left(T^2\right)=\frac{\{n_1a+n_2b+n_3c\,|\,n_i\in\mathbb{Z}\}}{\{n(c-a+b)\,|\,n\in\mathbb{Z}\}}
+\end{equation}
+necesitaremos hacer un cambio de base en el espacio de 1-cadenas,
+\begin{align}
+f_1 &= a,\\
+f_2 &= b,\\
+f_3 &= c-a+b,
+\end{align}
+y entonces,
+\begin{align}
+H_1\left(T^2\right) &= \frac{\{n_1f_1+n_2f_2+n_3f_3\,|\,n_i\in\mathbb{Z}\}}{\{nf_3\,|\,n\in\mathbb{Z}\}},\\
+&= \{n_1f_1+n_2f_2\,|\,n_i\in\mathbb{Z}\},\\
+&\simeq\mathbb{Z}^2.
+\end{align}
+¡Significa que tiene dos agujeros 1-dimensionales! ¿Puede verlos?
+
+Calculemos ahora $H_2\left(T^2\right)$,
+\begin{equation}
+H_2\left(T^2\right)=\frac{\{\tau\in C_2\,|\,\partial\tau=0\}}{\{\tau\in C_2\,|\,\tau=\partial s\ \text{con}\ s\in C_3\}},
+\end{equation}
+es decir, ¡el grupo de 2-cadenas sin borde que no son el borde de una 3-cadena!
+
+Debido a las identificaciones, toda la superficie del toro corresponde a $U-L$, y es fácil comprobar que
+\begin{equation}
+\partial(U-L)=0.
+\end{equation}
+Por lo tanto, el conjunto de 2-cadenas sin borde es
+\begin{equation}
+\{n(U-L)\,|\,n\in\mathbb{Z}\}.
+\end{equation}
+Pero como estamos en un toro, no hay 3-cadenas. Por lo tanto,
+\begin{equation}
+H_2\left(T^2\right)=\{n(U-L)\,|\,n\in\mathbb{Z}\}.
+\end{equation}
+El hecho de que sea $\mathbb{Z}^1$ nos muestra que hay un agujero, pero como es parte de $H_2$, significa que es un agujero bidimensional. ¿Puede encontrarlo?
+
+\subsection{El grupo \texorpdfstring{$H_0$}{H0} de cualquier variedad}
+El grupo de homología cero es, conceptualmente, el más simple de todos, y mide algo que podemos ver de un vistazo: de cuántas piezas separadas está hecha la variedad. ¡Deduzcámoslo! Por definición son los ciclos módulo los bordes en dimensión cero,
+\begin{equation}
+H_0=\frac{Z_0}{B_0}=\frac{\{c_0\in C_0\,|\,\partial c_0=0\}}{\{c_0\in C_0\,|\,c_0=\partial\ell,\ \ell\in C_1\}}.
+\end{equation}
+El numerador es fácil: toda 0-cadena es un ciclo: una 0-cadena es una suma formal de puntos, y un punto no tiene borde, $\partial p=0$, de modo que
+\begin{equation}
+\partial c_0=0\quad\text{para toda }c_0\in C_0(X).
+\end{equation}
+El denominador es donde entra la geometría; para aclarar ideas, comencemos con $X$ siendo una variedad con una sola componente conexa por caminos. Una 1-cadena está construida con caminos, y el borde de un camino $\ell$ que va de $p$ a $q$ son sus dos extremos, con signos,
+\begin{equation}
+\partial\ell=q-p.
+\end{equation}
+\figura[0.5]{c7_p144_1}
+Así, $B_0$ está generado por todas las diferencias $q-p$ para las cuales algún camino une $p$ con $q$, es decir, para las cuales $p$ y $q$ están en la misma pieza conexa por caminos de $X$.
+
+Ahora formemos el cociente. Pasar a $H_0$ significa declarar que toda diferencia de ese tipo es cero, y $q-p=0$ es solo otra manera de decir que $p$ y $q$ son lo mismo en homología. La regla es por lo tanto tan simple como podría ser: dos puntos son homólogos exactamente cuando un camino los conecta.
+
+Así, todos los elementos de $H_0$ son de la forma
+\begin{equation}
+H_0=\{np,\ \text{con }p\text{ un punto en }C_0(X)\,|\,n\in\mathbb{Z}\}\simeq\mathbb{Z}.
+\end{equation}
+Si en cambio $X$ se rompe en $N$ piezas conexas por caminos $\{X_1,\ldots,X_N\}$, nada une un punto de una pieza con un punto de otra, así que una diferencia entre piezas nunca es un borde y las piezas nunca se mezclan. Cada una conserva su propio entero independiente, y
+\begin{equation}
+H_0(X)=\left\{\alpha_1p_1+\cdots+\alpha_Np_N\ \Big|\ p_i\in X_i,\ (\alpha_1,\ldots,\alpha_N)\in\mathbb{Z}^N\right\}\simeq\mathbb{Z}^N,
+\end{equation}
+de modo que $H_0(X)\simeq\mathbb{Z}^N$ con $N$ el número de piezas conexas por caminos de $X$.
+\figura[0.45]{c7_p144_2}
+El concepto es hermoso: si un agujero unidimensional es un lazo que no se puede rellenar y un agujero bidimensional es una cavidad que no se puede cerrar, entonces un ``agujero'' de dimensión cero es el más simple de todos los huecos: el espacio vacío entre dos piezas que ningún camino puede cruzar.
+
+Aquí corresponde un pequeño comentario. Volvamos a los grupos de homología del toro; como tiene una sola pieza conexa por caminos, tenemos
+\begin{align}
+H_0\left(T^2\right) &\simeq\mathbb{Z},\\
+H_1\left(T^2\right) &\simeq\mathbb{Z}^2,\\
+H_2\left(T^2\right) &\simeq\mathbb{Z}.
+\end{align}
+Aquí observamos que $H_0\simeq H_2$; parece una coincidencia, pero no lo es. En realidad, es un ejemplo del teorema de dualidad de Poincaré. Este teorema dice que para cualquier variedad cerrada $d$-dimensional $X$ (es decir, una variedad compacta sin frontera, como el toro), se satisface la siguiente relación entre grupos de homología:
+\begin{equation}
+H_k(X)\simeq H_{d-k}(X).
+\end{equation}
+Veamos ahora qué significan los grupos de homología.
+
+\newpage
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.4\linewidth]{c7_p145_1}\end{center}
+Si Euler tropezó con el primer invariante topológico, Henri Poincaré (1854--1912) es el hombre que convirtió el tropiezo en una ciencia.
+
+Fue, por común acuerdo, la última persona que entendió toda la matemática de su tiempo, y buena parte de su física además. Remodeló la mecánica celeste, encontró las primeras trazas de lo que hoy llamamos caos acechando en el problema de los tres cuerpos, estuvo a un pelo de la relatividad especial y escribió filosofía de la ciencia que todavía se lee. Trabajaba dejando que un problema incubara fuera de la vista y luego confiando en el destello repentino, un método que describió mejor que cualquier psicólogo desde entonces. Pero para este capítulo su logro decisivo es una única disciplina que esencialmente fundó: la topología, que él llamó \emph{analysis situs}, el análisis de la posición.
+
+En una gran memoria de 1895 y cinco largos suplementos que la siguieron, Poincaré construyó la maquinaria misma que usa este capítulo. Es la fuente de la homología, el conteo sistemático de los agujeros de un espacio preguntando qué ciclos son borde y cuáles no. Introdujo el grupo fundamental, la contabilidad de los lazos que no se pueden reducir a un punto. Definió los números, a partir de Betti, que dicen cuántos agujeros independientes tiene un espacio en cada dimensión. Y cuando encontró que los agujeros vienen en dos sabores, los que simplemente se cuentan y los más finos que aparecen solo como una especie de resto aritmético, dio al segundo tipo un nombre. Lo llamó torsión.
+
+Quiero detenerme en esa palabra, porque de otro modo lo confundirá. La ``torsión'' topológica de Poincaré no tiene absolutamente nada que ver con la torsión geométrica de este libro, el retorcimiento $T^a=De^a$ de una conexión. Son ideas distintas a las que el lenguaje ha hecho, por mala suerte, compartir una sílaba. Su torsión son las piezas $\mathbb{Z}_m$ que aparecen en la homología de un espacio como el plano proyectivo: un agujero que hay que recorrer varias veces antes de que se cierre. La colisión de nombres es una de las pequeñas crueldades de la historia de la matemática, y el único remedio es saber que está ahí.
+
+Poincaré también vio, con su profundidad característica, que los agujeros de un espacio cerrado no están esparcidos al azar sino que se reflejan unos a otros: los agujeros de dimensión $k$ están emparejados con los de dimensión complementaria. Esa simetría se llama hoy dualidad de Poincaré, y la encontraremos dos veces en este capítulo, una para la homología y otra, a través de la teoría de Hodge, para las formas armónicas que la representan.
+
+Dejó tras de sí una única pregunta de apariencia inocente sobre cuándo un espacio tridimensional es realmente una esfera. Tomó el resto del siglo XX y el comienzo del nuestro responderla. Esa es la medida del hombre. No solo encontró respuestas; encontró las preguntas que organizarían cien años de trabajo, y la topología, el hogar de casi todo lo de este capítulo, es la mayor de ellas.
+\end{recuadro}
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.3\linewidth]{c7_p146_1}\end{center}
+Emmy Noether (1882--1935) es, por un amplio margen, la matemática más importante que la mayoría de los físicos conoce por el teorema equivocado.
+
+Lo que los físicos conocen es el teorema de Noether: que toda simetría continua de un sistema físico corresponde a una cantidad conservada. La traslación temporal da la energía, la rotación da el momento angular. Lo demostró en 1918, en Gotinga, donde Hilbert y Klein la habían llevado para ayudar a desenredar un acertijo sobre la conservación de la energía en la nueva relatividad general de Einstein. Es uno de los resultados más hermosos de la física, estaría como en casa en nuestro capítulo sobre simetrías, y es la mitad menor de su legado.
+
+La mitad mayor es que Emmy Noether más o menos inventó el álgebra abstracta moderna. Enseñó a toda una generación a pensar en anillos, ideales y módulos de la manera axiomática y limpia que hoy damos por sentada, tan completamente que el texto estándar de álgebra de la era siguiente fue esencialmente una transcripción de sus clases. Pero lo que le gana un lugar en este capítulo es algo más específico, y es lo que usted quizás sospechaba. Cuando Poincaré fundó la topología, contó agujeros con números: los números de Betti y los coeficientes de torsión. Durante treinta años así se hizo, manipulando grandes matrices de enteros y leyendo rangos. Entonces, hacia 1925, asistiendo a las clases de topología de Alexandroff y Hopf en Gotinga, Noether señaló algo que hoy parece obvio y entonces fue una revolución. Esos números no son los objetos reales. Los objetos reales son grupos. Las cadenas forman grupos abelianos, el borde es un homomorfismo $\partial$ entre ellos, satisface $\partial^2=0$, y la homología es el cociente
+\begin{equation}
+H_k=\ker\partial_k\,/\,\mathrm{im}\,\partial_{k+1}.
+\end{equation}
+El número de Betti es meramente el rango de ese grupo; los coeficientes de torsión son meramente su subgrupo de torsión. Vio, además, que un mapeo entre espacios induce un homomorfismo entre sus grupos de homología: que la homología es, en un lenguaje que solo tendríamos más tarde, un funtor.
+
+Esta es la gramática de la segunda mitad de este capítulo. Cada vez que hemos escrito una cadena, tomado un borde, usado que el borde de un borde se anula, o formado ciclos módulo bordes, hemos estado hablando Emmy Noether. Cuando Hurewicz nos dice que $H_1$ es la abelianización de $\pi_1$, la frase solo es decible porque ella primero hizo de la homología un grupo. Nunca publicó una palabra de esto. Se difundió a través de sus clases, porque, como dijo uno de sus estudiantes, era la única algebrista que se interesaba.
+
+Su vida fue una larga discusión con gente que no podía ver más allá del hecho de que era mujer. Gotinga se negó a darle el derecho de dar clases con su propio nombre, y Hilbert, luchando por ella, espetó que el senado universitario no era una casa de baños. Enseñó durante años sin sueldo. En 1933 los nazis la despidieron por ser judía, y cruzó el Atlántico hasta una pequeña universidad de mujeres en Pensilvania, donde murió dos años después, a los cincuenta y tres, tras una cirugía.
+
+Einstein escribió al \emph{Times} que ella era el genio matemático creativo más significativo producido desde que comenzó la educación superior de las mujeres. Yo solo agregaría que ella dio a este capítulo su gramática, y luego dejó que todos los demás publicaran las frases.
+\end{recuadro}
+
+\section{Grupos de homología generales}
+En general, es posible demostrar que cualquier grupo de homología es discreto y abeliano. Para un grupo discreto, el concepto de dimensión que usamos para los grupos de Lie se reemplaza por el concepto de rango. El rango mide el número de direcciones infinitas independientes del grupo. Por lo tanto, cualquier grupo discreto con un número finito de elementos tiene rango cero. Pero para $\mathbb{Z}^n$, una grilla infinita con $n$ direcciones independientes,
+\begin{equation}
+\mathrm{rango}\left(\mathbb{Z}^n\right)=n.
+\end{equation}
+Como $H_n(X)$ es abeliano, es posible demostrar que en general debe tener la forma
+\begin{equation}
+H_n(X)=\mathbb{Z}^{\beta_n}\oplus\bigoplus\mathbb{Z}_m,
+\end{equation}
+donde $\beta_n$ es el $n$-ésimo número de Betti, que cuenta el número de agujeros $n$-dimensionales independientes de $X$. Aquí $\mathbb{Z}_m$ es el grupo cíclico $\mathbb{Z}_m=\{0,1,\ldots,m-1\}$. La pieza cíclica $\mathbb{Z}_m$ se llama a veces\footnote{Es completamente independiente de la torsión 2-forma $T^a=De^a$; no los confunda.} ``torsión'' porque corresponde a un comportamiento ``retorcido''. La pieza cíclica $\mathbb{Z}_m$ indica que uno de estos agujeros se vuelve trivial solo después de ser recorrido $m$ veces.
+
+Así, como las piezas cíclicas tienen un número finito de elementos,
+\begin{equation}
+\mathrm{rango}\left(H_n(X)\right)=\beta_n.
+\end{equation}
+Corresponden algunos puntos históricos. Esta manera de pensar la topología fue creada por Henri Poincaré en 1895, con su épico artículo ``Analysis Situs'' (junto con cinco suplementos publicados entre 1899 y 1904). Estos artículos crearon el campo de la topología algebraica, y en ellos introdujo el grupo fundamental, los símplices y la homología. Poincaré acuñó el término ``número de Betti'' para honrar al matemático italiano Enrico Betti, quien en 1871 publicó un artículo sobre topología que introdujo algunos conceptos relacionados. Sin embargo, toda la formulación moderna que estamos estudiando ahora se debe al genio de Emmy Noether. Los físicos la recuerdan sobre todo por el teorema de Noether sobre cargas conservadas, pero hizo enormes contribuciones en varias áreas de la matemática, incluida esta.
+
+\newpage
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.5\linewidth]{c7_p148_1}\end{center}
+Georges de Rham (1903--1990) demostró el teorema que da nombre a este capítulo, en espíritu si no en título, y luego pasó su vida en su compañía.
+
+Llegó a la matemática lentamente y de costado. De joven en Lausana lo atraían más la pintura, la filosofía y, sobre todo, las montañas; leía literatura y no tenía prisa. Fue alpinista toda su vida, un alpinista serio, tan a gusto en una cresta expuesta como frente a un pizarrón, y quienes lo conocieron encontraban difícil decir dónde terminaba el montañista y dónde empezaba el matemático. Hay algo apropiado en eso. Ambos oficios consisten en encontrar, en un paisaje hostil, la única línea que pasa.
+
+El paisaje por el que encontró su línea era la relación entre dos maneras de contar agujeros. Hacia la década de 1920 había dos lenguajes completamente distintos para la topología de un espacio. Uno era el de Poincaré, combinatorio, construido con ciclos y bordes. El otro era el lenguaje de las formas diferenciales y la derivada exterior $\dd$, analítico, construido con cálculo. Todos sospechaban que ambos daban la misma respuesta. Poincaré parece haberlo creído; Cartan, en 1928, llegó a conjeturarlo con precisión y luego a usarlo alegremente. Pero nadie lo había demostrado. En su tesis de 1931, de Rham lo hizo. El teorema que lleva su nombre dice que los agujeros que se detectan con formas diferenciales son exactamente, dimensión por dimensión, los agujeros que Poincaré detectó con ciclos. El cálculo calcula la topología. Ese es el puente que recorre todo este capítulo, y de Rham lo construyó.
+
+No había terminado. Una forma es suave y extendida; un ciclo es nítido y combinatorio, y durante veinte años los dos se sentaron en orillas opuestas de su propio teorema, demostrablemente iguales pero obstinadamente distintos como objetos. Entonces de Rham construyó algo para contener ambos a la vez. Tomó las distribuciones que Laurent Schwartz acababa de introducir en el análisis y las extendió a variedades, y definió lo que llamó corrientes: formas distribucionales, objetos lo bastante flexibles para ser a la vez una forma suave y una subvariedad nítida. En ese único marco, su teorema y la teoría de Hodge se vuelven completos y naturales, las dos orillas reveladas como un solo río. Si ha seguido las secciones sobre corrientes de estos apuntes, ha estado hablando el lenguaje tardío de de Rham.
+
+Fue, según todos los relatos, un hombre de rara elegancia y gentileza, tan sin prisa en la matemática como en una cresta, generoso con sus estudiantes, alérgico al alboroto.
+
+Lo encuentro el héroe silencioso de este capítulo. Cartan, nuestro otro héroe, lanzó la conjetura audaz. De Rham hizo la escalada paciente y peligrosa que la convirtió en un camino que el resto de nosotros puede recorrer. Y sus corrientes son la razón por la que un físico puede tratar una línea de mundo cargada y una clase de cohomología como el mismo tipo de objeto, que es precisamente el truco del que depende el resto de este capítulo.
+\end{recuadro}
+
+\section{Cohomología de de Rham}
+En 1928, Élie Cartan publicó como conjetura, sin ofrecer una demostración, que la topología (y en particular los números de Betti) debería estar relacionada con las formas diferenciales. En particular, conjeturó que una forma cerrada es exacta si se integra a cero sobre toda subvariedad sin frontera, y que una subvariedad sin frontera es ella misma la frontera de otra subvariedad si toda forma cerrada se integra a cero sobre ella. Suena como un trabalenguas, pero en esa época un joven montañista suizo llamado Georges de Rham estaba decidido a demostrarla. Hacía su doctorado en matemática bajo la guía de Henri Lebesgue, y su trabajo era tan extraordinario que Lebesgue le aconsejó enviarlo a Élie Cartan. Finalmente, en 1931 de Rham defendió su tesis ante una comisión presidida por Cartan e integrada por Paul Montel y Gaston Julia, donde demostró la conjetura, en lo que hoy se llama el ``teorema de de Rham''.
+
+Para ver cómo podríamos usar formas diferenciales para encontrar agujeros, desenmascaremos algunos mitos.
+
+Por ejemplo, el primer mito es que si la derivada de una función es cero, entonces la función tiene que ser constante. ¡Esto es falso! Consideremos la función $f:\R\setminus\{0\}\to\R$ de la figura:
+\figura[0.5]{c7_p149_1}
+La función es derivable en todo el dominio, pero el dominio tiene un 0-agujero.
+
+Observemos otro mito: cuando $\vec\nabla\times\vec E=0$, entonces $\vec E=\vec\nabla\phi$. Esto también es falso; consideremos este campo vectorial sobre un cilindro:
+\figura[0.55]{c7_p149_2}
+Observe que la falla está asociada a la presencia de un 1-agujero. Y la ruptura de nuestra intuición debida a la presencia del 1-agujero puede escribirse en términos de una 1-forma $E$ como
+\begin{equation}
+\dd E=0\quad;\quad E\neq\dd\phi,
+\end{equation}
+es decir, $E$ es cerrada, pero no exacta debido al agujero.
+
+Esto inspira una nueva definición de un $k$-agujero: un $k$-agujero es una $k$-forma $\alpha^{(k)}$ que es cerrada, $\dd\alpha^{(k)}=0$, pero no exacta, $\alpha^{(k)}\neq\dd\beta^{(k-1)}$. Esto inspira la definición del espacio vectorial de $k$-cohomología de de Rham,
+\begin{equation}
+H^k_{\mathrm{dR}}(X,\R)=\frac{\left\{\alpha^{(k)}\in\Omega^k(X)\ |\ \dd\alpha^{(k)}=0\right\}}{\left\{\alpha^{(k)}\in\Omega^k(X)\ |\ \alpha^{(k)}=\dd\beta^{(k-1)}\right\}}.
+\end{equation}
+La idea general es que dadas dos $k$-formas $\alpha_1^{(k)},\alpha_2^{(k)}\in H^k_{\mathrm{dR}}(X,\R)$ (es decir, ambas cerradas, pero ninguna exacta), una nueva $k$-forma dada por
+\begin{equation}
+\alpha_3^{(k)}=k_1\alpha_1^{(k)}+k_2\alpha_2^{(k)}
+\end{equation}
+con $k_1$ y $k_2$ dos constantes reales también pertenece a $H^k_{\mathrm{dR}}(X,\R)$. Es un espacio vectorial sobre toda la variedad, y no un espacio de covectores puntual.
+
+Para aclarar el concepto, calculemos como ejemplo las cohomologías de de Rham de un toro, y así podremos compararlas con las homologías, para ver cómo funciona.

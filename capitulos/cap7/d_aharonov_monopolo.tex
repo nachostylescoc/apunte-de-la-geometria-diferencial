@@ -1,0 +1,467 @@
+Usando la signatura $(-,+,+,+)$ en el espaciotiempo de Minkowski de cuatro dimensiones, y coordenadas cartesianas con índices espaciales $i,j,k=1,2,3$, podemos identificar las componentes de los campos eléctrico y magnético como
+\begin{align}
+B^i &= \epsilon^{ijk}\partial_jA_k,\\
+E_k &= -\left(\partial_k\phi+\frac{\partial A_k}{\partial t}\right).
+\end{align}
+Así,
+\begin{align}
+F_{0i} &= -F_{i0},\\
+&= \partial_0A_i-\partial_iA_0,\\
+&= -\frac1cE_i,
+\end{align}
+y
+\begin{align}
+F_{ij} &= \partial_iA_j-\partial_jA_i,\\
+&= \epsilon_{kij}\epsilon_{kmn}\partial_mA_n,\\
+&= \epsilon_{ijk}B^k,
+\end{align}
+o, en forma matricial,
+\begin{equation}
+F_{\mu\nu}=\begin{pmatrix}
+0 & -\frac1cE_x & -\frac1cE_y & -\frac1cE_z\\
+\frac1cE_x & 0 & B_z & -B_y\\
+\frac1cE_y & -B_z & 0 & B_x\\
+\frac1cE_z & B_y & -B_x & 0
+\end{pmatrix}.
+\end{equation}
+En este punto es útil detenerse y hacerse un par de preguntas para poner a prueba nuestra comprensión:
+\begin{enumerate}
+\item En un espaciotiempo general, ¿es $F=\dd A$ siempre una 2-forma exacta, o solo una 2-forma cerrada?
+\item Más específicamente, consideremos una región donde $F=\dd A=0$. Es tentador concluir que esto implica $A=0$, pero eso no es cierto: una conexión que es ``puro gauge'' (una forma de Maurer--Cartan), $A=\dd\chi$, también da $F=0$. En este caso, ¿es $A$ una 1-forma exacta o meramente una 1-forma cerrada?
+\end{enumerate}
+
+\subsection{El efecto Aharonov--Bohm}
+Consideremos uno de los experimentos clásicos de la mecánica cuántica: el experimento de la doble rendija. En esta versión, disparamos electrones, uno por uno, a través de un par de rendijas, y como resultado aparece en la pantalla un conocido patrón de interferencia, que muestra regiones de interferencia constructiva y destructiva para la amplitud de probabilidad.
+\figura[0.6]{c7_p163_1}
+En 1949, los físicos Werner Ehrenberg y Raymond Siday propusieron una modificación de este experimento, la que vamos a analizar ahora. Su idea no fue ampliamente discutida hasta que Yakir Aharonov y David Bohm predijeron independientemente el mismo efecto diez años después. Cuando se les informó del trabajo anterior, Aharonov y Bohm lo reconocieron y lo acreditaron, pero sus nombres quedaron ligados al fenómeno, que hoy es universalmente conocido como el efecto Aharonov--Bohm. Se confirmó experimentalmente por primera vez con incertidumbres muy grandes, mientras Bohm aún vivía, y solo alcanzó una precisión decente en experimentos posteriores, después de su muerte.
+\figura[0.6]{c7_p164_1}
+Para modificar el montaje clásico de doble rendija, colocamos entre las rendijas un solenoide delgado y muy largo que, para todo efecto práctico, puede considerarse infinito. Este pequeño giro del experimento familiar revela de manera natural el papel de la homología y la cohomología en presencia de un ``agujero'' electromagnético en el espacio.
+\figura[0.45]{c7_p164_2}
+En el contexto del electromagnetismo clásico, es directo usar la ley de Ampère para demostrar que una corriente $I$ que circula por las espiras de un solenoide recto infinitamente largo produce un campo magnético constante en su interior. En la notación vectorial clásica, este campo se escribe como
+\begin{equation}
+\vec B_{\mathrm{int}}=B_{\mathrm{int}}\hat z,
+\end{equation}
+con $B_{\mathrm{int}}=\mu_0nI$, donde $n$ es la densidad lineal de espiras. En el lenguaje de formas diferenciales, el campo magnético interior corresponde a la 2-forma de intensidad de campo
+\begin{equation}
+F=B_{\mathrm{int}}\,\dd x\wedge\dd y.
+\end{equation}
+Es fácil verificar que una 1-forma de potencial que produce este campo interior es
+\begin{equation}
+A_{\mathrm{int}}=\frac12B_{\mathrm{int}}\left(-y\,\dd x+x\,\dd y\right).
+\end{equation}
+Haciendo una transformación a ``coordenadas'' cilíndricas (no son buenas coordenadas globalmente, ¡y este hecho se vuelve importante en el contexto de la cohomología!), vemos que
+\begin{equation}
+A_{\mathrm{int}}=\frac12B_{\mathrm{int}}r^2\dd\phi,
+\end{equation}
+y por lo tanto $A_{\mathrm{int}}$ da una vuelta alrededor del eje $z$.
+\figura[0.45]{c7_p165_1}
+El potencial exterior $A_{\mathrm{ext}}$ para un solenoide finito pero muy largo es aproximadamente constante, pero también da vueltas alrededor del eje $z$,
+\begin{equation}
+A_{\mathrm{ext}}\approx\frac12B_{\mathrm{int}}R^2\dd\phi+\text{pequeño decaimiento},
+\end{equation}
+donde $R$ es el radio del solenoide. El decaimiento del potencial es lo bastante lento como para que, para todo efecto práctico, el campo magnético externo se anule: $B_{\mathrm{ext}}=0$.
+\figura[0.4]{c7_p165_2}
+En el experimento de la doble rendija, nuestra intuición clásica nos dice que el solenoide debería ser completamente irrelevante para el patrón de interferencia: las partículas deberían responder solo a los campos eléctrico y magnético, las componentes de la curvatura $F=\dd A$. Como $B_{\mathrm{ext}}\approx0$, el patrón debería permanecer inalterado, y el comportamiento de $A$ no debería afectar ninguna física medible.
+
+Sin embargo, examinemos con más cuidado la topología detrás del potencial exterior,
+\begin{equation}
+A_{\mathrm{ext}}=\frac12B_{\mathrm{int}}R^2\dd\phi,
+\end{equation}
+y la configuración accesible a un electrón que se mueve fuera del solenoide. Para tal electrón, el solenoide constituye un ``agujero'' electromagnético en el espacio, que efectivamente quita el cilindro de $\R^3$. Para simplificar aún más la discusión, restrinjámonos a electrones que se mueven en el plano $xy$, y supongamos que el solenoide es lo bastante delgado como para que el espacio relevante sea topológicamente
+\[ \R^2\setminus\{0\}. \]
+Los lazos alrededor del solenoide son entonces no contráctiles, y en el lenguaje de la homología,
+\begin{equation}
+H_1\left(\R^2\setminus\{0\},\mathbb{Z}\right)\simeq\mathbb{Z}.
+\end{equation}
+El punto de vista dual, expresado en cohomología, cuenta la misma historia pero en el lenguaje de formas diferenciales. El potencial
+\begin{equation}
+A_{\mathrm{ext}}=\frac12\mu_0nIR^2\dd\phi
+\end{equation}
+es localmente puro gauge, $A_{\mathrm{ext}}=\dd\chi$, pero solo en abiertos que evitan el agujero. No existe una única 0-forma global $\chi$ definida en todo $\R^2\setminus\{0\}$ tal que $A_{\mathrm{ext}}=\dd\chi$. Por lo tanto, esta 1-forma cerrada pero no exacta es un cociclo y define una clase no trivial en la primera cohomología de de Rham:
+\begin{equation}
+A_{\mathrm{ext}}\in H^1_{\mathrm{dR}}\left(\R^2\setminus\{0\},\R\right).
+\end{equation}
+Consideremos ahora la integral de camino de Feynman,
+\begin{equation}
+\langle\psi_0|\psi_f\rangle=\int\mathcal{D}x\,\exp\left(\frac i\hbar S[x,\dot x]\right),
+\end{equation}
+para estudiar el patrón de interferencia formado por los electrones en la pantalla, y comprobar si nuestra intuición clásica es correcta.
+\figura[0.4]{c7_p166_1}
+Aquí, $\int\mathcal{D}x$ denota la suma sobre todas las trayectorias posibles que conectan los puntos inicial y final, usando la acción $S[x,\dot x]$ como peso de fase para cada camino. Es la formulación más directa para analizar el experimento de la doble rendija, porque trata explícitamente la interferencia de caminos.
+
+Para electrones que se mueven lentamente ($\dot x\ll c$), la acción es
+\begin{equation}
+S[x,\dot x]=\int_{t_0}^{t_f}\dd t\left(\frac12m\dot x^2+e\,\dot x^iA_i-e\phi\right).
+\end{equation}
+Esta situación es puramente magnética; sin pérdida de generalidad podemos tomar $\phi=0$. Por lo tanto, para cualquier trayectoria $x(t)$,
+\begin{equation}
+\exp\left(\frac i\hbar S[x,\dot x]\right)=\exp\left(\frac i\hbar S_{\mathrm{free}}[x,\dot x]\right)\exp\left(i\frac e\hbar\int_{t_0}^{t_f}\dd t\,\dot x^iA_i\right).
+\end{equation}
+Observemos que $\dd t\,\dot x^iA_i$ es precisamente el \emph{pullback} de la 1-forma $A$ al camino:
+\begin{equation}
+\exp\left(\frac i\hbar S[x,\dot x]\right)=\exp\left(\frac i\hbar S_{\mathrm{free}}[x,\dot x]\right)\exp\left(i\frac e\hbar\int_{x_0}^{x_f}x^*A\right).
+\end{equation}
+En la integral de camino, podemos dividir los caminos entre aquellos que pasan por la rendija 1 (los caminos $\gamma_1$) y aquellos que pasan por la rendija 2 (los caminos $\gamma_2$):
+\begin{equation}
+\langle\psi_f|\psi_0\rangle=\int_{\gamma_1}\mathcal{D}x\,e^{\frac i\hbar S[x,\dot x]}+\int_{\gamma_2}\mathcal{D}x\,e^{\frac i\hbar S[x,\dot x]}.
+\end{equation}
+\figura[0.45]{c7_p167_1}
+Tomemos una trayectoria en $\gamma_1$ y una en $\gamma_2$ que, cuando el solenoide está apagado, llegan al máximo central e interfieren constructivamente. Esto significa
+\begin{equation}
+\frac i\hbar S_{\mathrm{free}}[x_1,\dot x_1]-\frac i\hbar S_{\mathrm{free}}[x_2,\dot x_2]=2\pi n,
+\end{equation}
+de modo que están en fase. Al estar en un máximo de interferencia constructiva, estos dos caminos representativos dominan el comportamiento de los caminos cercanos que llegan al mismo punto de la pantalla.
+
+Encendamos ahora el solenoide. Entonces
+\begin{align}
+\frac i\hbar S[x_1,\dot x_1]-\frac i\hbar S[x_2,\dot x_2] &= \frac i\hbar S_{\mathrm{free}}[x_1,\dot x_1]-\frac i\hbar S_{\mathrm{free}}[x_2,\dot x_2]\\
+&\quad+i\frac e\hbar\int_{x_0}^{x_f}x_1^*A_{\mathrm{ext}}-i\frac e\hbar\int_{x_0}^{x_f}x_2^*A_{\mathrm{ext}},\\
+&= 2\pi n+i\frac e\hbar\left(\int_{x_0}^{x_f}x_1^*A_{\mathrm{ext}}-\int_{x_0}^{x_f}x_2^*A_{\mathrm{ext}}\right).
+\end{align}
+Pero notemos ahora que la diferencia de los dos caminos $x=x_1-x_2$ forma un lazo cerrado alrededor del solenoide. Por lo tanto,
+\begin{equation}
+\frac i\hbar S[x_1,\dot x_1]-\frac i\hbar S[x_2,\dot x_2]=2\pi n+i\frac e\hbar\oint x^*A_{\mathrm{ext}}.
+\end{equation}
+Y aquí yace la paradoja: si $A_{\mathrm{ext}}$ fuera exacta, es decir, si existiera una única función global $\chi$ sobre todo el espacio tal que $A_{\mathrm{ext}}=\dd\chi$, entonces por el teorema de Stokes $\oint x^*A_{\mathrm{ext}}=0$ y todo se comportaría como de costumbre. Sin embargo, como $A_{\mathrm{ext}}$ representa una clase de cohomología no trivial, $\oint x^*A_{\mathrm{ext}}\neq0$ cuando el solenoide está encendido. Así, los mismos dos caminos llegan desfasados:
+\begin{equation}
+\Delta\phi=i\frac e\hbar\oint x^*A_{\mathrm{ext}}.
+\end{equation}
+Dependiendo del valor de esta integral, los dos caminos pueden incluso interferir destructivamente en la pantalla.
+\figura[0.45]{c7_p168_1}
+¿Cómo calculamos esta integral y obtenemos el corrimiento de fase predicho? Para hacerlo, debemos ignorar momentáneamente la descripción del ``agujero'' y considerar el espacio completo, en el cual el lazo $x$ acota una región bidimensional $R$. Entonces, por el teorema de Stokes,
+\begin{equation}
+\int_RF=\int_R\dd A=\oint x^*A_{\mathrm{ext}}.
+\end{equation}
+Como $F=B_{\mathrm{int}}\,\dd x\wedge\dd y$, tenemos
+\begin{align}
+\oint x^*A_{\mathrm{ext}} &= \int_RB_{\mathrm{int}}\,\dd x\wedge\dd y,\\
+&= \Phi_{B_{\mathrm{int}}},
+\end{align}
+donde $\Phi_{B_{\mathrm{int}}}$ es el flujo magnético a través del interior del solenoide. Por lo tanto, el corrimiento de fase predicho es
+\begin{equation}
+\Delta\phi=i\frac e\hbar\Phi_{B_{\mathrm{int}}}.
+\end{equation}
+A primera vista, este resultado parece absurdo: los electrones interactúan de algún modo con un potencial externo que no produce campo magnético, y sin embargo el corrimiento de fase depende del campo magnético dentro de un solenoide lejano: ¡una región en la que los electrones nunca entran!
+
+Lo más extraño es que la intuición clásica nos dice que, para preservar la invarianza de gauge, toda interacción debería involucrar la intensidad de campo $F$ y no el potencial $A$. A menudo se describe el potencial $A$ como ``no físico'' debido a su libertad de gauge. Sin embargo, examinemos qué ocurre bajo una transformación de gauge legítima a lo largo de un lazo cerrado:
+\begin{align}
+\Delta\phi &= i\frac e\hbar\oint x^*A',\\
+&= i\frac e\hbar\oint x^*(A-\dd\chi),\\
+&= i\frac e\hbar\left(\oint x^*A-\oint\dd(x^*\chi)\right),\\
+&= i\frac e\hbar\oint x^*A.
+\end{align}
+El punto clave es que los lazos cerrados son ellos mismos objetos invariantes de gauge. La cantidad observable que calculan se llama la holonomía. Para lazos pequeños se encuentra típicamente que
+\begin{equation}
+\text{Holonomía alrededor de un lazo pequeño}\approx\text{curvatura}\times\text{área},
+\end{equation}
+como puede verificarse aquí comparando el corrimiento de fase con el flujo magnético.
+
+Las holonomías están estrechamente relacionadas con la idea de transporte paralelo, pero ahora con una conexión de gauge arbitraria y no una puramente gravitacional. Recordemos que la derivada covariante electromagnética se define como
+\begin{equation}
+D\psi=\dd\psi-i\frac e\hbar A\psi.
+\end{equation}
+Restringiéndonos a la parte espacial y a una trayectoria $x^i(t)$, obtenemos
+\begin{equation}
+\dd t\frac{\dd x^i}{\dd t}D_i\psi=\dd t\frac{\dd x^i}{\dd t}\partial_i\psi-i\frac e\hbar\dd t\frac{\dd x^i}{\dd t}A_i\psi.
+\end{equation}
+A lo largo de la trayectoria esto se convierte en
+\begin{equation}
+x^*D\psi=\dd_t\psi-i\frac e\hbar x^*A\,\psi.
+\end{equation}
+Si exigimos que la función de onda sea transportada paralelamente a lo largo del camino, $x^*D\psi=0$, entonces
+\begin{equation}
+\dd_t\psi=i\frac e\hbar x^*A\,\psi,
+\end{equation}
+cuya solución es
+\begin{equation}
+\psi_f=\psi_0\exp\left(i\frac e\hbar\int_{t_0}^{t_f}x^*A\right).
+\end{equation}
+Así, lo que calculamos con la integral de lazo
+\begin{equation}
+\Delta\phi=i\frac e\hbar\oint x^*A
+\end{equation}
+es precisamente si la función de onda transportada paralelamente adquiere una fase después de dar una vuelta completa al lazo. Una holonomía no nula indica curvatura de gauge no nula encerrada por el lazo.
+
+Hay un hermoso análogo del efecto Aharonov--Bohm que involucra un cono. El grupo $U(1)$ es el grupo de rotaciones en el plano complejo, y por lo tanto es isomorfo a $SO(2)$. Un cono es $SO(2)$-plano en todas partes excepto en su ápice, donde la curvatura es proporcional al defecto angular $\theta$. En esta analogía, el interior del solenoide corresponde al ápice, y el flujo magnético corresponde al defecto angular. En el cono, el transporte paralelo de un vector alrededor de un lazo que no encierra el ápice no produce rotación. Pero si el lazo rodea el ápice, el vector se rota precisamente en el ángulo $\theta$, exactamente como la función de onda adquiere la fase extra $\Delta\phi$. El cono y el efecto Aharonov--Bohm describen el mismo fenómeno geométrico.
+\figura[0.4]{c7_p169_1}
+Es posible generalizar el observable
+\begin{equation*}
+W=\exp\left(i\frac e\hbar\oint x^*A\right)=\exp\left(\oint x^*A\right)
+\end{equation*}
+a grupos de gauge arbitrarios. En general, sin embargo, la conexión valuada en el álgebra $A$ no conmuta consigo misma a lo largo del camino, y debe incluirse un operador de ordenamiento de camino. El objeto resultante se llama un lazo de Wilson. Los lazos de Wilson son de importancia fundamental en física: por ejemplo, distinguen fases de confinamiento en QCD, juegan un papel central en la gravedad cuántica de lazos, y aparecen en la descripción de Witten de los invariantes de nudos en su cuantización de la gravedad de Chern--Simons en $d=3$.
+
+\subsection{El monopolo magnético de Dirac}
+Consideremos el campo electromagnético producido por una hipotética carga magnética monopolar estática sobre un fondo de espacio de Minkowski con signatura $(-,+,+,+)$. De la misma manera que con una carga eléctrica, esperamos un campo coulombiano de la forma
+\begin{equation}
+\vec B_m=g_B\frac{\vec r}{r^3},
+\end{equation}
+con $g_B$ alguna expresión proporcional a la carga magnética.
+Por supuesto, esto parece contradecir las ecuaciones de Maxwell, en particular $\vec\nabla\cdot\vec B=0$. Sin embargo, falla por muy poco: es directo demostrar que
+\begin{equation}
+\vec\nabla\cdot\vec B_m=0\quad\text{para }\vec r\neq0.
+\end{equation}
+Para conocer $\vec\nabla\cdot\vec B_m$ en el origen $\vec r=0$, basta calcular el flujo magnético usando el teorema de Gauss sobre la bola $B^3$ centrada en el hipotético monopolo,
+\begin{equation}
+\Phi_B=\int_{B^3}\vec\nabla\cdot\vec B_m=\oint_{S^2}\vec B_m\cdot\dd\vec S=4\pi g_B;
+\end{equation}
+y por lo tanto es claro que
+\begin{equation}
+\vec\nabla\cdot\vec B_m=4\pi g_B\,\delta^{(3)}(\vec r).
+\end{equation}
+Así, la ecuación de Maxwell $\vec\nabla\cdot\vec B=0$ es violada por el monopolo solo en el origen $\vec r=0$. Esto motivó a Paul Dirac a hacerse una pregunta aparentemente ingenua con consecuencias extremadamente profundas: ¿y si tenemos el campo monopolar pero no el monopolo? ¿Y si este monopolo no es un ``algo'' en $\vec r=0$ sino un agujero en $\vec r=0$ en el espacio tridimensional? Si la sección espacial es $\R^3\setminus\{0\}$ en lugar de $\R^3$, el campo magnético de la ec.~(7.272) satisface $\vec\nabla\cdot\vec B_m=0$ en todas partes de $\R^3\setminus\{0\}$. El valor de $\vec\nabla\cdot\vec B_m$ en $\vec r=0$ no importaría, ¡porque ese punto no existiría!
+
+Al principio parece una ingenuidad, pero no lo es debido a las complejidades de la homología y la cohomología. Antes que nada, en un espacio tridimensional del tipo $\R^3\setminus\{0\}$ observemos que lo que tenemos es un 2-agujero, el tipo de agujero que constituye una obstrucción a la contracción de esferas $S^2$, ¡no a la contracción de lazos! Por lo tanto, los grupos de homología de $\R^3\setminus\{0\}$ son
+\begin{align}
+H_0\left(\R^3\setminus\{0\},\mathbb{Z}\right) &\simeq\mathbb{Z},\\
+H_1\left(\R^3\setminus\{0\},\mathbb{Z}\right) &\simeq0,\\
+H_2\left(\R^3\setminus\{0\},\mathbb{Z}\right) &\simeq\mathbb{Z},
+\end{align}
+y sus cohomologías de de Rham duales son
+\begin{align}
+H^0_{\mathrm{dR}}\left(\R^3\setminus\{0\},\R\right) &\simeq\R,\\
+H^1_{\mathrm{dR}}\left(\R^3\setminus\{0\},\R\right) &\simeq0,\\
+H^2_{\mathrm{dR}}\left(\R^3\setminus\{0\},\R\right) &\simeq\R.
+\end{align}
+Para examinar las consecuencias, cambiemos el lenguaje vectorial habitual, pero engorroso, para describir el electromagnetismo por el lenguaje de formas diferenciales. Recordemos que en coordenadas cartesianas del espacio plano tenemos ($i,j,k=1,2,3$)
+\begin{equation}
+F_{0i}=-F_{i0}=-\frac1cE_i,
+\end{equation}
+y
+\begin{equation}
+F_{ij}=\epsilon_{ijk}B^k,
+\end{equation}
+y por lo tanto
+\begin{align}
+F &= \frac12F_{\mu\nu}\dd x^\mu\wedge\dd x^\nu,\\
+&= F_{0i}\,c\,\dd t\wedge\dd x^i+\frac12F_{ij}\dd x^i\wedge\dd x^j,\\
+&= -\frac1cE_i\,c\,\dd t\wedge\dd x^i+\frac12\epsilon_{ijk}B^k\dd x^i\wedge\dd x^j,\\
+&= -\dd t\wedge\left(E_x\dd x+E_y\dd y+E_z\dd z\right)+\epsilon_{231}B^1\dd x^2\wedge\dd x^3+\epsilon_{132}B^2\dd x^1\wedge\dd x^3+\epsilon_{123}B^3\dd x^1\wedge\dd x^2,\\
+&= -\dd t\wedge\left(E_x\dd x+E_y\dd y+E_z\dd z\right)+B_x\dd y\wedge\dd z-B_y\dd x\wedge\dd z+B_z\dd x\wedge\dd y.
+\end{align}
+Por lo tanto, el campo magnético monopolar de la ec.~(7.272) corresponde a
+\begin{equation}
+F_m=\frac{g_B}{r^3}\left(x\,\dd y\wedge\dd z-y\,\dd x\wedge\dd z+z\,\dd x\wedge\dd y\right)
+\end{equation}
+Y en ``coordenadas'' esféricas (de nuevo, recordemos que no son un buen sistema de coordenadas),
+\begin{align}
+x &= r\cos\phi\sin\theta,\\
+y &= r\sin\phi\sin\theta,\\
+z &= r\cos\theta,
+\end{align}
+tenemos
+\begin{equation}
+F_m=g_B\sin\theta\,\dd\theta\wedge\dd\phi.
+\end{equation}
+Observemos la belleza del lenguaje de formas diferenciales: esta expresión naturalmente no incluye el decaimiento $1/r^2$. Se debe a que $F$ corresponde a la familia de tubos de flujo a través del espacio, y está lista para ser integrada sobre una variedad $S^2$ incrustada\footnote{Omitiremos los \emph{pullbacks} para no sobrecargar la notación, pero observemos que $A$ y $F$ están definidos sobre todo el espacio, y no solo sobre $S^2$. Por supuesto, las coordenadas esféricas están adaptadas para hacer todo trivial, pero es importante recordar sobre qué espacio estamos trabajando.}. Nuestra $F$ corresponde a $B$ por el ``elemento de área'', que también crece como $r^2$. De esta manera, es fácil comprobar por segunda vez que el flujo magnético a través de $S^2$ corresponde a
+\begin{align}
+\Phi_B &= \int_{S^2}F_m,\\
+&= \int_{S^2}g_B\sin\theta\,\dd\theta\wedge\dd\phi,\\
+&= -g_B\cos\theta\Big|_0^\pi\,2\pi,\\
+&= 4\pi g_B.
+\end{align}
+La ecuación de Maxwell $\vec\nabla\cdot\vec B_m=0$ para $\vec r\neq0$ corresponde a la identidad trivial $\dd F_m=0$ para $\vec r\neq0$,
+\begin{align}
+\dd F_m &= g_B\,\dd\left(\sin\theta\right)\wedge\dd\theta\wedge\dd\phi,\\
+&= g_B\cos\theta\,\dd\theta\wedge\dd\theta\wedge\dd\phi,\\
+&= 0.
+\end{align}
+Así que es claro que $F_m$ es cerrada en $\R^3\setminus\{0\}$. La pregunta ahora es si es exacta. Como $F_m=g_B\sin\theta\,\dd\theta\wedge\dd\phi$, es claro que algo como
+\begin{equation}
+A=-g_B\cos\theta\,\dd\phi
+\end{equation}
+podría funcionar: como
+\begin{equation}
+\dd A=g_B\sin\theta\,\dd\theta\wedge\dd\phi,
+\end{equation}
+podríamos concluir que $F_m$ es exacta. ¡Pero eso sería un error! Tenemos que recordar que las coordenadas esféricas no son buenas coordenadas. Dibujando el \emph{pullback} de la 1-forma $A$ a $S^2$ vemos que, además del problema usual en $\phi=2\pi$, tenemos ahora nuevos problemas en $\theta=0$ y en $\theta=\pi$. Tanto en $\theta=0$ como en $\theta=\pi$ tenemos múltiples superficies de $\phi$ constante, no nulas, que se encuentran.
+\figura[0.65]{c7_p171_1}
+Veamos si es posible reparar este problema; comencemos con el ``polo norte'' $\theta=0$\footnote{Es usual hablar del polo norte y del polo sur, pero recordemos que $F$ y $A$ están definidos sobre todo el espacio y no solo sobre $S^2$.}. Si al menos $A$ se anulara en $\theta=0$ no tendríamos el problema multivaluado de $\phi$. Es directo que desplazar el potencial como
+\begin{equation}
+A_N=g_B\left(1-\cos\theta\right)\dd\phi
+\end{equation}
+resuelve el problema para los puntos $\theta=0$ (porque $A_N$ se anula en esos puntos), y
+\begin{equation}
+F_m=\dd A_N
+\end{equation}
+como necesitamos. Sin embargo, en el ``polo sur'' el problema continúa. Intentemos resolver ahora $\theta=\pi$. Es directo ver que
+\begin{equation}
+A_S=-g_B\left(1+\cos\theta\right)\dd\phi
+\end{equation}
+satisface
+\begin{equation}
+F_m=\dd A_S
+\end{equation}
+y resuelve el problema para los puntos $\theta=\pi$ (se anula idénticamente allí) pero no para $\theta=0$. La situación está ilustrada en la última figura: el potencial 1-forma corta el espacio en cuñas naranjas que cambian de densidad numérica para distintos $\theta$. En la figura mostramos las intersecciones de las cuñas naranjas con $S^2$ para que pueda visualizarlas mejor. Observe que un hemisferio siempre gira en una dirección y el otro en la opuesta; veremos que el campo magnético monopolar mide cuán retorcida es toda la estructura. Para ver que $A_N$ es regular en $\theta=0$ y $A_S$ es regular en $\theta=\pi$, es posible escribirlos en coordenadas cartesianas como
+\begin{align}
+A_N &= -g_B\frac y{r(r+z)}\dd x+g_B\frac x{r(r+z)}\dd y,\\
+A_S &= g_B\frac y{r(r-z)}\dd x-g_B\frac x{r(r-z)}\dd y,
+\end{align}
+donde $r=\sqrt{x^2+y^2+z^2}$ es el radio en coordenadas esféricas.
+
+¿Es posible combinar de algún modo ambos potenciales $A_N$ y $A_S$ y resolver el problema en todas partes, con una única conexión que funcione sobre todo $\R^3\setminus\{0\}$? Otra manera de formular la misma pregunta: ¿es $F_m=\dd A$ exacta, o solo cerrada? Para responder, supongamos que existe algún potencial mágico, globalmente definido, $A_{\mathrm{glob}}$ sobre todo $\R^3\setminus\{0\}$ tal que $F_m=\dd A_{\mathrm{glob}}$. Entonces,
+\begin{equation}
+\int_{S^2}F_m=\int_{S^2}\dd A_{\mathrm{glob}}=\int_{\partial S^2}A_{\mathrm{glob}},
+\end{equation}
+y como $\partial S^2=\emptyset$, entonces tendríamos
+\begin{equation}
+\int_{S^2}F_m=0.
+\end{equation}
+¡Pero ya sabemos que
+\begin{equation}
+\Phi_B=\int_{S^2}F_m=4\pi g_B,
+\end{equation}
+así que este $A_{\mathrm{glob}}$ no existe! Por lo tanto, nuestra intensidad de campo $F_m$ es una 2-forma cerrada que no es exacta, es decir, pertenece a la segunda cohomología $H^2_{\mathrm{dR}}\left(\R^3\setminus\{0\},\R\right)$ que está asociada a la presencia del 2-agujero.
+\figura[0.45]{c7_p172_1}
+Debido a la presencia del 2-agujero, tenemos que cubrir todo $\R^3\setminus\{0\}$ con al menos dos parches abiertos: un parche norte $U_N$ que cubre todo excepto los puntos $\theta=\pi$, y un parche sur $U_S$ que cubre todo excepto los puntos $\theta=0$.
+
+En la intersección ($0<\theta<\pi$), y como sabemos que debe ocurrir por la teoría de fibrados principales, ambas conexiones $A_S$ y $A_N$ están relacionadas por una transformación de gauge. De hecho,
+\begin{align}
+A_S-A_N &= -g_B\left(1+\cos\theta\right)\dd\phi-g_B\left(1-\cos\theta\right)\dd\phi\\
+&= -g_B\,\dd\phi-g_B\cos\theta\,\dd\phi-g_B\,\dd\phi+g_B\cos\theta\,\dd\phi\\
+&= -2g_B\,\dd\phi
+\end{align}
+así que definiendo la función
+\begin{equation}
+\lambda(\phi)=2g_B\phi
+\end{equation}
+tenemos la transformación de gauge (¡con unidades!)
+\begin{equation}
+A_S=A_N-\dd\lambda,
+\end{equation}
+que es la transformación de gauge $U(1)$ generada por el elemento de grupo $e^{ig_e\lambda}$.
+
+Recordemos que la misma transformación de gauge sobre la conexión también afecta a todo campo físico con carga eléctrica $q$, que debe cambiar como
+\begin{equation}
+\psi_S=e^{ig_e\lambda}\psi_N.
+\end{equation}
+Tenemos plena libertad para realizar las transformaciones de gauge que deseemos, pero los campos físicos siempre deben ser campos univaluados. Esto significa que
+\begin{equation}
+\psi_S(r,\theta,\phi+2\pi)=\psi_S(r,\theta,\phi),
+\end{equation}
+y por lo tanto
+\begin{equation}
+e^{ig_e\lambda(\phi+2\pi)}\psi_N(r,\theta,\phi+2\pi)=e^{ig_e\lambda(\phi)}\psi_N(r,\theta,\phi).
+\end{equation}
+Como además $\psi_N(r,\theta,\phi+2\pi)=\psi_N(r,\theta,\phi)$, tenemos que
+\begin{equation}
+e^{ig_e\lambda(\phi+2\pi)}=e^{ig_e\lambda(\phi)},
+\end{equation}
+y como $\lambda(\phi)=2g_B\phi$, tenemos
+\begin{equation}
+e^{ig_e2g_B(\phi+2\pi)}=e^{ig_e2g_B\phi},
+\end{equation}
+y por lo tanto
+\begin{equation}
+e^{i4\pi g_eg_B}=1.
+\end{equation}
+Esto significa que
+\begin{equation}
+i4\pi g_eg_B=i2\pi n,
+\end{equation}
+\begin{equation}
+g_eg_B=\frac n2,
+\end{equation}
+con $n\in\mathbb{Z}$.
+
+Este simple resultado es asombroso. Como
+\begin{equation}
+g_e=\frac q\hbar
+\end{equation}
+entonces tenemos
+\begin{equation}
+q=n\frac\hbar{2g_B},
+\end{equation}
+es decir, que la existencia de un monopolo implicaría la discretización de la carga eléctrica (un hecho observado experimentalmente para el cual es difícil encontrar otra explicación). Por supuesto, también puede leerse en el sentido opuesto: ¡como la carga eléctrica es discreta, cualquier carga magnética también debería serlo! La discretitud de una implica la discretitud de la otra.
+
+Más aún, este entero $n$ es importante por sí mismo. Reemplazando la ec.~(7.324) en la ec.~(7.317) encontramos que los campos en ambos parches abiertos están relacionados por
+\begin{equation}
+\psi_S=e^{in\phi}\psi_N.
+\end{equation}
+Este número $n$ se llama el número de enrollamiento, pues nos dice que cuando damos la vuelta al eje $z$ con el campo $\psi_N$, el $\psi_S$ recibe $n$ rotaciones $U(1)$. Es importante remarcar que este entero no es un parámetro de gauge inobservable sino que en este contexto tendría un significado físico. Recordemos que la 2-forma de curvatura de gauge adimensional del matemático estaba dada por $\tilde F=g_eF$, y como
+\begin{equation}
+\int_{S^2}F_m=4\pi g_B,
+\end{equation}
+tenemos que
+\begin{align}
+\frac1{2\pi}\int_{S^2}\tilde F_m &= \frac1{2\pi}4\pi g_eg_B,\\
+&= n.
+\end{align}
+Esto no es un accidente, y muestra que este $n\in\mathbb{Z}$ es un observable físico en este contexto.
+
+Para explicar esto, tenemos que observar que la homología y la cohomología son duales, pero la dualidad no es perfecta: el $k$-ésimo grupo de homología (y espacio vectorial) $H_k(M,\mathbb{Z})$ usa como cuerpo los enteros $\mathbb{Z}$ y tiene información sobre el posible ``retorcimiento'' de los agujeros. Sin embargo, la $k$-cohomología de de Rham es el espacio vectorial de $k$-formas $H^k_{\mathrm{dR}}(M,\R)$ que usa como cuerpo los reales $\R$. Solo lleva la información sobre el número de agujeros a través de los números de Betti.
+
+Sin embargo, en algunos casos particulares la cohomología es entera, $H^k(M,\mathbb{Z})\simeq\mathbb{Z}$, y decimos que es una clase característica: sus integrales sobre la variedad correspondiente son números enteros. Así, por ejemplo, significa que $\frac1{2\pi}\tilde F_m\in H^2\left(S^2,\mathbb{Z}\right)$, y en rigor se dice que $\frac1{2\pi}\tilde F_m$ pertenece a la primera clase característica de Chern.
+
+El punto es notable porque esos números enteros llevan información sobre la topología de la variedad, son invariantes topológicos; exploraremos un poco más las clases características en la siguiente sección.
+
+\subsubsection*{El monopolo de Dirac al estilo de Dirac}
+Algo importante es que Dirac en 1931 no tenía las herramientas matemáticas que tenemos ahora para tratar este problema: era mucho antes de que existiera el lenguaje moderno de la holonomía, la cohomología, los fibrados o el efecto Aharonov--Bohm. El razonamiento que hemos seguido es de 1975, y se debe a los físicos Tai Tsun Wu y Yang Chen-Ning.
+
+Veamos cómo Dirac, la leyenda de la física, resolvió el monopolo magnético sin estas herramientas.
+
+Llegó a lo que llamamos el potencial norte
+\begin{equation}
+A_N=g_B(1-\cos\theta)\dd\phi,
+\end{equation}
+de modo que era regular en $\theta=0$, pero mal definido en los puntos $\theta=\pi$. Observó que con una transformación de gauge podía mover este mal comportamiento a $\theta=0$
+\begin{equation}
+A_S=-g_B(1+\cos\theta)\dd\phi
+\end{equation}
+o a cualquier dirección del espacio, pero siempre había una línea mal comportada desde el origen hasta el infinito. Sin embargo, parece que Dirac no sabía en ese momento que las conexiones podían definirse por parches; esto solo quedó claro después de la teoría de fibrados. Así que pensó que debía usar un potencial $A$ globalmente definido y una intensidad de campo exacta $F=\dd A$, y por lo tanto creyó que el flujo magnético a través de una superficie que rodea al monopolo debía anularse
+\begin{equation}
+\Phi_B=\int_{S^2}\vec B\cdot\dd\vec S=\int_{S^2}F=\int_{S^2}\dd A=\int_{\partial S^2}A=0.
+\end{equation}
+Con una gran intuición física, pensó que el mal comportamiento de $A_N$ en $\theta=\pi$ señalaba que en $\theta=\pi$ había una cuerda que transportaba flujo magnético desde el infinito hasta el monopolo. De algún modo era similar a un diente de león, con la cuerda correspondiente al tallo, y las semillas apuntando en la dirección del campo magnético monopolar.
+\figura[0.4]{c7_p174_1}
+Era una cuerda muy delgada, proporcional a $\delta(x,y)$ para los puntos en $\theta=\pi$. De este modo,
+\begin{equation}
+\int_{S^2\setminus\{\text{polo sur}\}}F_{\mathrm{monopolo}}+\int_{\{\text{polo sur}\}}F_{\mathrm{cuerda}}=0
+\end{equation}
+Por supuesto, en la literatura se la llama ahora la ``cuerda de Dirac''.
+
+Sin embargo, la pregunta es si esta cuerda, que transporta flujo magnético real, debería ser observable. La audaz idea de Dirac fue que, como la posición de la cuerda puede cambiarse mediante una transformación de gauge, no debería ser físicamente observable, a pesar de transportar un flujo ``real''. ¿Pero cómo podía ser eso?
+
+Dirac sabía que si transportamos paralelamente una función de onda a lo largo de un camino desde $x_0$ hasta $x_f$, adquiere una fase de la forma
+\begin{equation}
+\psi_f=\exp\left(i\frac e\hbar\int_{\mathrm{camino}[x_0,x_f]}x^*A\right)\psi_0.
+\end{equation}
+Por lo tanto, si transportamos paralelamente la función de onda a lo largo de un lazo cerrado muy cercano a la cuerda, también adquirirá una fase, muy en el espíritu del efecto Aharonov--Bohm, pero casi treinta años antes de Aharonov y Bohm:
+\begin{equation}
+\psi_f=\exp\left(i\frac e\hbar\oint x^*A\right)\psi_0.
+\end{equation}
+Por supuesto, esta integral de lazo corresponde al flujo magnético que entra al monopolo a través de la cuerda,
+\begin{equation}
+\oint x^*A=-\int_{\{\text{polo sur}\}}F_{\mathrm{cuerda}}.
+\end{equation}
+\figura[0.3]{c7_p175_1}
+Muy cerca de la cuerda tenemos
+\begin{align}
+A_N &= g_B\left(1-\cos(\pi-\epsilon)\right)\dd\phi,\\
+&= 2g_B\dd\phi,
+\end{align}
+y por lo tanto
+\begin{equation}
+\oint x^*A=\oint2g_B\dd\phi=4\pi g_B.
+\end{equation}
+Pero si la cuerda no es observable, dar la vuelta a su alrededor no debe tener efecto sobre la función de onda, y por lo tanto
+\begin{align}
+i\frac e\hbar\oint x^*A &= i2\pi n,\\
+i\frac e\hbar4\pi g_B &= i2\pi n,\\
+eg_B &= n\frac\hbar2.
+\end{align}
+Así recuperamos la misma condición de cuantización para la carga magnética, pero desde una línea de razonamiento completamente distinta. La creatividad y el genio de Dirac son notables: anticipó, por décadas, los desarrollos y formalizaciones matemáticas que eventualmente harían estándar estas ideas.
+
+\begin{recuadro}
+\begin{center}\includegraphics[width=0.35\linewidth]{c7_p176_1}\end{center}
+Shiing-Shen Chern (1911--2004) es, más que nadie en estos apuntes, el arquitecto del puente entre la curvatura y la topología. A menudo se lo llama, sin mucha exageración, el padre de la geometría diferencial moderna.
+
+Nació en Jiaxing, en China, y su formación recorrió toda la geografía de la disciplina: trabajo doctoral en Hamburgo bajo Blaschke, un año decisivo en París con Élie Cartan, cuyo método de marcos móviles y formas diferenciales absorbió más profundamente que casi nadie, y luego una larga carrera estadounidense, últimamente en Berkeley, donde fundó el instituto de investigación que todavía moldea el campo. A lo largo de una vida larga formó una fracción notable de los geómetras del siglo. Tenía el don, raro a su nivel, de ser a la vez profundo y generoso.
+
+Su idea central es aquella hacia la que ha estado construyendo este capítulo. Gauss había mostrado, para una superficie, que la curvatura total es igual a $2\pi$ veces la característica de Euler: una integral geométrica obligada a ser igual a un conteo topológico. El resultado era conocido, e incluso se había dado una demostración en dimensiones superiores, pero solo por un camino torpe que empujaba la variedad dentro de un espacio plano circundante. En 1944, en un artículo de seis páginas que los geómetras todavía leen por placer, Chern dio una demostración intrínseca, una que nunca abandona la variedad, y al hacerlo inventó una técnica, la transgresión, que resultó ser mucho más grande que el propio teorema. Había, como dijo un geómetra posterior, introducido la curvatura en la topología, y mostrado que el hogar natural de toda la cuestión era la teoría de fibrados.
+
+Lo que creció de esas seis páginas es el corazón de la disciplina moderna. En los años siguientes Chern definió las clases características que hoy se llaman clases de Chern: invariantes topológicos de un fibrado que sin embargo se pueden calcular, asombrosamente, integrando su curvatura. Este es el diccionario en su forma madura. De un lado una curvatura, algo local, geométrico, con signatura, que se calcula con una conexión. Del otro una clase en cohomología, global y topológica, ciega a todo detalle métrico. La teoría de Chern--Weil es el enunciado de que lo primero siempre aterriza en lo segundo. Todo lo de este capítulo, cada vez que vemos una integral geométrica colapsar en un número topológico, es un caso especial de lo que Chern hizo general.
+
+No se detuvo en las clases que llevan su nombre. En 1974, con el geómetra James Simons, escribió una familia más sutil de invariantes, las formas de Chern--Simons, que pronto escaparían por completo de la matemática y se instalarían en el centro de la física teórica. Pero esa es la historia de la próxima biografía.
+
+Para mí, Chern es la figura en quien este capítulo se resuelve. Riemann nos dio la curvatura. Poincaré nos dio la topología. De Rham demostró que ambas podían hablarse. Chern escribió el diccionario.
+\end{recuadro}
